@@ -472,7 +472,7 @@ For each holder give an object with:
   - "VOTING": control of a majority of the voting rights (for example under an agreement with other shareholders);
   - "INFLUENCE": the right to exercise, or the actual exercise of, DOMINANT influence or control over the company;
   - "SIGNIFICANT": the page records significant influence or control over the company, but not dominant influence or control, and none of the codes above.
-  The heading "Persons with significant control", or the word "significant" alone, is not INFLUENCE.
+  The heading "Persons with significant control", a "nature of control" line that gives only shares, and the word "significant" in a heading are not codes. Give SIGNIFICANT or INFLUENCE only where the holder's own entry states that influence or control.
 If the page lists one holder more than once (for example for two classes of shares), give each line as its own object.
 Also give "not_holders": every other registry id printed on the page that is not a current holder (for example a former holder, or a company merely mentioned). Every registry id on the page, other than the company's own, must appear either as a holder or in "not_holders".
 

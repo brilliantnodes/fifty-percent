@@ -459,6 +459,7 @@ def test_former_holders_named_as_not_holders(env):
 def test_prompt_states_the_influence_and_omission_rules(mod):
     p = mod._extract_prompt(PAYEE, "page")
     assert "DOMINANT influence or control" in p and '"SIGNIFICANT"' in p and 'The heading "Persons with significant control"' in p
+    assert "a \"nature of control\" line that gives only shares" in p and "only where the holder's own entry states that influence or control" in p
     assert '"not_holders"' in p and "must appear either as a holder or" in p
 
 

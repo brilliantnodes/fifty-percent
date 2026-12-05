@@ -81,6 +81,7 @@ MAX_COMPANIES = 12
 MAX_PERSONS = 16
 MAX_HOLDERS = 12
 MAX_APPEALS = 3
+RESCREEN_MIN_WALK = 60  # minutes: a rescreen always leaves at least this long to walk
 MAX_WEI = 10**30
 MAX_SHARES = 10**15
 MAX_DECIMALS = 4
@@ -255,6 +256,8 @@ def _qparse(s) -> tuple:
 
 def _dec(text):
     """A plain decimal ('50', '49.99', '4,999', '10,000') to an exact fraction, or None."""
+    if isinstance(text, int) and text >= 0:
+        text = str(text)  # the model may write a whole number as a JSON number (a boolean becomes "True", not a number)
     if not isinstance(text, str):
         return None
     s = text.strip().replace(",", "")
@@ -470,7 +473,7 @@ For each holder give an object with:
   - "VOTING": control of a majority of the voting rights (for example under an agreement with other shareholders);
   - "INFLUENCE": the right to exercise, or the actual exercise of, DOMINANT influence or control over the company;
   - "SIGNIFICANT": the page records significant influence or control over the company, but not dominant influence or control, and none of the codes above.
-  The heading "Persons with significant control", or the word "significant" alone, is not INFLUENCE.
+  The heading "Persons with significant control", a "nature of control" line that gives only shares, and the word "significant" in a heading are not codes. Give SIGNIFICANT or INFLUENCE only where the holder's own entry states that influence or control.
 If the page lists one holder more than once (for example for two classes of shares), give each line as its own object.
 Also give "not_holders": every other registry id printed on the page that is not a current holder (for example a former holder, or a company merely mentioned). Every registry id on the page, other than the company's own, must appear either as a holder or in "not_holders".
 
@@ -860,7 +863,7 @@ def _groups(g: dict, seeds: set) -> dict:
     with no entry is its own person."""
     out = {}
     for k in sorted(seeds):
-        if g[k]["status"] == "UNKNOWN":
+        if g[k]["status"] in ("UNKNOWN", "UNSURE"):
             continue
         key = g[k]["entry"] or k
         out.setdefault(key, set()).add(k)
@@ -881,10 +884,11 @@ def _targeted(regime: str, g: dict, definite: bool) -> tuple:
         s, w = _closure(regime, g, seeds, definite, set(), regime == "EU")
         why.update(w)
         return s, why
-    # UK: one designated person at a time; never add different persons' holdings. For P, every unknown node may belong to any
-    # designated person (it is added to every group), and the unknown nodes together may be one more person.
+    # UK: one designated person at a time; never add different persons' holdings. For P, every unknown node and every UNSURE record
+    # (which may match an entry other than the one stored) may belong to any designated person: it is added to every group, and the
+    # unknown and unsure nodes together may be one more person.
     out = set(seeds)
-    unknown = {k for k in seeds if g[k]["status"] == "UNKNOWN"}
+    unknown = {k for k in seeds if g[k]["status"] in ("UNKNOWN", "UNSURE")}
     groups = _groups(g, seeds)
     if unknown:
         groups["?"] = set()
@@ -1014,6 +1018,8 @@ def _terms_problem(raw, payer: str, authority: str) -> tuple:
         if v is None:
             return f"windows.{k} must be {MIN_WINDOW} to {MAX_WINDOW} minutes", None
         out["windows"][k] = v
+    if out["windows"]["hold"] < out["windows"]["appeal"]:
+        return "windows.hold must be at least windows.appeal (the payer may not cancel while an appeal is still possible)", None
     return "", out
 
 
