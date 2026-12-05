@@ -46,8 +46,8 @@ DEPLOY = ts("2026-12-05 12:00")
 OPEN = DEPLOY + 60
 
 
-def terms(payee_hex: str, auth_hex: str, **over) -> dict:
-    t = {"payee_id": PAYEE, "payee": payee_hex, "authority": auth_hex, "regime": "US", "list_edition": ED, "amount_wei": str(AMOUNT),
+def terms(payee_hex: str, auth_hex: str = "", **over) -> dict:
+    t = {"payee_id": PAYEE, "payee": payee_hex, "regime": "US", "amount_wei": str(AMOUNT),
          "appeal_bond_wei": str(BOND), "on_indeterminate": "REFUND", "reference": "Invoice VR-2026-118", "windows": dict(WIN)}
     t.update(over)
     return t
@@ -72,7 +72,7 @@ def entry_url(regime: str, entry: str, edition: str = ED) -> str:
 
 def holder_line(hid, basis, data, flags=()):
     words = {"BOARD": "has the right to appoint or remove a majority of the board", "VOTING": "controls a majority of the voting rights",
-             "INFLUENCE": "exercises significant influence or control"}
+             "INFLUENCE": "exercises dominant influence or control", "SIGNIFICANT": "has significant influence or control"}
     if basis == "percent":
         s = f"{hid}: holds {data}% of the shares"
     elif basis == "shares":
@@ -173,7 +173,7 @@ class World:
     def list_company(self, cid, entry=None):
         entry = entry or f"{self.regime}-{2000 + len(self.listed):04d}"
         self.listed[cid] = entry
-        self.entries.append(f"{entry}. COMPANY {cid[2:]} HOLDINGS (registry id {cid}); programme DEMO-2")
+        self.entries.append(f"{entry}. COMPANY {cid[2:]} HOLDINGS; Registration number: {cid}; programme DEMO-2")
         self.pages.setdefault(reg_url(cid), company_page(cid, f"Company {cid} Ltd", ["Shareholders not disclosed."]))
         return self
 
@@ -229,7 +229,7 @@ def make_env(direct_vm, direct_deploy, accounts):
     direct_vm.warp(iso(DEPLOY))
     direct_vm.sender = accounts["payer"]
     direct_vm.value = 0
-    c = direct_deploy(CONTRACT)
+    c = direct_deploy(CONTRACT, "0x" + bytes(accounts["authority"]).hex(), ED)  # to_hex needs the SDK, loaded by the first deploy
     h = Hook()
     direct_vm._gl_call_hook = h
     e = E()
@@ -312,7 +312,7 @@ def deliver(e):
 
 def open_case(e, when=OPEN, **over):
     t = terms(e.hex["payee"], e.hex["authority"], **over)
-    out = call(e, "open_case", json.dumps(t), who="payer", when=when)
+    out = call(e, "open_case", json.dumps(t), who="payer", when=when)  # the case screens against the contract's current edition
     assert out["ok"] is True, out
     return out["case"]
 

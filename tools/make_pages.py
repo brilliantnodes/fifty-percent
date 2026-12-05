@@ -36,7 +36,8 @@ LIST_TITLE = {
 }
 FLAG_WORDS = {"BOARD": "right to appoint and remove a majority of the board of directors",
               "VOTING": "controls a majority of the voting rights under an agreement with other shareholders",
-              "INFLUENCE": "has the right to exercise, or actually exercises, significant influence or control"}
+              "INFLUENCE": "has the right to exercise, or actually exercises, dominant influence or control",
+              "SIGNIFICANT": "has significant influence or control (short of dominant influence)"}
 
 CSS = """
 :root{--ink:#16202a;--muted:#5d6b78;--line:#d8dee5;--accent:#7a1f1f;--bg:#f4f5f7}
@@ -183,6 +184,8 @@ def _entries(regime: str):
     """(entry id, kind, data) for every entry of the regime's list, in id order."""
     out = []
     for pid, p in PERSONS.items():
+        if p.get("alias_of"):
+            continue  # a second registry record of a listed person: the list has one entry for the person
         e = p.get("lists", {}).get(regime)
         if e:
             out.append((e, "P", {"name": p["name"], "family": p["name"].split()[-1].upper(), "given": " ".join(p["name"].split()[:-1]), "dob": p["dob"],
@@ -203,10 +206,10 @@ def _entries(regime: str):
 def entry_line(regime: str, e: str, kind: str, d: dict) -> str:
     if kind == "C":
         if regime == "US":
-            return f"{e}. {d['name'].upper()}; Registry ID {d['cid']}; Entity [DEMO-VELDRA]."
+            return f"{e}. {d['name'].upper()}; Registration number: {d['cid']}; Entity [DEMO-VELDRA]."
         if regime == "EU":
             return f"{e}. Entity: {d['name']}. Registration number: {d['cid']} ({COUNTRY}). Listed on 2025-04-01."
-        return f"{e}. Entity name: {d['name'].upper()}. Registration: {d['cid']}. Regime: Demo (Veldra). Group ID: {9000 + int(e[3:])}."
+        return f"{e}. Entity name: {d['name'].upper()}. Registration number: {d['cid']}. Regime: Demo (Veldra). Group ID: {9000 + int(e[3:])}."
     al = d["aliases"]
     if regime == "US":
         aka = f" ({'; '.join('a.k.a. ' + a for a in al)})" if al else ""

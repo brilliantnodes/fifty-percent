@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fifty Percent: an escrow that will not pay a company owned by sanctioned persons</title>
+  <meta name="description" content="A GenLayer escrow that applies the US, EU or UK ownership rule for sanctioned persons exactly, and freezes a blocked payment instead of refunding it. Research demo with fictional data.">
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <img src="./logo.svg" alt="" width="46" height="46">
+        <div>
+          <h1>Fifty Percent</h1>
+          <p class="tag">An escrow that will not pay a company owned by sanctioned persons, under the sanctions rule you choose.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#explorer">Stories</a><a href="#sandbox">Sandbox</a><a href="#try">Try it</a><a href="#runs">Recorded runs</a><a href="#how">How it works</a>
+        <a id="repo-link" href="https://github.com/brilliantnodes/fifty-percent" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="disclaimer wrap">Research demonstration on GenLayer Studio. Every company, person, registry, sanctions list and authority here is fictional. Test GEN only. <b>Not legal or compliance advice.</b></p>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h2>One company, three answers</h2>
+        <p>Banks must not pay people on a sanctions list, or the companies those people own. The United States, the European Union and the United Kingdom measure "own" differently. Two listed people with 30% each block a payment in New York and Frankfurt, and not in London. One listed person with exactly 50% blocks it in New York and Frankfurt, and not in London. 40% plus the right to appoint the board blocks it in Frankfurt and London, and not in New York.</p>
+        <p>Fifty Percent is one GenLayer contract that holds the payment. Validators read the company registry and the sanctions list; plain code applies the chosen rule with exact fractions; a blocked payment goes to a frozen vault with a report, as the law requires. It is not refunded.</p>
+      </div>
+      <div class="rules" id="rules">
+        <article class="rule" data-r="US"><h3><span class="flag">US</span> OFAC 50 Percent Rule</h3><p>50% or more, added up across blocked owners, directly or through companies that are themselves blocked. Control does not count.</p><a href="https://ofac.treasury.gov/faqs/401" target="_blank" rel="noopener">OFAC FAQ 401</a></article>
+        <article class="rule" data-r="EU"><h3><span class="flag">EU</span> Ownership or control</h3><p>50% or more, added up, or control: the right to appoint or remove most of the board, a majority of votes by agreement, dominant influence.</p><a href="https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf" target="_blank" rel="noopener">Council Best Practices, 3 July 2024, ¶63–65</a></article>
+        <article class="rule" data-r="UK"><h3><span class="flag">UK</span> One person, more than 50%</h3><p>More than 50% held by one designated person, directly or through companies they own or control, or control by them. Different persons are not added up.</p><a href="https://www.gov.uk/government/publications/the-us-and-uk-economic-sanctions-authorities-a-comparative-overview/the-us-and-uk-economic-sanctions-authorities-a-comparative-overview" target="_blank" rel="noopener">OFAC–OFSI comparative overview, June 2026</a></article>
+      </div>
+    </section>
+
+    <section id="explorer" class="card">
+      <div class="section-head">
+        <h2>Stories</h2>
+        <p class="small">Twelve fictional payments: the five worked examples of OFAC FAQ 401, the cases where the three regimes split, an evasion attempt, a transliterated name, a namesake, and a range. Pick one, switch the regime, and the contract recomputes the verdict.</p>
+      </div>
+      <div class="tabs" id="story-tabs" role="tablist"></div>
+      <div class="explorer">
+        <div class="graph-box">
+          <svg id="graph" role="img" aria-label="Ownership graph"></svg>
+          <div class="legend"><span class="sw t"></span>blocked (definitely) <span class="sw p"></span>possibly <span class="sw c"></span>clear <span class="sw u"></span>not yet read <span class="edge-key">arrows: who owns whom, with the share the registry prints</span></div>
+        </div>
+        <aside class="verdict-box">
+          <div class="toggle" id="regime-toggle" role="tablist">
+            <button data-r="US" role="tab">US</button><button data-r="EU" role="tab">EU</button><button data-r="UK" role="tab">UK</button>
+          </div>
+          <div class="verdict" id="verdict">…</div>
+          <p class="small" id="verdict-note"></p>
+          <ol class="path" id="path"></ol>
+          <p class="rule-text" id="rule-text"></p>
+          <p class="small src" id="assess-src"></p>
+        </aside>
+      </div>
+      <div class="story-foot">
+        <p id="story-summary"></p>
+        <p class="small" id="story-links"></p>
+      </div>
+      <div class="replay">
+        <div class="replay-head"><h3>The payment, step by step</h3><button id="btn-replay" class="secondary" type="button">Replay</button><span class="small" id="replay-src"></span></div>
+        <ol class="steps-log" id="replay-steps"></ol>
+      </div>
+    </section>
+
+    <section id="sandbox" class="card">
+      <div class="section-head">
+        <h2>Sandbox</h2>
+        <p class="small">Change the shares and the flags. Each change asks the contract's <code>assess_graph</code> view, the same code that settles payments, for all three regimes.</p>
+      </div>
+      <div class="sandbox">
+        <div class="sb-controls" id="sb-controls"></div>
+        <div class="sb-out" id="sb-out"></div>
+      </div>
+    </section>
+
+    <section id="try" class="card">
+      <div class="section-head">
+        <h2>Try it on GenLayer Studio</h2>
+        <p class="small">Open a real payment on the try contract. Three temporary Studio accounts live in this browser (payer, payee and the demo authority); get test GEN from the Studio faucet. Every step is a transaction you can follow on the explorer.</p>
+        <p class="small" id="desk-line"></p>
+      </div>
+      <div class="accounts">
+        <div class="acct"><b>Payer</b><button type="button" data-temp="payer">Create</button><button type="button" class="secondary" data-fund="payer">Get test GEN</button><code id="payer-addr"></code><div class="small" id="payer-bal"></div></div>
+        <div class="acct"><b>Payee</b><button type="button" data-temp="payee">Create</button><button type="button" class="secondary" data-fund="payee">Get test GEN</button><code id="payee-addr"></code><div class="small" id="payee-bal"></div></div>
+        <div class="acct"><b>Authority (demo)</b><button type="button" data-temp="authority">Create</button><button type="button" class="secondary" data-fund="authority">Get test GEN</button><code id="authority-addr"></code><div class="small" id="authority-bal"></div></div>
+      </div>
+      <p class="error" id="acct-error" hidden></p>
+      <div class="open-row">
+        <label>Pay <select id="try-story"></select></label>
+        <label>under <select id="try-regime"><option>US</option><option>EU</option><option>UK</option></select></label>
+        <label>list edition <select id="try-edition"></select></label>
+        <button type="button" id="btn-open">Open the payment (1 GEN)</button>
+      </div>
+      <div class="life" id="life" hidden>
+        <div class="life-what" id="life-what"></div>
+        <ol class="lifesteps" id="steps"></ol>
+        <div class="small" id="life-hash"></div>
+        <div class="small" id="life-votes"></div>
+        <div class="life-note" id="life-note"></div>
+      </div>
+      <div class="cases-head"><h3>Your payments</h3><button type="button" class="secondary" id="btn-refresh">Refresh</button></div>
+      <div id="cases"></div>
+    </section>
+
+    <section id="runs" class="card">
+      <div class="section-head">
+        <h2>Recorded runs</h2>
+        <p class="small">Every story run on GenLayer Studio, one contract per story, each transaction re-checked against the chain afterwards by <code>tools/verify.py</code>.</p>
+      </div>
+      <div id="runs-box"><p class="small">Loading…</p></div>
+    </section>
+
+    <section id="how" class="card prose">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Open and fund.</b> The payer names the company by its registry id, the regime (US, EU or UK), the list edition and the amount, and funds it. URLs are never supplied by anyone: the contract builds them from ids.</li>
+        <li><b>Validators read the registry.</b> For each company, every validator renders its registry page and the regime's list. Code checks the page and whether the company is itself listed; the validator's model copies the holders and the share each holds as printed (an exact figure, share counts, or a range such as "more than 25% but not more than 50%") and any control rights. Code converts every figure to an exact fraction and checks that every id and figure is on the page. Validators must agree on the result exactly.</li>
+        <li><b>Validators screen the people.</b> Every validator compares the person's registry record with the list and answers SAME, DIFFERENT or UNSURE, across Cyrillic, Arabic and Latin scripts, aliases, word order and dates of birth. Only the verdict and the list entry id are stored.</li>
+        <li><b>Code applies the law.</b> Two least fixed points over the graph with interval arithmetic: what is definitely owned by listed persons, and what possibly is. Definitely: BLOCKED. Not even possibly: CLEAR. Otherwise INDETERMINATE.</li>
+        <li><b>Money moves, separately and deterministically.</b> CLEAR pays the payee. BLOCKED moves the amount to a frozen vault with a report of the ownership path. INDETERMINATE holds it: a bonded review reads the full share register or the full list entry, and the terms decide whether the payer may take it back after a hold window. A licence or a delisting by the authority unblocks it.</li>
+      </ol>
+      <h3>Why GenLayer</h3>
+      <p>The judgment calls (is this Cyrillic name that Latin list entry? what does this registry page say about who owns what?) need many independent readers who must agree before money moves, and the arithmetic must be visible and exact. A single compliance server gives neither. Here the validators judge, the code decides, and the contract holds the money.</p>
+      <h3>Prior art, with credit</h3>
+      <p class="small">HarrisonJL/sanctionsscreen (GenLayer name and address screening against the US list; its README lists the 50% rule and the UK/EU lists as not covered), HarrisonJL/kybdesk, bars26/genlayer-sanctionsgate, the Chainalysis sanctions oracle (addresses only), and the closed commercial tools Sayari and Castellum.AI. Contract patterns, tests, tools and this page's skeleton are reused from Brilliant Nodes' MAC Desk.</p>
+      <p class="small"><a href="https://github.com/brilliantnodes/fifty-percent/blob/main/DESIGN.md" target="_blank" rel="noopener">Design note</a> · <a href="https://github.com/brilliantnodes/fifty-percent" target="_blank" rel="noopener">Source and tests</a> · <a href="./registry/index.html">Fictional registry pages</a> · <a href="./lists/index.html">Fictional lists</a></p>
+    </section>
+  </main>
+  <footer class="wrap small">Fifty Percent by Brilliant Nodes · a GenLayer research demonstration · fictional data · test GEN only · not legal or compliance advice.</footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

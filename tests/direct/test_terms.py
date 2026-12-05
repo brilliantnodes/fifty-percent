@@ -52,11 +52,10 @@ def test_unknown_and_missing_fields(env):
     ("payee_id", "c-100001", "payee_id must be a company"),
     ("payee", "0x1234", "payee must be an address"),
     ("payee", "0x" + "0" * 40, "payee must not be the zero address"),
-    ("authority", "nobody", "authority must be an address"),
     ("regime", "UN", "regime must be US, EU or UK"),
     ("regime", "us", "regime must be US, EU or UK"),
-    ("list_edition", "2026-02-30", "list_edition must be a date"),
-    ("list_edition", "1 Dec 2026", "list_edition must be a date"),
+    ("authority", "0x" + "1" * 40, "unknown field: authority"),
+    ("list_edition", "2026-12-01", "unknown field: list_edition"),
     ("amount_wei", 0, "amount_wei must be a whole number"),
     ("amount_wei", "010", "amount_wei must be a whole number"),
     ("amount_wei", str(10**30 + 1), "amount_wei must be a whole number"),
@@ -76,8 +75,29 @@ def test_field_refusals(env, field, value, msg):
 def test_parties_must_differ(env):
     e = env
     refused(e, T(e, payee=e.hex["payer"]), "the payee must not be the payer")
-    refused(e, T(e, authority=e.hex["payer"]), "the authority must be neither the payer nor the payee")
-    refused(e, T(e, authority=e.hex["payee"]), "the authority must be neither the payer nor the payee")
+    refused(e, T(e, payee=e.hex["authority"]), "neither the payer nor the payee may be the authority")
+    with e.vm.expect_revert("neither the payer nor the payee may be the authority"):
+        call(e, "open_case", json.dumps(T(e)), who="authority", when=OPEN)
+
+
+def test_the_authority_and_the_edition_come_from_the_contract(env):
+    e = env
+    t = e.c.totals()
+    assert t["authority"] == e.hex["authority"] and t["edition"] == "2026-12-01" and t["editions"] == ["2026-12-01"]
+    call(e, "open_case", json.dumps(T(e)), who="payer", when=OPEN)
+    d = e.c.get_case(0)
+    assert d["edition"] == "2026-12-01" and d["authority"] == e.hex["authority"]
+
+
+@pytest.mark.parametrize("auth,edition,msg", [
+    ("0x1234", "2026-12-01", "authority must be an address"),
+    ("0x" + "0" * 40, "2026-12-01", "authority must not be the zero address"),
+    ("0x" + "a" * 40, "2026-13-01", "edition must be a date"),
+    ("0x" + "a" * 40, "1 Dec 2026", "edition must be a date"),
+])
+def test_constructor_refusals(direct_vm, direct_deploy, auth, edition, msg):
+    with direct_vm.expect_revert(msg):
+        direct_deploy("contracts/fifty_percent.py", auth, edition)
 
 
 @pytest.mark.parametrize("windows,msg", [

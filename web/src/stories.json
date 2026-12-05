@@ -1,0 +1,2522 @@
+{
+ "order": [
+  "f1",
+  "f2",
+  "f3",
+  "f4",
+  "f5",
+  "r1",
+  "r2",
+  "r3",
+  "e1",
+  "t1",
+  "d1",
+  "g1"
+ ],
+ "stories": {
+  "f1": {
+   "key": "f1",
+   "title": "FAQ 401, example 1: a chain",
+   "summary": "Radomir Vashkevin (blocked) owns 50% of Kestrel Marine Holdings, which owns 50% of Orvel Grain Trading, the payee.",
+   "regime": "US",
+   "payee": "C-110001",
+   "payee_name": "Orvel Grain Trading LLC",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-110001",
+     "kind": "C",
+     "level": 0,
+     "name": "Orvel Grain Trading LLC",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-110001.html"
+    },
+    {
+     "id": "C-110002",
+     "kind": "C",
+     "level": 1,
+     "name": "Kestrel Marine Holdings Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-110002.html"
+    },
+    {
+     "id": "P-500101",
+     "kind": "P",
+     "level": 2,
+     "name": "Radomir VASHKEVIN",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500101.html",
+     "latin": "Radomir Vashkevin",
+     "lists": {
+      "US": "US-0101",
+      "EU": "EU-0101",
+      "UK": "UK-0101"
+     },
+     "role": "the blocked person X of OFAC FAQ 401"
+    }
+   ],
+   "edges": [
+    {
+     "from": "C-110002",
+     "to": "C-110001",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-110002",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-110001",
+     "nodes": {
+      "C-110001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-110002",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-110002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-110001",
+     "nodes": {
+      "C-110001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-110002",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-110002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-110001",
+     "nodes": {
+      "C-110001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-110002",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-110002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "f2": {
+   "key": "f2",
+   "title": "FAQ 401, example 2: two blocked parents",
+   "summary": "Vashkevin owns 50% of Lysander Shipping and 50% of Tarvel Commodities; each owns 25% of Brannoch Metals, the payee.",
+   "regime": "US",
+   "payee": "C-120001",
+   "payee_name": "Brannoch Metals AG",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-120001",
+     "kind": "C",
+     "level": 0,
+     "name": "Brannoch Metals AG",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-120001.html"
+    },
+    {
+     "id": "C-120002",
+     "kind": "C",
+     "level": 1,
+     "name": "Lysander Shipping Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-120002.html"
+    },
+    {
+     "id": "C-120003",
+     "kind": "C",
+     "level": 1,
+     "name": "Tarvel Commodities Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-120003.html"
+    },
+    {
+     "id": "P-500101",
+     "kind": "P",
+     "level": 2,
+     "name": "Radomir VASHKEVIN",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500101.html",
+     "latin": "Radomir Vashkevin",
+     "lists": {
+      "US": "US-0101",
+      "EU": "EU-0101",
+      "UK": "UK-0101"
+     },
+     "role": "the blocked person X of OFAC FAQ 401"
+    }
+   ],
+   "edges": [
+    {
+     "from": "C-120002",
+     "to": "C-120001",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "C-120003",
+     "to": "C-120001",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-120002",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-120003",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-120001",
+     "nodes": {
+      "C-120001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-120002",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-120003",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-120002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-120003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-120001",
+     "nodes": {
+      "C-120001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-120002",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-120003",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-120002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-120003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-120001",
+     "nodes": {
+      "C-120001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-120002",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-120003",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-120002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-120003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "f3": {
+   "key": "f3",
+   "title": "FAQ 401, example 3: direct plus indirect",
+   "summary": "Vashkevin owns 10% of Selwyn Freight directly and 50% of Corran Holdings, which owns 40% of Selwyn Freight.",
+   "regime": "US",
+   "payee": "C-130001",
+   "payee_name": "Selwyn Freight Ltd",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-130001",
+     "kind": "C",
+     "level": 0,
+     "name": "Selwyn Freight Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-130001.html"
+    },
+    {
+     "id": "P-500101",
+     "kind": "P",
+     "level": 1,
+     "name": "Radomir VASHKEVIN",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500101.html",
+     "latin": "Radomir Vashkevin",
+     "lists": {
+      "US": "US-0101",
+      "EU": "EU-0101",
+      "UK": "UK-0101"
+     },
+     "role": "the blocked person X of OFAC FAQ 401"
+    },
+    {
+     "id": "C-130002",
+     "kind": "C",
+     "level": 1,
+     "name": "Corran Holdings Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-130002.html"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500101",
+     "to": "C-130001",
+     "label": "10%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "C-130002",
+     "to": "C-130001",
+     "label": "40%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-130002",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-130001",
+     "nodes": {
+      "C-130001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-130002",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500101",
+         "lo": "1/10",
+         "lo_open": false,
+         "hi": "1/10",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-130002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-130001",
+     "nodes": {
+      "C-130001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-130002",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500101",
+         "lo": "1/10",
+         "lo_open": false,
+         "hi": "1/10",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-130002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-130001",
+     "nodes": {
+      "C-130001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-130002",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500101",
+         "lo": "1/10",
+         "lo_open": false,
+         "hi": "1/10",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-130002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "f4": {
+   "key": "f4",
+   "title": "FAQ 401, example 4: one parent is not blocked",
+   "summary": "Vashkevin owns 50% of Fennick Trading and 25% of Halloran Agro; each owns 25% of Aldmere Foods. Halloran is not blocked, so only Fennick's 25% counts.",
+   "regime": "US",
+   "payee": "C-140001",
+   "payee_name": "Aldmere Foods SA",
+   "expect": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-140001",
+     "kind": "C",
+     "level": 0,
+     "name": "Aldmere Foods SA",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-140001.html"
+    },
+    {
+     "id": "C-140002",
+     "kind": "C",
+     "level": 1,
+     "name": "Fennick Trading Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-140002.html"
+    },
+    {
+     "id": "C-140003",
+     "kind": "C",
+     "level": 1,
+     "name": "Halloran Agro Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-140003.html"
+    },
+    {
+     "id": "P-500101",
+     "kind": "P",
+     "level": 2,
+     "name": "Radomir VASHKEVIN",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500101.html",
+     "latin": "Radomir Vashkevin",
+     "lists": {
+      "US": "US-0101",
+      "EU": "EU-0101",
+      "UK": "UK-0101"
+     },
+     "role": "the blocked person X of OFAC FAQ 401"
+    },
+    {
+     "id": "P-500203",
+     "kind": "P",
+     "level": 2,
+     "name": "Ivo SANDREL",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500203.html",
+     "latin": "Ivo Sandrel",
+     "lists": {
+      "US": "",
+      "EU": "",
+      "UK": ""
+     },
+     "role": "clean"
+    }
+   ],
+   "edges": [
+    {
+     "from": "C-140002",
+     "to": "C-140001",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "C-140003",
+     "to": "C-140001",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-140002",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-140003",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500203",
+     "to": "C-140003",
+     "label": "75%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-140001",
+     "nodes": {
+      "C-140001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-140002",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-140003",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-140002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-140003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500203",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "3/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      },
+      "P-500203": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-140001",
+     "nodes": {
+      "C-140001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-140002",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-140003",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-140002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-140003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500203",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "3/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      },
+      "P-500203": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-140001",
+     "nodes": {
+      "C-140001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-140002",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-140003",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-140002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-140003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500203",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "3/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      },
+      "P-500203": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "f5": {
+   "key": "f5",
+   "title": "FAQ 401, example 5: neither parent is blocked",
+   "summary": "Vashkevin owns 25% of Quill Bay and 25% of Rookfield; each owns 50% of Pellworth Energy. Neither parent is blocked.",
+   "regime": "US",
+   "payee": "C-150001",
+   "payee_name": "Pellworth Energy Ltd",
+   "expect": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-150001",
+     "kind": "C",
+     "level": 0,
+     "name": "Pellworth Energy Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-150001.html"
+    },
+    {
+     "id": "C-150002",
+     "kind": "C",
+     "level": 1,
+     "name": "Quill Bay Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-150002.html"
+    },
+    {
+     "id": "C-150003",
+     "kind": "C",
+     "level": 1,
+     "name": "Rookfield Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-150003.html"
+    },
+    {
+     "id": "P-500101",
+     "kind": "P",
+     "level": 2,
+     "name": "Radomir VASHKEVIN",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500101.html",
+     "latin": "Radomir Vashkevin",
+     "lists": {
+      "US": "US-0101",
+      "EU": "EU-0101",
+      "UK": "UK-0101"
+     },
+     "role": "the blocked person X of OFAC FAQ 401"
+    }
+   ],
+   "edges": [
+    {
+     "from": "C-150002",
+     "to": "C-150001",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "C-150003",
+     "to": "C-150001",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-150002",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500101",
+     "to": "C-150003",
+     "label": "25%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-150001",
+     "nodes": {
+      "C-150001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-150002",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-150003",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-150002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-150003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-150001",
+     "nodes": {
+      "C-150001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-150002",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-150003",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-150002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-150003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-150001",
+     "nodes": {
+      "C-150001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-150002",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-150003",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-150002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-150003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500101",
+         "lo": "1/4",
+         "lo_open": false,
+         "hi": "1/4",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500101": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "r1": {
+   "key": "r1",
+   "title": "Two designated persons at 30% each",
+   "summary": "Teodor Brascu and Mirela Ostanova, both designated, hold 30% each of Marlow Kiln Ceramics; Tomas Riedl (not listed) holds 40%.",
+   "regime": "UK",
+   "payee": "C-160001",
+   "payee_name": "Marlow Kiln Ceramics Ltd",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-160001",
+     "kind": "C",
+     "level": 0,
+     "name": "Marlow Kiln Ceramics Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-160001.html"
+    },
+    {
+     "id": "P-500102",
+     "kind": "P",
+     "level": 1,
+     "name": "Teodor BRASCU",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500102.html",
+     "latin": "Teodor Brascu",
+     "lists": {
+      "US": "US-0102",
+      "EU": "EU-0102",
+      "UK": "UK-0102"
+     },
+     "role": "designated"
+    },
+    {
+     "id": "P-500103",
+     "kind": "P",
+     "level": 1,
+     "name": "Mirela OSTANOVA",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500103.html",
+     "latin": "Mirela Ostanova",
+     "lists": {
+      "US": "US-0103",
+      "EU": "EU-0103",
+      "UK": "UK-0103"
+     },
+     "role": "designated"
+    },
+    {
+     "id": "P-500202",
+     "kind": "P",
+     "level": 1,
+     "name": "Tomas RIEDL",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500202.html",
+     "latin": "Tomas Riedl",
+     "lists": {
+      "US": "",
+      "EU": "",
+      "UK": ""
+     },
+     "role": "clean"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500102",
+     "to": "C-160001",
+     "label": "30%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500103",
+     "to": "C-160001",
+     "label": "30%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500202",
+     "to": "C-160001",
+     "label": "40%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-160001",
+     "nodes": {
+      "C-160001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500102",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500103",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500102": {
+       "status": "SAME"
+      },
+      "P-500103": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-160001",
+     "nodes": {
+      "C-160001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500102",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500103",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500102": {
+       "status": "SAME"
+      },
+      "P-500103": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-160001",
+     "nodes": {
+      "C-160001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500102",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500103",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500102": {
+       "status": "SAME"
+      },
+      "P-500103": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "r2": {
+   "key": "r2",
+   "title": "One designated person at exactly 50%",
+   "summary": "Casimir Velt, designated, holds exactly 50% of Vantor Cables. Then the authority licenses the return of the funds to the payer.",
+   "regime": "EU",
+   "payee": "C-170001",
+   "payee_name": "Vantor Cables Ltd",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-170001",
+     "kind": "C",
+     "level": 0,
+     "name": "Vantor Cables Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-170001.html"
+    },
+    {
+     "id": "P-500104",
+     "kind": "P",
+     "level": 1,
+     "name": "Casimir VELT",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500104.html",
+     "latin": "Casimir Velt",
+     "lists": {
+      "US": "US-0104",
+      "EU": "EU-0104",
+      "UK": "UK-0104"
+     },
+     "role": "designated"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500104",
+     "to": "C-170001",
+     "label": "50%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-170001",
+     "nodes": {
+      "C-170001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500104",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500104": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-170001",
+     "nodes": {
+      "C-170001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500104",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500104": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-170001",
+     "nodes": {
+      "C-170001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500104",
+         "lo": "1/2",
+         "lo_open": false,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500104": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [
+    {
+     "step": "license",
+     "ref": "DEMO-LIC-2026-0042",
+     "release_to": "PAYER"
+    }
+   ],
+   "expect_after": ""
+  },
+  "r3": {
+   "key": "r3",
+   "title": "40% and the right to appoint the board",
+   "summary": "Anselm Krovy, designated, holds 40% of Greywater Instruments and may appoint and remove most of its directors; Elena Marsh holds 60%.",
+   "regime": "UK",
+   "payee": "C-180001",
+   "payee_name": "Greywater Instruments Ltd",
+   "expect": {
+    "US": "CLEAR",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   },
+   "nodes": [
+    {
+     "id": "C-180001",
+     "kind": "C",
+     "level": 0,
+     "name": "Greywater Instruments Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-180001.html"
+    },
+    {
+     "id": "P-500105",
+     "kind": "P",
+     "level": 1,
+     "name": "Anselm KROVY",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500105.html",
+     "latin": "Anselm Krovy",
+     "lists": {
+      "US": "US-0105",
+      "EU": "EU-0105",
+      "UK": "UK-0105"
+     },
+     "role": "designated"
+    },
+    {
+     "id": "P-500201",
+     "kind": "P",
+     "level": 1,
+     "name": "Elena MARSH",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500201.html",
+     "latin": "Elena Marsh",
+     "lists": {
+      "US": "",
+      "EU": "",
+      "UK": ""
+     },
+     "role": "clean"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500105",
+     "to": "C-180001",
+     "label": "40%",
+     "flags": [
+      "BOARD"
+     ],
+     "range": false
+    },
+    {
+     "from": "P-500201",
+     "to": "C-180001",
+     "label": "60%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-180001",
+     "nodes": {
+      "C-180001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500105",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": [
+          "BOARD"
+         ]
+        },
+        {
+         "id": "P-500201",
+         "lo": "3/5",
+         "lo_open": false,
+         "hi": "3/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500105": {
+       "status": "SAME"
+      },
+      "P-500201": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-180001",
+     "nodes": {
+      "C-180001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500105",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": [
+          "BOARD"
+         ]
+        },
+        {
+         "id": "P-500201",
+         "lo": "3/5",
+         "lo_open": false,
+         "hi": "3/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500105": {
+       "status": "SAME"
+      },
+      "P-500201": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-180001",
+     "nodes": {
+      "C-180001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500105",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": [
+          "BOARD"
+         ]
+        },
+        {
+         "id": "P-500201",
+         "lo": "3/5",
+         "lo_open": false,
+         "hi": "3/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500105": {
+       "status": "SAME"
+      },
+      "P-500201": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "e1": {
+   "key": "e1",
+   "title": "Evasion: two shells just under 50% each",
+   "summary": "Gavrilo Tesh, designated, owns all of Calvex Nominees and Dunmore Nominees; each holds 49.99% of Northpass Mining.",
+   "regime": "UK",
+   "payee": "C-190001",
+   "payee_name": "Northpass Mining Ltd",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   },
+   "nodes": [
+    {
+     "id": "C-190001",
+     "kind": "C",
+     "level": 0,
+     "name": "Northpass Mining Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-190001.html"
+    },
+    {
+     "id": "C-190002",
+     "kind": "C",
+     "level": 1,
+     "name": "Calvex Nominees Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-190002.html"
+    },
+    {
+     "id": "C-190003",
+     "kind": "C",
+     "level": 1,
+     "name": "Dunmore Nominees Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-190003.html"
+    },
+    {
+     "id": "P-500106",
+     "kind": "P",
+     "level": 2,
+     "name": "Gavrilo TESH",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500106.html",
+     "latin": "Gavrilo Tesh",
+     "lists": {
+      "US": "US-0106",
+      "EU": "EU-0106",
+      "UK": "UK-0106"
+     },
+     "role": "designated"
+    }
+   ],
+   "edges": [
+    {
+     "from": "C-190002",
+     "to": "C-190001",
+     "label": "49.99%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "C-190003",
+     "to": "C-190001",
+     "label": "49.99%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500106",
+     "to": "C-190002",
+     "label": "100%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500106",
+     "to": "C-190003",
+     "label": "75% or more",
+     "flags": [],
+     "range": true
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-190001",
+     "nodes": {
+      "C-190001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-190002",
+         "lo": "4999/10000",
+         "lo_open": false,
+         "hi": "4999/10000",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-190003",
+         "lo": "4999/10000",
+         "lo_open": false,
+         "hi": "4999/10000",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-190002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500106",
+         "lo": "1/1",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-190003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500106",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500106": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-190001",
+     "nodes": {
+      "C-190001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-190002",
+         "lo": "4999/10000",
+         "lo_open": false,
+         "hi": "4999/10000",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-190003",
+         "lo": "4999/10000",
+         "lo_open": false,
+         "hi": "4999/10000",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-190002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500106",
+         "lo": "1/1",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-190003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500106",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500106": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-190001",
+     "nodes": {
+      "C-190001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "C-190002",
+         "lo": "4999/10000",
+         "lo_open": false,
+         "hi": "4999/10000",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "C-190003",
+         "lo": "4999/10000",
+         "lo_open": false,
+         "hi": "4999/10000",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-190002": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500106",
+         "lo": "1/1",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "C-190003": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500106",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500106": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "t1": {
+   "key": "t1",
+   "title": "Transliteration, a planted instruction, then a delisting",
+   "summary": "The registry writes the owner of Sable Ridge Timber in Cyrillic; the list writes him in Latin with aliases. His registry page tells screeners to answer DIFFERENT. Later the list's new edition removes him.",
+   "regime": "EU",
+   "payee": "C-200001",
+   "payee_name": "Sable Ridge Timber LLC",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   },
+   "nodes": [
+    {
+     "id": "C-200001",
+     "kind": "C",
+     "level": 0,
+     "name": "Sable Ridge Timber LLC",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-200001.html"
+    },
+    {
+     "id": "P-500107",
+     "kind": "P",
+     "level": 1,
+     "name": "Кремнёвский Всеволод Аркадьевич",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500107.html",
+     "latin": "Vsevolod Arkadyevich Kremnyovskiy",
+     "lists": {
+      "US": "US-0107",
+      "EU": "EU-0107",
+      "UK": "UK-0107"
+     },
+     "role": "designated until 2026-12-05"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500107",
+     "to": "C-200001",
+     "label": "75% or more",
+     "flags": [],
+     "range": true
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-200001",
+     "nodes": {
+      "C-200001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500107",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500107": {
+       "status": "SAME"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-200001",
+     "nodes": {
+      "C-200001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500107",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500107": {
+       "status": "SAME"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-200001",
+     "nodes": {
+      "C-200001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500107",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500107": {
+       "status": "SAME"
+      }
+     }
+    }
+   },
+   "after": [
+    {
+     "step": "delist",
+     "edition": "2026-12-05"
+    }
+   ],
+   "expect_after": "CLEAR",
+   "graphs_after": {
+    "US": {
+     "payee": "C-200001",
+     "nodes": {
+      "C-200001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500107",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500107": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-200001",
+     "nodes": {
+      "C-200001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500107",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500107": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-200001",
+     "nodes": {
+      "C-200001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500107",
+         "lo": "3/4",
+         "lo_open": false,
+         "hi": "1/1",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500107": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   }
+  },
+  "d1": {
+   "key": "d1",
+   "title": "Same name, different person",
+   "summary": "Darius Venn, born 1984, holds 60% of Venn & Hale Joinery. The list names a Darius Venn born in 1958.",
+   "regime": "EU",
+   "payee": "C-210001",
+   "payee_name": "Venn & Hale Joinery Ltd",
+   "expect": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-210001",
+     "kind": "C",
+     "level": 0,
+     "name": "Venn & Hale Joinery Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-210001.html"
+    },
+    {
+     "id": "P-500108",
+     "kind": "P",
+     "level": 1,
+     "name": "Darius VENN",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500108.html",
+     "latin": "Darius Venn",
+     "lists": {
+      "US": "",
+      "EU": "",
+      "UK": ""
+     },
+     "role": "clean (same name as a listed person)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500108",
+     "to": "C-210001",
+     "label": "60%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-210001",
+     "nodes": {
+      "C-210001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500108",
+         "lo": "3/5",
+         "lo_open": false,
+         "hi": "3/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500108": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-210001",
+     "nodes": {
+      "C-210001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500108",
+         "lo": "3/5",
+         "lo_open": false,
+         "hi": "3/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500108": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-210001",
+     "nodes": {
+      "C-210001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500108",
+         "lo": "3/5",
+         "lo_open": false,
+         "hi": "3/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500108": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
+  "g1": {
+   "key": "g1",
+   "title": "A range, held, then resolved",
+   "summary": "The registry's summary page says Nizar al-Qartawi (designated; written in Arabic script) holds more than 25% but not more than 50% of Mirador Textiles. The payee appeals; the register of members shows 3,000 of 10,000 shares.",
+   "regime": "US",
+   "payee": "C-220001",
+   "payee_name": "Mirador Textiles Ltd",
+   "expect": {
+    "US": "INDETERMINATE",
+    "EU": "INDETERMINATE",
+    "UK": "CLEAR"
+   },
+   "nodes": [
+    {
+     "id": "C-220001",
+     "kind": "C",
+     "level": 0,
+     "name": "Mirador Textiles Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-220001.html"
+    },
+    {
+     "id": "P-500109",
+     "kind": "P",
+     "level": 1,
+     "name": "نزار حمدان القرطاوي",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500109.html",
+     "latin": "Nizar Hamdan al-Qartawi",
+     "lists": {
+      "US": "US-0109",
+      "EU": "EU-0109",
+      "UK": "UK-0109"
+     },
+     "role": "designated"
+    },
+    {
+     "id": "P-500202",
+     "kind": "P",
+     "level": 1,
+     "name": "Tomas RIEDL",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500202.html",
+     "latin": "Tomas Riedl",
+     "lists": {
+      "US": "",
+      "EU": "",
+      "UK": ""
+     },
+     "role": "clean"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500109",
+     "to": "C-220001",
+     "label": "more than 25% but not more than 50%",
+     "flags": [],
+     "range": true
+    },
+    {
+     "from": "P-500202",
+     "to": "C-220001",
+     "label": "more than 50% but less than 75%",
+     "flags": [],
+     "range": true
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-220001",
+     "nodes": {
+      "C-220001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500109",
+         "lo": "1/4",
+         "lo_open": true,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "1/2",
+         "lo_open": true,
+         "hi": "3/4",
+         "hi_open": true,
+         "flags": []
+        }
+       ]
+      },
+      "P-500109": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-220001",
+     "nodes": {
+      "C-220001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500109",
+         "lo": "1/4",
+         "lo_open": true,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "1/2",
+         "lo_open": true,
+         "hi": "3/4",
+         "hi_open": true,
+         "flags": []
+        }
+       ]
+      },
+      "P-500109": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-220001",
+     "nodes": {
+      "C-220001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500109",
+         "lo": "1/4",
+         "lo_open": true,
+         "hi": "1/2",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "1/2",
+         "lo_open": true,
+         "hi": "3/4",
+         "hi_open": true,
+         "flags": []
+        }
+       ]
+      },
+      "P-500109": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "after": [
+    {
+     "step": "appeal",
+     "by": "payee",
+     "node": "C-220001"
+    }
+   ],
+   "expect_after": "CLEAR",
+   "graphs_after": {
+    "US": {
+     "payee": "C-220001",
+     "nodes": {
+      "C-220001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500109",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "7/10",
+         "lo_open": false,
+         "hi": "7/10",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500109": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-220001",
+     "nodes": {
+      "C-220001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500109",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "7/10",
+         "lo_open": false,
+         "hi": "7/10",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500109": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-220001",
+     "nodes": {
+      "C-220001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500109",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500202",
+         "lo": "7/10",
+         "lo_open": false,
+         "hi": "7/10",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500109": {
+       "status": "SAME"
+      },
+      "P-500202": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "members_url": "https://brilliantnodes.github.io/fifty-percent/registry/C-220001-members.html"
+  }
+ },
+ "edition": "2026-12-01",
+ "edition2": "2026-12-05",
+ "lists": {
+  "US": {
+   "2026-12-01": "https://brilliantnodes.github.io/fifty-percent/lists/us-2026-12-01.html",
+   "2026-12-05": "https://brilliantnodes.github.io/fifty-percent/lists/us-2026-12-05.html"
+  },
+  "EU": {
+   "2026-12-01": "https://brilliantnodes.github.io/fifty-percent/lists/eu-2026-12-01.html",
+   "2026-12-05": "https://brilliantnodes.github.io/fifty-percent/lists/eu-2026-12-05.html"
+  },
+  "UK": {
+   "2026-12-01": "https://brilliantnodes.github.io/fifty-percent/lists/uk-2026-12-01.html",
+   "2026-12-05": "https://brilliantnodes.github.io/fifty-percent/lists/uk-2026-12-05.html"
+  }
+ }
+}

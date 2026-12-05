@@ -267,7 +267,7 @@ def random_graph(rng):
                 if hid == cid or room <= 0:
                     continue
                 kind = rng.random()
-                flags = [rng.choice(["BOARD", "VOTING", "INFLUENCE"])] if rng.random() < 0.15 else []
+                flags = [rng.choice(["BOARD", "VOTING", "INFLUENCE", "SIGNIFICANT"])] if rng.random() < 0.18 else []
                 if kind < 0.6:
                     v = rng.choice([10, 20, 25, 30, 40, 49, 50, 51, 60, 100])
                     v = min(v, room)
@@ -282,12 +282,17 @@ def random_graph(rng):
                     hs.append(band(hid, str(lo), rng.random() < 0.5 and lo < hi, str(hi), rng.random() < 0.5 and lo < hi, flags=flags))
             hs = sorted({h["id"]: h for h in hs}.values(), key=lambda h: h["id"])
         nodes[cid] = {"status": st, "holders": hs}
+        if st == "LISTED" and rng.random() < 0.5:
+            nodes[cid]["entry"] = rng.choice(["US-0001", "US-0002"])
     for pid in pers:
-        nodes[pid] = {"status": rng.choice(["SAME", "SAME", "DIFFERENT", "DIFFERENT", "UNSURE", "UNKNOWN"])}
+        st = rng.choice(["SAME", "SAME", "DIFFERENT", "DIFFERENT", "UNSURE", "UNKNOWN"])
+        nodes[pid] = {"status": st}
+        if st in ("SAME", "UNSURE") and rng.random() < 0.7:
+            nodes[pid]["entry"] = rng.choice(["US-0001", "US-0002", "US-0003"])  # records may match the same list entry
     return {"payee": comps[0], "nodes": nodes}
 
 
-@pytest.mark.parametrize("seed", range(12))
+@pytest.mark.parametrize("seed", range(16))
 def test_contract_equals_reference_on_random_graphs(env, mod, seed):
     rng = random.Random(seed)
     for _ in range(25):
@@ -352,3 +357,66 @@ def test_rules_view_states_the_three_rules(env):
     assert "appoint or remove a majority" in r["regimes"]["EU"] and "more than 50%" in r["regimes"]["UK"]
     assert r["flags_count_in"] == {"US": [], "EU": ["BOARD", "VOTING", "INFLUENCE"], "UK": ["BOARD", "VOTING", "INFLUENCE"]}
     assert "not legal or compliance advice" in r["disclaimer"]
+
+
+# ------------------------------------------------------------------ UK: a designated person is a list entry, not a registry record
+
+
+def test_uk_two_records_of_one_listed_person_add_up(env):
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "30"), exact(Z, "40")]}, {X: ("SAME", "UK-0117"), Y: ("SAME", "UK-0117"), Z: "DIFFERENT"})
+    check(env, g, "BLOCKED", "BLOCKED", "BLOCKED")
+    p = run(env, g, UK)["path"]
+    assert p[0]["node"] == T and p[0]["person"] == "UK-0117" and p[0]["total"] == "3/5", p
+
+
+def test_uk_two_records_of_two_listed_persons_do_not(env):
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: ("SAME", "UK-0101"), Y: ("SAME", "UK-0102")})
+    check(env, g, "BLOCKED", "BLOCKED", "CLEAR")
+
+
+def test_uk_records_without_entries_are_never_merged(env):
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: "SAME", Y: "SAME"})
+    check(env, g, "BLOCKED", "BLOCKED", "CLEAR")
+
+
+def test_uk_an_unsure_record_matching_the_same_entry_makes_it_possible(env):
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: ("SAME", "UK-0117"), Y: ("UNSURE", "UK-0117")})
+    check(env, g, "INDETERMINATE", "INDETERMINATE", "INDETERMINATE")
+
+
+def test_uk_an_unscreened_record_may_be_the_same_person(env):
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: ("SAME", "UK-0117"), Y: "UNKNOWN"})
+    check(env, g, "INDETERMINATE", "INDETERMINATE", "INDETERMINATE")
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: "UNKNOWN", Y: "UNKNOWN"})
+    check(env, g, "INDETERMINATE", "INDETERMINATE", "INDETERMINATE")  # the unknown records together may be one person
+
+
+def test_uk_a_listed_company_and_a_person_on_one_entry(env):
+    g = graph(T, {T: [exact(A, "30"), exact(X, "21")]}, {X: ("SAME", "UK-0201")}, listed={A: "UK-0201"})
+    check(env, g, "BLOCKED", "BLOCKED", "BLOCKED")
+
+
+def test_uk_one_persons_two_records_through_companies(env):
+    g = graph(T, {A: [exact(X, "60")], B: [exact(Y, "60")], T: [exact(A, "30"), exact(B, "30")]}, {X: ("SAME", "UK-0117"), Y: ("SAME", "UK-0117")})
+    check(env, g, "BLOCKED", "BLOCKED", "BLOCKED")
+
+
+# ------------------------------------------------------------------ influence short of dominant
+
+
+def test_significant_influence_is_possible_control_only(env):
+    check(env, graph(T, {T: [exact(X, "40", flags=["SIGNIFICANT"]), exact(Y, "60")]}, {X: "SAME", Y: "DIFFERENT"}), "CLEAR", "INDETERMINATE", "INDETERMINATE")
+    check(env, graph(T, {T: [exact(X, "40", flags=["INFLUENCE"])]}, {X: "SAME"}), "CLEAR", "BLOCKED", "BLOCKED")
+
+
+def test_significant_influence_of_a_clean_holder_counts_for_nothing(env):
+    check(env, graph(T, {T: [exact(X, "40", flags=["SIGNIFICANT"])]}, {X: "DIFFERENT"}), "CLEAR", "CLEAR", "CLEAR")
+
+
+def test_assess_graph_checks_entries(env):
+    ok = json.dumps({"payee": T, "nodes": {T: {"status": "READ", "holders": [exact(X, "60")]}, X: {"status": "SAME", "entry": "EU-0101"}}})
+    assert env.c.assess_graph(ok, UK)["result"] == "BLOCKED"
+    for bad in ({X: {"status": "DIFFERENT", "entry": "EU-0101"}}, {X: {"status": "SAME", "entry": "EU-101"}}, {X: {"status": "SAME", "entry": 7}}):
+        raw = json.dumps({"payee": T, "nodes": {T: {"status": "READ", "holders": [exact(X, "60")]}, **bad}})
+        with env.vm.expect_revert("an entry id"):
+            env.c.assess_graph(raw, US)

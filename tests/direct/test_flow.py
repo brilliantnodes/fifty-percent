@@ -235,9 +235,14 @@ def appeal(e, node, who="payee", value=BOND, when=None):
 
 def test_range_appeal_reads_the_register_of_members_then_pays(env):
     e = env
-    w = held_by_range(e)
+    open_case(e, windows={"funding": 10, "walk": 10, "appeal": 30, "hold": 40})
+    fund(e)
+    w = World().company(PAYEE, (P1, "band", ("25", True, "50", False), ())).person(P1, "SAME")
+    e.world = w
+    walk(e)
+    assert settle(e)["result"] == "INDETERMINATE"
     w.members(PAYEE, (P1, "shares", ("3,000", "10,000"), ()), (P2, "shares", ("7,000", "10,000"), ())).person(P2, "DIFFERENT")
-    a = appeal(e, PAYEE)
+    a = appeal(e, PAYEE, when=case(e)["walk_until"] + 60)  # the first walk window is over; the review opens a new one
     assert a["ok"] is True and a["state"] == "REVIEW" and int(e.c.totals()["bonds_held"]) == BOND
     w.install(e.vm)
     r = call(e, "review", 0)
@@ -249,6 +254,8 @@ def test_range_appeal_reads_the_register_of_members_then_pays(env):
     out = settle(e)
     assert out["result"] == "CLEAR" and {"what": "appeal bond", "to": "payee", "wei": str(BOND)} in out["moves"], out
     assert credit(e, "payee") == AMOUNT + BOND and case(e)["appeals"][0]["state"] == "SETTLED"
+    r = call(e, "appeal", 0, PAYEE, who="payee", value=BOND)
+    assert r["ok"] is False and "only a HELD case" in r["error"]
 
 
 def test_unsure_review_same_freezes_a_payee_bond_too(env):
@@ -264,7 +271,7 @@ def test_unsure_review_same_freezes_a_payee_bond_too(env):
     assert out["result"] == "BLOCKED" and {"what": "appeal bond", "to": "vault", "wei": str(BOND)} in out["moves"], out
     t = e.c.totals()
     assert int(t["vault"]) == AMOUNT + BOND and credit(e, "payee") == 0
-    assert case(e)["frozen_bonds"] == [{"by": e.hex["payee"], "wei": str(BOND)}]
+    assert case(e)["frozen_bonds"] == [{"j": 0, "by": e.hex["payee"], "wei": str(BOND)}]
 
 
 def test_unsure_review_same_by_the_payer_returns_its_bond(env):
@@ -392,11 +399,15 @@ def test_appeal_on_a_node_that_does_not_decide(env):
     e = env
     open_case(e)
     fund(e)
-    e.world = World().company(PAYEE, (P1, "percent", "30", ()), (P2, "percent", "60", ())).person(P1, "UNSURE").person(P2, "UNSURE")
+    e.world = (World().company(PAYEE, (P1, "percent", "60", ()), (A, "percent", "40", ()))
+               .company(A, (P2, "band", ("25", True, "50", False), ())).person(P1, "UNSURE").person(P2, "DIFFERENT"))
     walk(e)
-    assert settle(e)["result"] == "INDETERMINATE"
-    # both P1 and P2 are possibly targeted, both may be appealed; a DIFFERENT holder may not
-    e2 = World().company(PAYEE, (P1, "percent", "30", ()), (P2, "percent", "60", ()))
+    out = settle(e)
+    assert out["result"] == "INDETERMINATE" and A not in out["unknown"], out
+    r = appeal(e, A)  # A's range does not matter: its only holder is not listed
+    assert r["ok"] is False and "does not decide the outcome" in r["error"], r
+    r = appeal(e, P2)
+    assert r["ok"] is False and "only a person screened UNSURE" in r["error"], r
     r = appeal(e, P1)
     assert r["ok"] is True
 
@@ -462,14 +473,15 @@ def test_licence_of_a_held_payment_and_frozen_bonds(env):
     call(e, "review", 1)
     deliver(e)
     assert settle(e, 1)["result"] == "BLOCKED"
-    call(e, "license", 1, "DEMO-LIC-4", "PAYER", who="authority")
-    assert credit(e, "payer") == 2 * AMOUNT and credit(e, "payee") == BOND  # the payee's frozen bond is returned to it
+    out = call(e, "license", 1, "DEMO-LIC-4", "PAYER", who="authority")
+    assert credit(e, "payer") == 2 * AMOUNT + BOND and credit(e, "payee") == 0  # a licence releases everything the case holds, to release_to
+    assert out["moves"] == [{"what": "payment and frozen bonds", "to": "payer", "wei": str(AMOUNT + BOND)}] and int(e.c.totals()["vault"]) == 0
 
 
 def test_licence_refusals(env):
     e = env
     blocked(e)
-    with e.vm.expect_revert("only the case's authority"):
+    with e.vm.expect_revert("only the authority"):
         call(e, "license", 0, "X", "PAYEE", who="payer")
     with e.vm.expect_revert("release_to must be PAYEE or PAYER"):
         call(e, "license", 0, "X", "BOTH", who="authority")
@@ -480,13 +492,17 @@ def test_licence_refusals(env):
         call(e, "license", 0, "DEMO-LIC-6", "PAYEE", who="authority")
 
 
-def test_delisting_resets_the_walk_against_the_new_edition(env):
+def test_a_later_edition_and_a_rescreen_pay_a_delisted_payee(env):
     e = env
     blocked(e)
-    out = call(e, "delist", 0, ED2, who="authority")
+    with e.vm.expect_revert("no later edition"):
+        call(e, "rescreen", 0)
+    out = call(e, "publish_edition", ED2, who="authority")
+    assert out["edition"] == ED2 and e.c.totals()["editions"] == [ED, ED2]
+    out = call(e, "rescreen", 0)  # anyone
     assert out["state"] == "WALKING" and out["edition"] == ED2
     d = case(e)
-    assert d["order"] == [PAYEE] and list(d["nodes"]) == [PAYEE] and d["report"] is None and d["delistings"][0]["from"] == ED
+    assert d["order"] == [PAYEE] and list(d["nodes"]) == [PAYEE] and d["report"] is None and d["rescreens"][0]["from"] == ED
     t = e.c.totals()
     assert int(t["vault"]) == 0 and int(t["escrow"]) == AMOUNT
     e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "DIFFERENT")
@@ -496,30 +512,39 @@ def test_delisting_resets_the_walk_against_the_new_edition(env):
     assert [h["result"] for h in case(e)["history"]] == ["BLOCKED", "CLEAR"]
 
 
-def test_delisting_can_find_the_payee_blocked_again(env):
+def test_a_rescreen_can_find_the_payee_blocked_again(env):
     e = env
     blocked(e)
-    call(e, "delist", 0, ED2, who="authority")
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
     e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "SAME")
     walk(e)
-    assert settle(e)["result"] == "BLOCKED"
+    assert settle(e)["result"] == "BLOCKED" and int(e.c.totals()["vault"]) == AMOUNT
 
 
-def test_delisting_refusals(env):
+def test_new_cases_use_the_new_edition(env):
+    e = env
+    call(e, "publish_edition", ED2, who="authority")
+    open_case(e)
+    assert case(e)["edition"] == ED2
+
+
+def test_edition_and_rescreen_refusals(env):
     e = env
     blocked(e)
-    with e.vm.expect_revert("only the case's authority"):
-        call(e, "delist", 0, ED2, who="payee")
+    with e.vm.expect_revert("only the authority can publish"):
+        call(e, "publish_edition", ED2, who="payer")
     with e.vm.expect_revert("must be later than"):
-        call(e, "delist", 0, ED, who="authority")
+        call(e, "publish_edition", ED, who="authority")
     with e.vm.expect_revert("edition must be a date"):
-        call(e, "delist", 0, "2026-13-01", who="authority")
-    call(e, "delist", 0, ED2, who="authority")
-    with e.vm.expect_revert("only a BLOCKED or HELD payment"):
-        call(e, "delist", 0, "2026-12-09", who="authority")
+        call(e, "publish_edition", "2026-13-01", who="authority")
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    with e.vm.expect_revert("only a BLOCKED or HELD payment can be screened again"):
+        call(e, "rescreen", 0)
 
 
-def test_delisting_frees_a_frozen_payee_bond(env):
+def test_a_rescreen_holds_a_frozen_bond_until_the_next_settlement(env):
     e = env
     w = held_by_unsure(e)
     w.person(P1, "UNSURE", entry="US-1000", review="SAME")
@@ -528,8 +553,32 @@ def test_delisting_frees_a_frozen_payee_bond(env):
     call(e, "review", 0)
     deliver(e)
     assert settle(e)["result"] == "BLOCKED"
-    call(e, "delist", 0, ED2, who="authority")
-    assert credit(e, "payee") == BOND and int(e.c.totals()["vault"]) == 0
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    t = e.c.totals()
+    assert credit(e, "payee") == 0 and int(t["vault"]) == 0 and int(t["bonds_held"]) == BOND and int(t["escrow"]) == AMOUNT  # not released early
+    e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "DIFFERENT")
+    walk(e)
+    out = settle(e)
+    assert out["result"] == "CLEAR" and {"what": "appeal bond", "to": "payee", "wei": str(BOND)} in out["moves"], out
+    assert credit(e, "payee") == AMOUNT + BOND and int(e.c.totals()["bonds_held"]) == 0
+
+
+def test_a_rescreen_that_blocks_again_freezes_the_bond_again(env):
+    e = env
+    w = held_by_unsure(e)
+    w.person(P1, "UNSURE", entry="US-1000", review="SAME")
+    appeal(e, P1)
+    w.install(e.vm)
+    call(e, "review", 0)
+    deliver(e)
+    settle(e)
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "SAME")
+    walk(e)
+    out = settle(e)
+    assert out["result"] == "BLOCKED" and int(e.c.totals()["vault"]) == AMOUNT + BOND and credit(e, "payee") == 0
 
 
 # ------------------------------------------------------------------ withdrawals and views

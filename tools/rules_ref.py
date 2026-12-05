@@ -48,7 +48,7 @@ def _passes(regime, bound):
 
 
 def _norm(graph):
-    nodes = {k: {"status": v["status"], "holders": list(v.get("holders", []))} for k, v in graph["nodes"].items()}
+    nodes = {k: {"status": v["status"], "entry": v.get("entry", ""), "holders": list(v.get("holders", []))} for k, v in graph["nodes"].items()}
     nodes.setdefault(graph["payee"], {"status": "UNKNOWN", "holders": []})
     for v in list(nodes.values()):
         for h in v["holders"]:
@@ -68,11 +68,13 @@ def _edges(nodes):
     return out
 
 
-def _spread(regime, nodes, edges, seeds, low, owner=None, control=True):
-    """Worklist: from the seeds (and the owner's own holdings), push holdings up to the companies held."""
+def _spread(regime, nodes, edges, seeds, low, owners=frozenset(), control=True):
+    """Worklist: from the seeds (and the owners' own holdings), push holdings up to the companies held. Control flags count for
+    the definite set only if they are BOARD, VOTING or INFLUENCE; SIGNIFICANT counts for the possible set."""
     zero = (Fraction(0), 0)
+    counting = {"BOARD", "VOTING", "INFLUENCE"} | (set() if low else {"SIGNIFICANT"})
     totals, ctrl, done = {}, set(), set(seeds)
-    work = list(seeds) + ([owner] if owner is not None else [])
+    work = list(seeds) + list(owners)
     seen_push = set()
     while work:
         x = work.pop()
@@ -80,10 +82,10 @@ def _spread(regime, nodes, edges, seeds, low, owner=None, control=True):
             continue
         seen_push.add(x)
         for cid, h in edges.get(x, []):
-            if cid in done or cid == owner:
+            if cid in done or cid in owners:
                 continue
             totals[cid] = _add(totals.get(cid, zero), _low(h) if low else _high(h), low)
-            if control and h["flags"]:
+            if control and set(h["flags"]) & counting:
                 ctrl.add(cid)
             if _passes(regime, totals[cid]) or cid in ctrl:
                 done.add(cid)
@@ -100,10 +102,16 @@ def targeted(regime, graph, definite):
         seeds = {k for k, v in nodes.items() if v["status"] in ("SAME", "UNSURE", "LISTED", "UNKNOWN")}
     if regime in ("US", "EU"):
         return _spread(regime, nodes, edges, seeds, definite, control=(regime == "EU"))
+    # UK: a designated person is a list entry; registry records matching one entry are one person. Unknown nodes may be anyone's,
+    # and together may be one more person.
+    unknown = {k for k in seeds if nodes[k]["status"] == "UNKNOWN"}
+    persons = {}
+    for k in seeds - unknown:
+        persons.setdefault(nodes[k].get("entry") or k, set()).add(k)
+    owner_sets = [frozenset(v | unknown) for v in persons.values()] + ([frozenset(unknown)] if unknown else [])
     out = set(seeds)
-    unknown = set() if definite else {k for k, v in nodes.items() if v["status"] == "UNKNOWN" and k.startswith("C-")}
-    for x in seeds:
-        out |= _spread("UK", nodes, edges, unknown - {x}, definite, owner=x, control=True)
+    for owners in owner_sets:
+        out |= _spread("UK", nodes, edges, set(), definite, owners=owners, control=True)
     return out
 
 
@@ -141,16 +149,17 @@ def band(hid, low, low_open, high, high_open, flags=()):
 
 
 def graph(payee, companies, persons, listed=(), unknown=()):
-    """companies: {id: [holdings]}; persons: {id: status}; listed: company ids on the list; unknown: company ids not read."""
+    """companies: {id: [holdings]}; persons: {id: status or (status, entry)}; listed: company ids on the list (or {id: entry});
+    unknown: company ids not read."""
     nodes = {}
     for cid, hs in companies.items():
         nodes[cid] = {"status": "READ", "holders": hs}
     for cid in listed:
-        nodes[cid] = {"status": "LISTED", "holders": []}
+        nodes[cid] = {"status": "LISTED", "holders": [], **({"entry": listed[cid]} if isinstance(listed, dict) else {})}
     for cid in unknown:
         nodes[cid] = {"status": "UNKNOWN", "holders": []}
     for pid, st in persons.items():
-        nodes[pid] = {"status": st}
+        nodes[pid] = {"status": st[0], "entry": st[1]} if isinstance(st, tuple) else {"status": st}
     return {"payee": payee, "nodes": nodes}
 
 
