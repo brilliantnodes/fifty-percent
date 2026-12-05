@@ -46,8 +46,8 @@ DEPLOY = ts("2026-12-05 12:00")
 OPEN = DEPLOY + 60
 
 
-def terms(payee_addr: str, authority: str, **over) -> dict:
-    t = {"payee_id": PAYEE, "payee": payee_addr, "authority": authority, "regime": "US", "list_edition": ED, "amount_wei": str(AMOUNT),
+def terms(payee_hex: str, auth_hex: str, **over) -> dict:
+    t = {"payee_id": PAYEE, "payee": payee_hex, "authority": auth_hex, "regime": "US", "list_edition": ED, "amount_wei": str(AMOUNT),
          "appeal_bond_wei": str(BOND), "on_indeterminate": "REFUND", "reference": "Invoice VR-2026-118", "windows": dict(WIN)}
     t.update(over)
     return t
@@ -143,6 +143,7 @@ class World:
         lines = [holder_line(*h) for h in holders]
         self.pages[reg_url(cid)] = company_page(cid, name or f"Company {cid} Ltd", lines, extra)
         ans = answer if answer is not None else {"holders": [answer_item(*h) for h in holders]}
+        self.llm = [x for x in self.llm if x[0] != extract_re(cid)]  # a later definition replaces an earlier one
         self.llm.append((extract_re(cid), ans if isinstance(ans, str) else json.dumps(ans)))
         return self
 
@@ -161,6 +162,7 @@ class World:
         if entry and verdict in ("SAME", "UNSURE"):
             self.entries.append(f"{entry}. DEMO-NAME {pid[2:]}, born {born}; programme DEMO-1")
         ans = answer if answer is not None else {"verdict": verdict, "entry": entry}
+        self.llm = [x for x in self.llm if x[0] != screen_re(pid)]
         self.llm.append((screen_re(pid), ans if isinstance(ans, str) else json.dumps(ans)))
         if review is not None:
             rv, rans = review if isinstance(review, tuple) else (review, None)
