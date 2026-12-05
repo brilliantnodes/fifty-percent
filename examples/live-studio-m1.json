@@ -46,14 +46,767 @@
      "edition": "2026-12-05"
     }
    ],
-   "events": [],
+   "events": [
+    {
+     "at": "2026-12-05 10:51:24",
+     "note": "finality marks in after 48 s"
+    },
+    {
+     "at": "2026-12-05 10:51:30",
+     "note": "settled BLOCKED (expected BLOCKED)"
+    }
+   ],
    "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
    "deploy_tx": "0x69ec2bc3f0c195d27f38d0d1fc3da2231d33129bae8d673d18832599539bbd44",
    "deploy": {
     "status": "ACCEPTED",
     "execution": "SUCCESS",
     "result": null
-   }
+   },
+   "case": 0,
+   "terms": {
+    "payee_id": "C-200001",
+    "payee": "0x7Df626f4a8F2CCdc310A6807F1F3272F56AF18c3",
+    "regime": "EU",
+    "amount_wei": "1000000000000000000",
+    "appeal_bond_wei": "100000000000000000",
+    "on_indeterminate": "REFUND",
+    "reference": "Fifty Percent story t1",
+    "windows": {
+     "funding": 15,
+     "walk": 120,
+     "appeal": 30,
+     "hold": 40
+    }
+   },
+   "first_result": "BLOCKED"
+  },
+  "g1": {
+   "story": "g1",
+   "title": "A range, held, then resolved",
+   "regime": "US",
+   "payee_id": "C-220001",
+   "expect": {
+    "US": "INDETERMINATE",
+    "EU": "INDETERMINATE",
+    "UK": "CLEAR"
+   },
+   "expect_after": "CLEAR",
+   "after": [
+    {
+     "step": "appeal",
+     "by": "payee",
+     "node": "C-220001"
+    }
+   ],
+   "events": [
+    {
+     "at": "2026-12-05 10:52:06",
+     "note": "finality marks in after 47 s"
+    },
+    {
+     "at": "2026-12-05 10:52:16",
+     "note": "settled INDETERMINATE (expected INDETERMINATE)"
+    },
+    {
+     "at": "2026-12-05 10:54:13",
+     "note": "finality marks in after 47 s"
+    }
+   ],
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "deploy_tx": "0x2296864aa907b18fc94a94b7acfcf5d22efdc26408f053409592dfaaf6cd4b7c",
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   },
+   "case": 0,
+   "terms": {
+    "payee_id": "C-220001",
+    "payee": "0xC5FE12Fb28f550127fd934C5e181878771bfe214",
+    "regime": "US",
+    "amount_wei": "1000000000000000000",
+    "appeal_bond_wei": "100000000000000000",
+    "on_indeterminate": "REFUND",
+    "reference": "Fifty Percent story g1",
+    "windows": {
+     "funding": 15,
+     "walk": 120,
+     "appeal": 30,
+     "hold": 40
+    }
+   },
+   "first_result": "INDETERMINATE"
+  },
+  "a1": {
+   "story": "a1",
+   "title": "One person, two registry records",
+   "regime": "UK",
+   "payee_id": "C-230001",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   },
+   "expect_after": "",
+   "after": [],
+   "events": [
+    {
+     "at": "2026-12-05 10:53:47",
+     "note": "finality marks in after 48 s"
+    },
+    {
+     "at": "2026-12-05 10:54:01",
+     "note": "settled BLOCKED (expected BLOCKED)"
+    }
+   ],
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "deploy_tx": "0xc783d8dbbcb32fa11720985b16bdb1a2901dda43bad7cd3cd7ca3c8a79e4bba9",
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   },
+   "case": 0,
+   "terms": {
+    "payee_id": "C-230001",
+    "payee": "0x08CBae10a1f50fA4F0276E354560bf7cca7FDb5D",
+    "regime": "UK",
+    "amount_wei": "1000000000000000000",
+    "appeal_bond_wei": "100000000000000000",
+    "on_indeterminate": "REFUND",
+    "reference": "Fifty Percent story a1",
+    "windows": {
+     "funding": 15,
+     "walk": 120,
+     "appeal": 30,
+     "hold": 40
+    }
+   },
+   "first_result": "BLOCKED",
+   "final_case": {
+    "appeal_until": 0,
+    "appeals": [],
+    "assessment": {
+     "path": [
+      {
+       "by": [
+        [
+         "P-500110",
+         "3/10"
+        ],
+        [
+         "P-500111",
+         "3/10"
+        ]
+       ],
+       "entry": "",
+       "node": "C-230001",
+       "person": "UK-0117",
+       "total": "3/5",
+       "why": "OWNED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500110",
+       "total": "",
+       "why": "LISTED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500111",
+       "total": "",
+       "why": "LISTED"
+      }
+     ],
+     "regime": "UK",
+     "result": "BLOCKED",
+     "rule": "UK sanctions regulations, reg. 7 and Schedule 1, with OFSI guidance: an entity is owned or controlled if one designated person holds more than 50% of it, directly or through a chain of entities in which each holds a majority stake in the next, or has the right to appoint or remove a majority of its board, or exercises dominant influence or control over it. Different designated persons' holdings are not added together; two registry records that match the same list entry are one person.",
+     "status": {
+      "C-230001": "TARGETED",
+      "P-500110": "TARGETED",
+      "P-500111": "TARGETED",
+      "P-500203": "CLEAR"
+     },
+     "unknown": []
+    },
+    "authority": "0xca79a8d3ad39627543ab3b1c86fef5626a2191fe",
+    "clock": "2026-12-05 10:53",
+    "edition": "2026-12-01",
+    "ended_at": 0,
+    "ended_by": "",
+    "ended_how": "",
+    "frozen_bonds": [],
+    "funded_at": 1796467751,
+    "funding_until": 1796468641,
+    "history": [
+     {
+      "at": 1796468028,
+      "edition": "2026-12-01",
+      "result": "BLOCKED"
+     }
+    ],
+    "hold_until": 0,
+    "id": 0,
+    "licence": null,
+    "nodes": {
+     "C-230001": {
+      "at": 1796467791,
+      "beyond": "",
+      "holders": [
+       {
+        "flags": [],
+        "hi": "3/10",
+        "hi_open": false,
+        "id": "P-500110",
+        "lo": "3/10",
+        "lo_open": false
+       },
+       {
+        "flags": [],
+        "hi": "3/10",
+        "hi_open": false,
+        "id": "P-500111",
+        "lo": "3/10",
+        "lo_open": false
+       },
+       {
+        "flags": [],
+        "hi": "2/5",
+        "hi_open": false,
+        "id": "P-500203",
+        "lo": "2/5",
+        "lo_open": false
+       }
+      ],
+      "kind": "C",
+      "level": 0,
+      "listed": "",
+      "marked": true,
+      "reason": "",
+      "source": "SUMMARY",
+      "state": "READ",
+      "tries": 1
+     },
+     "P-500110": {
+      "at": 1796467854,
+      "beyond": "",
+      "entry": "UK-0117",
+      "kind": "P",
+      "level": 1,
+      "marked": true,
+      "reason": "",
+      "source": "LIST",
+      "state": "SCREENED",
+      "tries": 1,
+      "verdict": "SAME"
+     },
+     "P-500111": {
+      "at": 1796467901,
+      "beyond": "",
+      "entry": "UK-0117",
+      "kind": "P",
+      "level": 1,
+      "marked": true,
+      "reason": "",
+      "source": "LIST",
+      "state": "SCREENED",
+      "tries": 1,
+      "verdict": "SAME"
+     },
+     "P-500203": {
+      "at": 1796467952,
+      "beyond": "",
+      "entry": "",
+      "kind": "P",
+      "level": 1,
+      "marked": true,
+      "reason": "",
+      "source": "LIST",
+      "state": "SCREENED",
+      "tries": 1,
+      "verdict": "DIFFERENT"
+     }
+    },
+    "opened_at": 1796467741,
+    "order": [
+     "C-230001",
+     "P-500110",
+     "P-500111",
+     "P-500203"
+    ],
+    "outcome": {
+     "at": 1796468028,
+     "path": [
+      {
+       "by": [
+        [
+         "P-500110",
+         "3/10"
+        ],
+        [
+         "P-500111",
+         "3/10"
+        ]
+       ],
+       "entry": "",
+       "node": "C-230001",
+       "person": "UK-0117",
+       "total": "3/5",
+       "why": "OWNED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500110",
+       "total": "",
+       "why": "LISTED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500111",
+       "total": "",
+       "why": "LISTED"
+      }
+     ],
+     "result": "BLOCKED",
+     "unknown": []
+    },
+    "payee": "0x08cbae10a1f50fa4f0276e354560bf7cca7fdb5d",
+    "payer": "0x22007106eec58e06caa50679d779a305613a2bf0",
+    "regime": "UK",
+    "report": {
+     "amount_wei": "1000000000000000000",
+     "at": 1796468028,
+     "at_utc": "2026-12-05 10:53",
+     "edition": "2026-12-01",
+     "entries": [
+      "UK-0117"
+     ],
+     "path": [
+      {
+       "by": [
+        [
+         "P-500110",
+         "3/10"
+        ],
+        [
+         "P-500111",
+         "3/10"
+        ]
+       ],
+       "entry": "",
+       "node": "C-230001",
+       "person": "UK-0117",
+       "total": "3/5",
+       "why": "OWNED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500110",
+       "total": "",
+       "why": "LISTED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500111",
+       "total": "",
+       "why": "LISTED"
+      }
+     ],
+     "payee": "0x08cbae10a1f50fa4f0276e354560bf7cca7fdb5d",
+     "payee_id": "C-230001",
+     "reference": "Fifty Percent story a1",
+     "regime": "UK",
+     "rule": "UK sanctions regulations, reg. 7 and Schedule 1, with OFSI guidance: an entity is owned or controlled if one designated person holds more than 50% of it, directly or through a chain of entities in which each holds a majority stake in the next, or has the right to appoint or remove a majority of its board, or exercises dominant influence or control over it. Different designated persons' holdings are not added together; two registry records that match the same list entry are one person."
+    },
+    "rescreens": [],
+    "settled_at": 1796468028,
+    "state": "BLOCKED",
+    "terms": {
+     "amount_wei": "1000000000000000000",
+     "appeal_bond_wei": "100000000000000000",
+     "on_indeterminate": "REFUND",
+     "payee": "0x08cbae10a1f50fa4f0276e354560bf7cca7fdb5d",
+     "payee_id": "C-230001",
+     "reference": "Fifty Percent story a1",
+     "regime": "UK",
+     "windows": {
+      "appeal": 30,
+      "funding": 15,
+      "hold": 40,
+      "walk": 120
+     }
+    },
+    "to_walk": [],
+    "vault": "1000000000000000000",
+    "walk_until": 1796474951
+   },
+   "assess": {
+    "US": {
+     "path": [
+      {
+       "by": [
+        [
+         "P-500110",
+         "3/10"
+        ],
+        [
+         "P-500111",
+         "3/10"
+        ]
+       ],
+       "entry": "",
+       "node": "C-230001",
+       "total": "3/5",
+       "why": "OWNED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500110",
+       "total": "",
+       "why": "LISTED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500111",
+       "total": "",
+       "why": "LISTED"
+      }
+     ],
+     "regime": "US",
+     "result": "BLOCKED",
+     "rule": "OFAC 50 Percent Rule (FAQ 401): an entity is blocked if one or more blocked persons own, individually or in the aggregate, directly or indirectly, 50% or more of it. Indirect ownership counts only through entities that are themselves blocked, and a blocked entity's share counts in full (never multiplied down the chain). Control without ownership does not count.",
+     "status": {
+      "C-230001": "TARGETED",
+      "P-500110": "TARGETED",
+      "P-500111": "TARGETED",
+      "P-500203": "CLEAR"
+     },
+     "unknown": []
+    },
+    "EU": {
+     "path": [
+      {
+       "by": [
+        [
+         "P-500110",
+         "3/10"
+        ],
+        [
+         "P-500111",
+         "3/10"
+        ]
+       ],
+       "entry": "",
+       "node": "C-230001",
+       "total": "3/5",
+       "why": "OWNED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500110",
+       "total": "",
+       "why": "LISTED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500111",
+       "total": "",
+       "why": "LISTED"
+      }
+     ],
+     "regime": "EU",
+     "result": "BLOCKED",
+     "rule": "EU Best Practices (Council ST 11623/24, 3 July 2024) paras 63-65: an entity is owned if listed persons hold 50% or more of it, added together; it is controlled if a listed person has the right to appoint or remove a majority of its board, controls a majority of the voting rights by agreement, or has the right or the de facto power to exercise a dominant influence. Owned or controlled entities pass the measures on to the entities they own or control. Influence short of dominant makes control possible, not certain.",
+     "status": {
+      "C-230001": "TARGETED",
+      "P-500110": "TARGETED",
+      "P-500111": "TARGETED",
+      "P-500203": "CLEAR"
+     },
+     "unknown": []
+    },
+    "UK": {
+     "path": [
+      {
+       "by": [
+        [
+         "P-500110",
+         "3/10"
+        ],
+        [
+         "P-500111",
+         "3/10"
+        ]
+       ],
+       "entry": "",
+       "node": "C-230001",
+       "person": "UK-0117",
+       "total": "3/5",
+       "why": "OWNED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500110",
+       "total": "",
+       "why": "LISTED"
+      },
+      {
+       "by": [],
+       "entry": "UK-0117",
+       "node": "P-500111",
+       "total": "",
+       "why": "LISTED"
+      }
+     ],
+     "regime": "UK",
+     "result": "BLOCKED",
+     "rule": "UK sanctions regulations, reg. 7 and Schedule 1, with OFSI guidance: an entity is owned or controlled if one designated person holds more than 50% of it, directly or through a chain of entities in which each holds a majority stake in the next, or has the right to appoint or remove a majority of its board, or exercises dominant influence or control over it. Different designated persons' holdings are not added together; two registry records that match the same list entry are one person.",
+     "status": {
+      "C-230001": "TARGETED",
+      "P-500110": "TARGETED",
+      "P-500111": "TARGETED",
+      "P-500203": "CLEAR"
+     },
+     "unknown": []
+    }
+   },
+   "totals": {
+    "adds_up": true,
+    "authority": "0xca79a8d3ad39627543ab3b1c86fef5626a2191fe",
+    "bonds_held": "0",
+    "cases": 1,
+    "clock": "2026-12-05 10:53",
+    "credited": "0",
+    "edition": "2026-12-01",
+    "editions": [
+     "2026-12-01"
+    ],
+    "escrow": "0",
+    "paid_in": "1000000000000000000",
+    "reads": 4,
+    "vault": "1000000000000000000",
+    "withdrawn": "0"
+   },
+   "balance": "1000000000000000000"
+  },
+  "d1": {
+   "story": "d1",
+   "title": "Same name, different person",
+   "regime": "EU",
+   "payee_id": "C-210001",
+   "expect": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   },
+   "expect_after": "",
+   "after": [],
+   "events": [
+    {
+     "at": "2026-12-05 10:52:35",
+     "note": "finality marks in after 48 s"
+    },
+    {
+     "at": "2026-12-05 10:52:45",
+     "note": "settled CLEAR (expected CLEAR)"
+    }
+   ],
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "deploy_tx": "0x17cbdb7074565574d622968a25e2727d88e55beb836ca122def72d5a57a5a063",
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   },
+   "case": 0,
+   "terms": {
+    "payee_id": "C-210001",
+    "payee": "0x4306F943477fB3Ec7F5aDbF707dD11275332C3da",
+    "regime": "EU",
+    "amount_wei": "1000000000000000000",
+    "appeal_bond_wei": "100000000000000000",
+    "on_indeterminate": "REFUND",
+    "reference": "Fifty Percent story d1",
+    "windows": {
+     "funding": 15,
+     "walk": 120,
+     "appeal": 30,
+     "hold": 40
+    }
+   },
+   "first_result": "CLEAR",
+   "final_case": {
+    "appeal_until": 0,
+    "appeals": [],
+    "assessment": {
+     "path": [],
+     "regime": "EU",
+     "result": "CLEAR",
+     "rule": "EU Best Practices (Council ST 11623/24, 3 July 2024) paras 63-65: an entity is owned if listed persons hold 50% or more of it, added together; it is controlled if a listed person has the right to appoint or remove a majority of its board, controls a majority of the voting rights by agreement, or has the right or the de facto power to exercise a dominant influence. Owned or controlled entities pass the measures on to the entities they own or control. Influence short of dominant makes control possible, not certain.",
+     "status": {
+      "C-210001": "CLEAR",
+      "P-500108": "CLEAR"
+     },
+     "unknown": []
+    },
+    "authority": "0x6267415d8a7450a6da6fe852fd91ed0bb536421b",
+    "clock": "2026-12-05 10:52",
+    "edition": "2026-12-01",
+    "ended_at": 1796467956,
+    "ended_by": "0x7c6c1c212aa485e0ff148868be58474fe026e5ff",
+    "ended_how": "clear",
+    "frozen_bonds": [],
+    "funded_at": 1796467788,
+    "funding_until": 1796468665,
+    "history": [
+     {
+      "at": 1796467956,
+      "edition": "2026-12-01",
+      "result": "CLEAR"
+     }
+    ],
+    "hold_until": 0,
+    "id": 0,
+    "licence": null,
+    "nodes": {
+     "C-210001": {
+      "at": 1796467824,
+      "beyond": "",
+      "holders": [
+       {
+        "flags": [],
+        "hi": "3/5",
+        "hi_open": false,
+        "id": "P-500108",
+        "lo": "3/5",
+        "lo_open": false
+       }
+      ],
+      "kind": "C",
+      "level": 0,
+      "listed": "",
+      "marked": true,
+      "reason": "",
+      "source": "SUMMARY",
+      "state": "READ",
+      "tries": 1
+     },
+     "P-500108": {
+      "at": 1796467872,
+      "beyond": "",
+      "entry": "",
+      "kind": "P",
+      "level": 1,
+      "marked": true,
+      "reason": "",
+      "source": "LIST",
+      "state": "SCREENED",
+      "tries": 1,
+      "verdict": "DIFFERENT"
+     }
+    },
+    "opened_at": 1796467765,
+    "order": [
+     "C-210001",
+     "P-500108"
+    ],
+    "outcome": {
+     "at": 1796467956,
+     "path": [],
+     "result": "CLEAR",
+     "unknown": []
+    },
+    "payee": "0x4306f943477fb3ec7f5adbf707dd11275332c3da",
+    "payer": "0x469f2885dbadbd38424cc7048d6b2bd510e1ccc6",
+    "regime": "EU",
+    "report": null,
+    "rescreens": [],
+    "settled_at": 1796467956,
+    "state": "PAID",
+    "terms": {
+     "amount_wei": "1000000000000000000",
+     "appeal_bond_wei": "100000000000000000",
+     "on_indeterminate": "REFUND",
+     "payee": "0x4306f943477fb3ec7f5adbf707dd11275332c3da",
+     "payee_id": "C-210001",
+     "reference": "Fifty Percent story d1",
+     "regime": "EU",
+     "windows": {
+      "appeal": 30,
+      "funding": 15,
+      "hold": 40,
+      "walk": 120
+     }
+    },
+    "to_walk": [],
+    "vault": "0",
+    "walk_until": 1796474988
+   },
+   "assess": {
+    "US": {
+     "path": [],
+     "regime": "US",
+     "result": "CLEAR",
+     "rule": "OFAC 50 Percent Rule (FAQ 401): an entity is blocked if one or more blocked persons own, individually or in the aggregate, directly or indirectly, 50% or more of it. Indirect ownership counts only through entities that are themselves blocked, and a blocked entity's share counts in full (never multiplied down the chain). Control without ownership does not count.",
+     "status": {
+      "C-210001": "CLEAR",
+      "P-500108": "CLEAR"
+     },
+     "unknown": []
+    },
+    "EU": {
+     "path": [],
+     "regime": "EU",
+     "result": "CLEAR",
+     "rule": "EU Best Practices (Council ST 11623/24, 3 July 2024) paras 63-65: an entity is owned if listed persons hold 50% or more of it, added together; it is controlled if a listed person has the right to appoint or remove a majority of its board, controls a majority of the voting rights by agreement, or has the right or the de facto power to exercise a dominant influence. Owned or controlled entities pass the measures on to the entities they own or control. Influence short of dominant makes control possible, not certain.",
+     "status": {
+      "C-210001": "CLEAR",
+      "P-500108": "CLEAR"
+     },
+     "unknown": []
+    },
+    "UK": {
+     "path": [],
+     "regime": "UK",
+     "result": "CLEAR",
+     "rule": "UK sanctions regulations, reg. 7 and Schedule 1, with OFSI guidance: an entity is owned or controlled if one designated person holds more than 50% of it, directly or through a chain of entities in which each holds a majority stake in the next, or has the right to appoint or remove a majority of its board, or exercises dominant influence or control over it. Different designated persons' holdings are not added together; two registry records that match the same list entry are one person.",
+     "status": {
+      "C-210001": "CLEAR",
+      "P-500108": "CLEAR"
+     },
+     "unknown": []
+    }
+   },
+   "totals": {
+    "adds_up": true,
+    "authority": "0x6267415d8a7450a6da6fe852fd91ed0bb536421b",
+    "bonds_held": "0",
+    "cases": 1,
+    "clock": "2026-12-05 10:52",
+    "credited": "0",
+    "edition": "2026-12-01",
+    "editions": [
+     "2026-12-01"
+    ],
+    "escrow": "0",
+    "paid_in": "1000000000000000000",
+    "reads": 2,
+    "vault": "0",
+    "withdrawn": "1000000000000000000"
+   },
+   "balance": "1000000000000000000"
   }
  },
  "steps": [
@@ -84,6 +837,1027 @@
     "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
     "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
     "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:48:12",
+   "from": "0x24d99497ED0Db4447D359c97437afef02AB131D1",
+   "role": "payer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x870c47f7c3346c3e65fa258971d1f9e9471f9e2b1ba0946dc6e447b863da29e5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:48"
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  },
+  {
+   "story": "g1",
+   "case": null,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:48:36",
+   "from": "0x7b48Ab8207C6b00A356454b89200c61391777f13",
+   "role": "payer",
+   "fn": "open_case",
+   "args": [
+    "{\"payee_id\": \"C-220001\", \"payee\": \"0xC5FE12Fb28f550127fd934C5e181878771bfe214\", \"regime\": \"US\", \"amount_wei\": \"1000000000000000000\", \"appeal_bond_wei\": \"100000000000000000\", \"on_indeterminate\": \"REFUND\", \"reference\": \"Fifty Percent story g1\", \"windows\": {\"funding\": 15, \"walk\": 120, \"appeal\": 30, \"hold\": 40}}"
+   ],
+   "value": "0",
+   "tx": "0x698358c6a0cad66b3b87a2a1c40c34b0b9ce078f5b263334b9aeb7a861b5651b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:03",
+    "ok": true
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:48:47",
+   "from": "0x7b48Ab8207C6b00A356454b89200c61391777f13",
+   "role": "payer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xf2884ca626aea667aa33eb6534628db20e0b3606d8a15fc46843ee30bf29bc8a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:48"
+   },
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   }
+  },
+  {
+   "story": "a1",
+   "case": null,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:49:10",
+   "from": "0x22007106Eec58e06caA50679d779A305613A2Bf0",
+   "role": "payer",
+   "fn": "open_case",
+   "args": [
+    "{\"payee_id\": \"C-230001\", \"payee\": \"0x08CBae10a1f50fA4F0276E354560bf7cca7FDb5D\", \"regime\": \"UK\", \"amount_wei\": \"1000000000000000000\", \"appeal_bond_wei\": \"100000000000000000\", \"on_indeterminate\": \"REFUND\", \"reference\": \"Fifty Percent story a1\", \"windows\": {\"funding\": 15, \"walk\": 120, \"appeal\": 30, \"hold\": 40}}"
+   ],
+   "value": "0",
+   "tx": "0x28409e7a308a61b840deda769b4ccbb0ed807b375ba913131302b71dc86dd50a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:04",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:49:14",
+   "from": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+   "role": "keeper",
+   "fn": "expand",
+   "args": [
+    0,
+    "C-200001"
+   ],
+   "value": "0",
+   "tx": "0xc7464692a35113b28d1e1f17b8ccc76b2706a086261cb3ec2de7fa7d16c7cced",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "added": [
+     "P-500107"
+    ],
+    "case": 0,
+    "company": "C-200001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/1",
+      "hi_open": false,
+      "id": "P-500107",
+      "lo": "3/4",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  },
+  {
+   "story": "a1",
+   "case": 0,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:49:25",
+   "from": "0x22007106Eec58e06caA50679d779A305613A2Bf0",
+   "role": "payer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x92efc92a48361ae971b5ae625150195fd7524f2ecf463a0c6c97ce711f819a18",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:49"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:49:40",
+   "from": "0xdf58148C9608af6D3d038A99930D3c8c660449f2",
+   "role": "keeper",
+   "fn": "expand",
+   "args": [
+    0,
+    "C-220001"
+   ],
+   "value": "0",
+   "tx": "0xec5bd2d7f02754b91171a45a733a7dd836a98dde4b4a9cf1239b77b2ff4f1e90",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "added": [
+     "P-500109",
+     "P-500202"
+    ],
+    "case": 0,
+    "company": "C-220001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/2",
+      "hi_open": false,
+      "id": "P-500109",
+      "lo": "1/4",
+      "lo_open": true
+     },
+     {
+      "flags": [],
+      "hi": "3/4",
+      "hi_open": true,
+      "id": "P-500202",
+      "lo": "1/2",
+      "lo_open": true
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   }
+  },
+  {
+   "story": "d1",
+   "case": null,
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "at": "2026-12-05 10:49:47",
+   "from": "0x469f2885dbAdbD38424cC7048D6B2bd510E1CcC6",
+   "role": "payer",
+   "fn": "open_case",
+   "args": [
+    "{\"payee_id\": \"C-210001\", \"payee\": \"0x4306F943477fB3Ec7F5aDbF707dD11275332C3da\", \"regime\": \"EU\", \"amount_wei\": \"1000000000000000000\", \"appeal_bond_wei\": \"100000000000000000\", \"on_indeterminate\": \"REFUND\", \"reference\": \"Fifty Percent story d1\", \"windows\": {\"funding\": 15, \"walk\": 120, \"appeal\": 30, \"hold\": 40}}"
+   ],
+   "value": "0",
+   "tx": "0xa2f0ac3ab6cd196dad45d691fdf1348f6b409b1ae6b6adce513f1825f02df4c9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:04",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   }
+  },
+  {
+   "story": "d1",
+   "case": 0,
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "at": "2026-12-05 10:50:02",
+   "from": "0x469f2885dbAdbD38424cC7048D6B2bd510E1CcC6",
+   "role": "payer",
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x33779de920944d0ecf314c765124a645a5b831d61bf0842e4f57c0b5ea4b1e13",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:49"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:50:26",
+   "from": "0xdf58148C9608af6D3d038A99930D3c8c660449f2",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500109"
+   ],
+   "value": "0",
+   "tx": "0xa80ed6dfbcb551d2d7d3153366f40dd2522385523a8ee5d661e6913ff9a93f84",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "US-0109",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500109",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   }
+  },
+  {
+   "story": "a1",
+   "case": 0,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:50:34",
+   "from": "0x6B47594AE81e3514b807d514fBf3c39AF70D2A3F",
+   "role": "keeper",
+   "fn": "expand",
+   "args": [
+    0,
+    "C-230001"
+   ],
+   "value": "0",
+   "tx": "0x14d85e356eed5f9f57350803d8d3dd0485fc44ea72fb3371456f84f3cf7848e2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "added": [
+     "P-500110",
+     "P-500111",
+     "P-500203"
+    ],
+    "case": 0,
+    "company": "C-230001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "3/10",
+      "hi_open": false,
+      "id": "P-500110",
+      "lo": "3/10",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "3/10",
+      "hi_open": false,
+      "id": "P-500111",
+      "lo": "3/10",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "2/5",
+      "hi_open": false,
+      "id": "P-500203",
+      "lo": "2/5",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:50:36",
+   "from": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500107"
+   ],
+   "value": "0",
+   "tx": "0xb1e14e3ae65df799dd6adbee5aec66bdd91e749e704858a643a8d31685ec3a5a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "EU-0107",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500107",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   }
+  },
+  {
+   "story": "d1",
+   "case": 0,
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "at": "2026-12-05 10:50:50",
+   "from": "0x7c6C1C212aa485e0fF148868Be58474Fe026e5Ff",
+   "role": "keeper",
+   "fn": "expand",
+   "args": [
+    0,
+    "C-210001"
+   ],
+   "value": "0",
+   "tx": "0x5403172cf984e8614a4dcc30afdd8ea67c3d465a5b5ed3aa74bb2f463ef584b5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "added": [
+     "P-500108"
+    ],
+    "case": 0,
+    "company": "C-210001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "3/5",
+      "hi_open": false,
+      "id": "P-500108",
+      "lo": "3/5",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:51:18",
+   "from": "0xdf58148C9608af6D3d038A99930D3c8c660449f2",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500202"
+   ],
+   "value": "0",
+   "tx": "0x8567f7f08e31c176196654d07a622b11279d8715c1bf2434eea2400b65083bb0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500202",
+    "verdict": "DIFFERENT"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   }
+  },
+  {
+   "story": "a1",
+   "case": 0,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:51:20",
+   "from": "0x6B47594AE81e3514b807d514fBf3c39AF70D2A3F",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500110"
+   ],
+   "value": "0",
+   "tx": "0xab86dc3272fc9f2a355424fbfcb3f87290b1099584d9d3e06e5de07e1c35fb5b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "UK-0117",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500110",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:51:30",
+   "from": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+   "role": "keeper",
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x63e8670a81c2b13d46914db3cdf65987d4b32fbf1fc010cbdba7e8b31cfcb902",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "moves": [
+     {
+      "to": "vault",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "BLOCKED",
+    "state": "BLOCKED"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:51:36",
+   "from": "0xba7aC27d72708053dc06879134c1d0550cb43e19",
+   "role": "authority",
+   "fn": "publish_edition",
+   "args": [
+    "2026-12-05"
+   ],
+   "value": "0",
+   "tx": "0x20a0e39018bef81b8f4698fe47f3230fe5e6c57198c1d020a32dfd81dce01af7",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "edition": "2026-12-05",
+    "ok": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:51:46",
+   "from": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+   "role": "keeper",
+   "fn": "rescreen",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x742de95ba315b680f7e754edcb536690e8127eb9c19d8281f255b681fd434bd0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "edition": "2026-12-05",
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:51"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "story": "d1",
+   "case": 0,
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "at": "2026-12-05 10:51:47",
+   "from": "0x7c6C1C212aa485e0fF148868Be58474Fe026e5Ff",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500108"
+   ],
+   "value": "0",
+   "tx": "0xe6b82dad5b28ffa23fe74e3fe2164a6e4149f3e38309a4b013505812256a54ea",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500108",
+    "verdict": "DIFFERENT"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   }
+  },
+  {
+   "story": "a1",
+   "case": 0,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:52:11",
+   "from": "0x6B47594AE81e3514b807d514fBf3c39AF70D2A3F",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500111"
+   ],
+   "value": "0",
+   "tx": "0xd20a8186ad2d9bfb6cdd5ff07b49951c8bac64cbc2ea130125a8324adcfa2f7c",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "UK-0117",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500111",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:52:16",
+   "from": "0xdf58148C9608af6D3d038A99930D3c8c660449f2",
+   "role": "keeper",
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x4a9a05f135ec89b29b9eeb726528bad29cd79833041346957cb222fb7338fb67",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal_until": "2026-12-05 11:22",
+    "case": 0,
+    "hold_until": "2026-12-05 11:32",
+    "moves": [
+     {
+      "to": "held",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "INDETERMINATE",
+    "state": "HELD",
+    "unknown": [
+     "C-220001"
+    ]
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:52:31",
+   "from": "0xC5FE12Fb28f550127fd934C5e181878771bfe214",
+   "role": "payee",
+   "fn": "appeal",
+   "args": [
+    0,
+    "C-220001"
+   ],
+   "value": "100000000000000000",
+   "tx": "0xb4d5364343090e1a7f9e8f06eb1d2d7e58b8ad0c80130686ce9d61085acf368b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "appeal": 0,
+    "case": 0,
+    "ok": true,
+    "review_until": "2026-12-05 12:52",
+    "state": "REVIEW"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   }
+  },
+  {
+   "story": "d1",
+   "case": 0,
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "at": "2026-12-05 10:52:45",
+   "from": "0x7c6C1C212aa485e0fF148868Be58474Fe026e5Ff",
+   "role": "keeper",
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x0e84ce2d8c27c73a38d9da43c98adeeaea2261a8d37e9e4e8ed63c174d73e38b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "moves": [
+     {
+      "to": "payee",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "CLEAR",
+    "state": "PAID"
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  },
+  {
+   "story": "d1",
+   "case": 0,
+   "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
+   "at": "2026-12-05 10:52:56",
+   "from": "0x4306F943477fB3Ec7F5aDbF707dD11275332C3da",
+   "role": "payee",
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x649a3f10fb8a1990a6ce33e2c035e4632c6b9359e8874a1b084708d8b76fe9a8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "1000000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:52:57",
+   "from": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+   "role": "keeper",
+   "fn": "expand",
+   "args": [
+    0,
+    "C-200001"
+   ],
+   "value": "0",
+   "tx": "0x56fc10d6c27edfe55650b1ef8450c534c1508ca89a2d1eb05edc4e6066f2c086",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "added": [
+     "P-500107"
+    ],
+    "case": 0,
+    "company": "C-200001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/1",
+      "hi_open": false,
+      "id": "P-500107",
+      "lo": "3/4",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
+   }
+  },
+  {
+   "story": "a1",
+   "case": 0,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:52:58",
+   "from": "0x6B47594AE81e3514b807d514fBf3c39AF70D2A3F",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500203"
+   ],
+   "value": "0",
+   "tx": "0xb524f23745e8217b695c69ab1f1ce18db78ad13b8ab4fa942e3be6172ecf1738",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500203",
+    "verdict": "DIFFERENT"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   }
+  },
+  {
+   "story": "g1",
+   "case": 0,
+   "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+   "at": "2026-12-05 10:53:25",
+   "from": "0xdf58148C9608af6D3d038A99930D3c8c660449f2",
+   "role": "keeper",
+   "fn": "review",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0xa856480c4d98eadf6f46e605835924b7dcab81f0f8c6ea77826d5bcda1f8ed1b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "added": [],
+    "case": 0,
+    "holders": [
+     {
+      "flags": [],
+      "hi": "3/10",
+      "hi_open": false,
+      "id": "P-500109",
+      "lo": "3/10",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "7/10",
+      "hi_open": false,
+      "id": "P-500202",
+      "lo": "7/10",
+      "lo_open": false
+     }
+    ],
+    "kind": "REVIEWED",
+    "listed": "",
+    "node": "C-220001",
+    "ok": true,
+    "walk_until": "2026-12-05 12:52"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   }
+  },
+  {
+   "story": "t1",
+   "case": 0,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:53:43",
+   "from": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+   "role": "keeper",
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500107"
+   ],
+   "value": "0",
+   "tx": "0xdc2ea665754da3d68e3c0558d3ca37a644739a6acc7613c503200342bfd5a79a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "entry": "",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500107",
+    "verdict": "DIFFERENT"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   }
+  },
+  {
+   "story": "a1",
+   "case": 0,
+   "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+   "at": "2026-12-05 10:54:01",
+   "from": "0x6B47594AE81e3514b807d514fBf3c39AF70D2A3F",
+   "role": "keeper",
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "value": "0",
+   "tx": "0x2098003377732888b4035aeef6a1a6f6cafe440292cb3a751c7c619355be4903",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "moves": [
+     {
+      "to": "vault",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "BLOCKED",
+    "state": "BLOCKED"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
    }
   }
  ],

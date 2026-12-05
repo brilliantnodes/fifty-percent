@@ -53,7 +53,8 @@ const read = (functionName, args = [], address = ADDRESS) => {
 // ---------------------------------------------------------------- names and numbers
 const NAMES = {};
 for (const s of Object.values(DATA.stories)) for (const n of s.nodes) NAMES[n.id] = n;
-const nameOf = (id) => (NAMES[id] ? (NAMES[id].latin && NAMES[id].latin !== NAMES[id].name ? `${NAMES[id].name} (${NAMES[id].latin})` : NAMES[id].name) : id);
+const NONLATIN = /[\u0400-\u04FF\u0600-\u06FF]/;
+const nameOf = (id) => (NAMES[id] ? (NAMES[id].latin && NONLATIN.test(NAMES[id].name) ? `${NAMES[id].name} (${NAMES[id].latin})` : NAMES[id].name) : id);
 const shortName = (id) => { const n = NAMES[id]; const s = n ? (n.latin || n.name) : id; return s.length > 26 ? s.slice(0, 25) + "…" : s; };
 function pctOf(frac) {
   const [n, d] = String(frac).split("/").map(Number); if (!d) return frac;
@@ -144,8 +145,8 @@ function pathLines(a, story) {
   const out = [];
   for (const x of a.path || []) {
     const nm = nameOf(x.node);
-    if (x.why === "LISTED") out.push(`${nm} is on the ${a.regime} list${NAMES[x.node]?.lists?.[a.regime] ? ` (entry ${NAMES[x.node].lists[a.regime]})` : x.entry ? ` (entry ${x.entry})` : ""}.`);
-    else if (x.why === "OWNED") out.push(`${nm}: ${x.by.map(([h, f]) => `${shortName(h)} ${pctOf(f)}`).join(" + ")} = ${pctOf(x.total)}${x.person ? `, all held for ${shortName(x.person)}` : ""}, which meets the ${a.regime === "UK" ? "more-than-50%" : "50%-or-more"} test.`);
+    if (x.why === "LISTED") out.push(`${nm} is on the ${a.regime} list${x.entry ? ` (entry ${x.entry})` : NAMES[x.node]?.lists?.[a.regime] ? ` (entry ${NAMES[x.node].lists[a.regime]})` : ""}.`);
+    else if (x.why === "OWNED") out.push(`${nm}: ${x.by.map(([h, f]) => `${shortName(h)} ${pctOf(f)}`).join(" + ")} = ${pctOf(x.total)}${x.person ? `, all held for one designated person (list entry ${x.person})` : ""}, which meets the ${a.regime === "UK" ? "more-than-50%" : "50%-or-more"} test.`);
     else if (x.why === "CONTROLLED") out.push(`${nm} is controlled by ${shortName(x.by[0][0])}: ${FLAG_WORDS[x.by[0][1]] || x.by[0][1]}${x.person ? ` (for ${shortName(x.person)})` : ""}.`);
   }
   return out;
@@ -292,31 +293,34 @@ $("btn-replay").addEventListener("click", replay);
 
 // ---------------------------------------------------------------- sandbox
 const PRESETS = {
-  "Two persons": { note: "Two designated persons and one clean holder.", rows: [["P-910001", "Designated person A", 30, false, "SAME"], ["P-910002", "Designated person B", 30, false, "SAME"], ["P-910003", "Clean holder", 40, false, "DIFFERENT"]] },
-  "The threshold": { note: "One designated person. Try 49.99, 50 and 50.01.", rows: [["P-910001", "Designated person", 50, false, "SAME"], ["P-910003", "Clean holder", 50, false, "DIFFERENT"]] },
-  "Board right": { note: "A minority stake with the right to appoint the board.", rows: [["P-910001", "Designated person", 40, true, "SAME"], ["P-910003", "Clean holder", 60, false, "DIFFERENT"]] },
-  "Uncertain match": { note: "Mark a holder UNSURE to see the payment held.", rows: [["P-910001", "Holder (uncertain match)", 60, false, "UNSURE"], ["P-910003", "Clean holder", 40, false, "DIFFERENT"]] },
+  "Two persons": { rows: [["P-910001", "Holder 1", 30, false, "SAME", "A"], ["P-910002", "Holder 2", 30, false, "SAME", "B"], ["P-910003", "Holder 3", 40, false, "DIFFERENT", "A"]] },
+  "Same person twice": { rows: [["P-910001", "Holder 1", 30, false, "SAME", "A"], ["P-910002", "Holder 2", 30, false, "SAME", "A"], ["P-910003", "Holder 3", 40, false, "DIFFERENT", "A"]] },
+  "The threshold": { rows: [["P-910001", "Holder 1", 50, false, "SAME", "A"], ["P-910003", "Holder 2", 50, false, "DIFFERENT", "A"]] },
+  "Board right": { rows: [["P-910001", "Holder 1", 40, true, "SAME", "A"], ["P-910003", "Holder 2", 60, false, "DIFFERENT", "A"]] },
+  "Uncertain match": { rows: [["P-910001", "Holder 1", 60, false, "UNSURE", "A"], ["P-910003", "Holder 2", 40, false, "DIFFERENT", "A"]] },
 };
+NAMES["C-910000"] = { id: "C-910000", name: "the payee" };
 let sb = JSON.parse(JSON.stringify(PRESETS["Two persons"].rows));
 function frac(v) { const s = String(v).trim(); const m = /^(\d{1,3})(?:\.(\d{1,4}))?$/.exec(s); if (!m) return null; const den = 10 ** (m[2] ? m[2].length : 0) * 100; let num = Number(m[1] + (m[2] || "")); if (num > den) return null; const gcd = (a, b) => (b ? gcd(b, a % b) : a); const g = gcd(num, den) || 1; return `${num / g}/${den / g}`; }
 function sbGraph() {
   const T = "C-910000"; const nodes = { [T]: { status: "READ", holders: [] } };
-  for (const [id, , pct, board, st] of sb) { const f = frac(pct); if (f === null) return null; nodes[T].holders.push({ id, lo: f, lo_open: false, hi: f, hi_open: false, flags: board ? ["BOARD"] : [] }); nodes[id] = { status: st }; }
+  for (const [id, label, pct, board, st, ent] of sb) { NAMES[id] = { id, name: label }; const f = frac(pct); if (f === null) return null; nodes[T].holders.push({ id, lo: f, lo_open: false, hi: f, hi_open: false, flags: board ? ["BOARD"] : [] }); nodes[id] = st === "DIFFERENT" ? { status: st } : { status: st, entry: ent === "A" ? "EU-0001" : "EU-0002" }; }
   nodes[T].holders.sort((a, b) => (a.id < b.id ? -1 : 1));
   return { payee: T, nodes };
 }
 function drawSandbox() {
   const c = $("sb-controls"); c.replaceChildren();
   const pr = el("div", "sb-presets"); for (const name of Object.keys(PRESETS)) { const b = el("button", "secondary", name); b.type = "button"; b.addEventListener("click", () => { sb = JSON.parse(JSON.stringify(PRESETS[name].rows)); drawSandbox(); }); pr.append(b); } c.append(pr);
-  const hdr = el("div", "sb-row"); ["Holder of the payee", "Share (%)", "Board right", "Screened"].forEach((t) => hdr.append(el("b", "small", t))); c.append(hdr);
+  const hdr = el("div", "sb-row"); ["Holder of the payee", "Share (%)", "Board right", "Screened as", "List entry"].forEach((t) => hdr.append(el("b", "small", t))); c.append(hdr);
   sb.forEach((row, i) => {
     const r = el("div", "sb-row"); r.append(el("span", null, row[1]));
     const inp = el("input"); inp.type = "number"; inp.min = "0"; inp.max = "100"; inp.step = "0.01"; inp.value = String(row[2]); inp.addEventListener("input", () => { sb[i][2] = inp.value; sbRun(); }); r.append(inp);
     const cb = el("input"); cb.type = "checkbox"; cb.checked = row[3]; cb.addEventListener("change", () => { sb[i][3] = cb.checked; sbRun(); }); const lab = el("label"); lab.append(cb, document.createTextNode(" yes")); r.append(lab);
     const sel = el("select"); ["SAME", "DIFFERENT", "UNSURE"].forEach((v) => { const o = el("option", null, v); o.selected = v === row[4]; sel.append(o); }); sel.addEventListener("change", () => { sb[i][4] = sel.value; sbRun(); }); r.append(sel);
+    const en = el("select"); [["A", "entry A"], ["B", "entry B"]].forEach(([v, t]) => { const o = el("option", null, t); o.value = v; o.selected = v === row[5]; en.append(o); }); en.addEventListener("change", () => { sb[i][5] = en.value; sbRun(); }); r.append(en);
     c.append(r);
   });
-  c.append(el("p", "small", "SAME: on the list. DIFFERENT: not on the list. UNSURE: the validators could not tell. Shares are exact decimals up to four places."));
+  c.append(el("p", "small", "SAME: the validators matched this registry record to the list entry shown. Two records matched to the same entry are one designated person (the UK adds their holdings up). DIFFERENT: not on the list. UNSURE: the validators could not tell. Shares are exact decimals up to four places."));
   sbRun();
 }
 let sbTimer = null, sbToken = 0;
@@ -334,7 +338,7 @@ function sbRun() {
       const chips = el("div", "chips");
       res.forEach((a, i) => { const ch = el("div", `chip ${a.result}`); ch.append(el("b", null, REGIMES[i]), el("span", null, a.result)); chips.append(ch); });
       const why = el("ul", "small");
-      res.forEach((a) => { const lines = pathLines(a); why.append(el("li", null, `${a.regime}: ${lines.length ? lines.join(" ") : a.result === "INDETERMINATE" ? "depends on an uncertain match" : "no listed owner or group meets the test"}`)); });
+      res.forEach((a) => { const lines = pathLines(a); why.append(el("li", null, `${a.regime}: ${lines.length ? lines.join(" ") : a.result === "INDETERMINATE" ? "depends on an uncertain match" : a.regime === "UK" ? "no single designated person (one list entry) holds more than 50% or controls it; different persons are not added up" : "listed owners together hold less than 50% and, in the EU, none controls it"}`)); });
       out.replaceChildren(chips, why, el("p", "small src", `assess_graph on ${ADDRESS}`));
     } catch (e) { if (token === sbToken) out.replaceChildren(el("p", "small", `The contract could not be reached (${short(e)}). The sandbox only shows what the contract computes.`)); }
   }, 350);

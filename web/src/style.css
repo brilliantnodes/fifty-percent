@@ -83,7 +83,7 @@ nav a:hover { opacity: 1; text-decoration: underline; }
 .toggle button { border: 0; border-radius: 0; background: #fff; color: var(--ink); font: 700 15px var(--mono); padding: 7px 18px; }
 .toggle button + button { border-left: 1px solid var(--ink); }
 .toggle button[aria-selected=true] { background: var(--ink); color: #fff; }
-.toggle button .run { font-size: 10px; display: block; font-weight: 500; letter-spacing: 0.03em; }
+.toggle button .run { font: 500 10px var(--sans); display: block; letter-spacing: 0.03em; border: 0; padding: 0; }
 .verdict { font: 700 30px var(--serif); letter-spacing: 0.02em; padding: 6px 12px; border-radius: 9px; display: inline-block; border: 2px solid; }
 .verdict.BLOCKED { color: var(--red); border-color: var(--red); background: var(--red-bg); }
 .verdict.CLEAR { color: var(--green); border-color: var(--green); background: var(--green-bg); }
@@ -110,7 +110,7 @@ nav a:hover { opacity: 1; text-decoration: underline; }
 
 .sandbox { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
 .sb-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.sb-row { display: grid; grid-template-columns: 1.3fr 0.9fr 0.9fr 0.8fr; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sb-row { display: grid; grid-template-columns: 1fr 0.8fr 0.7fr 0.9fr 0.8fr; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .sb-row input[type=number] { width: 100%; }
 .sb-out .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .chip { border: 2px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
