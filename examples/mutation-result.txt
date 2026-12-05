@@ -1,7 +1,7 @@
 caught    1 payee may be the payer
 caught    2 authority may be a party
 caught    3 bond above the amount allowed
-caught    4 constructor edition not checked (re-run after the constructor test was pointed at the mutant file)
+caught    4 constructor edition not checked
 caught    5 windows of one minute
 caught    6 regime not checked
 caught    7 US/EU threshold read as more than 50%
@@ -123,16 +123,24 @@ caught  122 anyone may publish an edition
 caught  123 an edition need not be later
 caught  124 rescreen without a later edition
 caught  125 rescreen keeps the old graph
-caught  126 rescreen leaves the money frozen
-caught  127 rescreen releases a frozen bond at once
-caught  128 cases choose no edition: open with an old one
-caught  129 fund with any amount
-caught  130 anyone funds
-caught  131 fund after the window
-caught  132 void before the deadline
-caught  133 void a funded case
-caught  134 withdraw more than credited
-caught  135 anyone posts a finality mark
-caught  136 marks ignore the hash
-caught  137 remark posts marked nodes again
-137 of 137 mutants caught (136 in the full run; mutant 4 was missed because one test deployed the real contract instead of the mutant; after that test was fixed, mutant 4 was re-run and caught)
+caught  126 cases choose no edition: open with an old one
+caught  127 a rescreened blocked payment is not frozen
+caught  128 an indeterminate re-settlement unfreezes
+caught  129 a frozen re-settlement goes the normal way
+caught  130 a cleared frozen case keeps the bonds
+caught  131 a rescreen erases the blocked report
+MISSED  132 no minimum rescreen walk
+caught  133 UK UNSURE records grouped by the stored entry only
+caught  134 hold may be shorter than appeal
+caught  135 JSON numbers refused
+MISSED  136 booleans read as numbers
+caught  137 fund with any amount
+caught  138 anyone funds
+caught  139 fund after the window
+caught  140 void before the deadline
+caught  141 void a funded case
+caught  142 withdraw more than credited
+caught  143 anyone posts a finality mark
+caught  144 marks ignore the hash
+caught  145 remark posts marked nodes again
+143 of 145 mutants caught: missed no minimum rescreen walk; booleans read as numbers

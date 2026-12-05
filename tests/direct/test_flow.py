@@ -677,3 +677,11 @@ def test_a_held_case_rescreened_stays_in_escrow(env):
     call(e, "rescreen", 0)
     t = e.c.totals()
     assert int(t["escrow"]) == AMOUNT and int(t["vault"]) == 0 and case(e)["frozen"] is False
+
+
+def test_a_rescreen_leaves_at_least_an_hour_to_walk(env):
+    e = env
+    blocked(e, windows={"funding": 10, "walk": 10, "appeal": 20, "hold": 30})
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    assert case(e)["walk_until"] == e.now + 60 * 60

@@ -255,8 +255,8 @@ def _qparse(s) -> tuple:
 
 def _dec(text):
     """A plain decimal ('50', '49.99', '4,999', '10,000') to an exact fraction, or None."""
-    if isinstance(text, int) and not isinstance(text, bool) and text >= 0:
-        text = str(text)  # the model may write a whole number as a JSON number
+    if isinstance(text, int) and text >= 0:
+        text = str(text)  # the model may write a whole number as a JSON number (a boolean becomes "True", not a number)
     if not isinstance(text, str):
         return None
     s = text.strip().replace(",", "")

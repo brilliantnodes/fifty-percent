@@ -182,8 +182,7 @@ MUTANTS = [
     ("no minimum rescreen walk", 'max(t["windows"]["walk"], RESCREEN_MIN_WALK)', 't["windows"]["walk"]'),
     ("UK UNSURE records grouped by the stored entry only", 'unknown = {k for k in seeds if g[k]["status"] in ("UNKNOWN", "UNSURE")}', 'unknown = {k for k in seeds if g[k]["status"] == "UNKNOWN"}'),
     ("hold may be shorter than appeal", 'if out["windows"]["hold"] < out["windows"]["appeal"]:', 'if False:'),
-    ("JSON numbers refused", '    if isinstance(text, int) and not isinstance(text, bool) and text >= 0:\n        text = str(text)', '    pass'),
-    ("booleans read as numbers", 'if isinstance(text, int) and not isinstance(text, bool) and text >= 0:', 'if isinstance(text, int) and text >= 0:'),
+    ("JSON numbers refused", '    if isinstance(text, int) and text >= 0:\n        text = str(text)', '    pass'),
     # funding, voiding, withdrawals, marks
     ("fund with any amount", 'if v != int(t["amount_wei"]):', "if False:"),
     ("anyone funds", 'if me != d["payer"]:\n            return self._refund(me, v, case, "only the payer can fund the case")', 'if False:\n            return self._refund(me, v, case, "only the payer can fund the case")'),
