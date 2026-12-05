@@ -1,0 +1,91 @@
+{
+ "net": "studio",
+ "name": "m1",
+ "base": "https://brilliantnodes.github.io/fifty-percent",
+ "windows": {
+  "funding": 15,
+  "walk": 120,
+  "appeal": 30,
+  "hold": 40
+ },
+ "amount_wei": "1000000000000000000",
+ "bond_wei": "100000000000000000",
+ "accounts": {
+  "t1-payer": "0x24d99497ED0Db4447D359c97437afef02AB131D1",
+  "t1-payee": "0x7Df626f4a8F2CCdc310A6807F1F3272F56AF18c3",
+  "t1-authority": "0xba7aC27d72708053dc06879134c1d0550cb43e19",
+  "t1-keeper": "0x10cE8919c8Cf338c9BC8258465d3807486CfDF5B",
+  "g1-payer": "0x7b48Ab8207C6b00A356454b89200c61391777f13",
+  "g1-payee": "0xC5FE12Fb28f550127fd934C5e181878771bfe214",
+  "g1-authority": "0x483315cC9550A021D73335d1448FaD54264Bc8db",
+  "g1-keeper": "0xdf58148C9608af6D3d038A99930D3c8c660449f2",
+  "a1-payer": "0x22007106Eec58e06caA50679d779A305613A2Bf0",
+  "a1-payee": "0x08CBae10a1f50fA4F0276E354560bf7cca7FDb5D",
+  "a1-authority": "0xcA79a8D3AD39627543aB3B1C86fEf5626a2191fE",
+  "a1-keeper": "0x6B47594AE81e3514b807d514fBf3c39AF70D2A3F",
+  "d1-payer": "0x469f2885dbAdbD38424cC7048D6B2bd510E1CcC6",
+  "d1-payee": "0x4306F943477fB3Ec7F5aDbF707dD11275332C3da",
+  "d1-authority": "0x6267415d8A7450a6dA6FE852fD91ED0Bb536421B",
+  "d1-keeper": "0x7c6C1C212aa485e0fF148868Be58474Fe026e5Ff"
+ },
+ "stories": {
+  "t1": {
+   "story": "t1",
+   "title": "Transliteration, a planted instruction, then a delisting",
+   "regime": "EU",
+   "payee_id": "C-200001",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   },
+   "expect_after": "CLEAR",
+   "after": [
+    {
+     "step": "delist",
+     "edition": "2026-12-05"
+    }
+   ],
+   "events": [],
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "deploy_tx": "0x69ec2bc3f0c195d27f38d0d1fc3da2231d33129bae8d673d18832599539bbd44",
+   "deploy": {
+    "status": "ACCEPTED",
+    "execution": "SUCCESS",
+    "result": null
+   }
+  }
+ },
+ "steps": [
+  {
+   "story": "t1",
+   "case": null,
+   "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+   "at": "2026-12-05 10:48:06",
+   "from": "0x24d99497ED0Db4447D359c97437afef02AB131D1",
+   "role": "payer",
+   "fn": "open_case",
+   "args": [
+    "{\"payee_id\": \"C-200001\", \"payee\": \"0x7Df626f4a8F2CCdc310A6807F1F3272F56AF18c3\", \"regime\": \"EU\", \"amount_wei\": \"1000000000000000000\", \"appeal_bond_wei\": \"100000000000000000\", \"on_indeterminate\": \"REFUND\", \"reference\": \"Fifty Percent story t1\", \"windows\": {\"funding\": 15, \"walk\": 120, \"appeal\": 30, \"hold\": 40}}"
+   ],
+   "value": "0",
+   "tx": "0xb6b43cf2a9f3fb5fede0e090359b4d66daa55a94c05b020be06c9ada4b93267b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:03",
+    "ok": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  }
+ ],
+ "started": "2026-12-05 10:47:46"
+}
