@@ -115,10 +115,10 @@ class Story:
 
     def wait_marks(self):
         t0 = time.time()
-        d = self.wait_for(self.all_marked, "finality marks", seconds=900)
+        d = self.wait_for(self.all_marked, "finality marks", seconds=900, every=30)
         if d is None:
             self.step("keeper", "remark", [self.i])
-            d = self.wait_for(self.all_marked, "finality marks after remark", seconds=1200)
+            d = self.wait_for(self.all_marked, "finality marks after remark", seconds=1200, every=30)
         if d is not None:
             self.note(f"finality marks in after {round(time.time() - t0)} s")
         return d

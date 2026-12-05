@@ -32,6 +32,8 @@ def main():
             shutil.copy(chk_p, OUT / chk_p.name)
         run = {"title": f"Run {rec['name']} on GenLayer Studio ({rec['started'][:16]} UTC)", "record": p.name, "check": chk_p.name if chk else "", "cases": {}}
         for k, sr in rec["stories"].items():
+            if not sr.get("contract"):
+                continue  # never deployed in this record (run in another one)
             steps = [{"fn": x["fn"], "args": x["args"] if x["fn"] != "open_case" else ["(terms)"], "tx": x.get("tx"), "status": x.get("status"),
                       "taken": x.get("status") in ("ACCEPTED", "FINALIZED"), "result": x.get("result") if isinstance(x.get("result"), dict) else {"error": str(x.get("result"))[:200]},
                       "votes": votes(x.get("votes")), "at": x.get("at")} for x in rec["steps"] if x["story"] == k]

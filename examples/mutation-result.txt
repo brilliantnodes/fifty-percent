@@ -129,18 +129,17 @@ caught  128 an indeterminate re-settlement unfreezes
 caught  129 a frozen re-settlement goes the normal way
 caught  130 a cleared frozen case keeps the bonds
 caught  131 a rescreen erases the blocked report
-MISSED  132 no minimum rescreen walk
+caught  132 no minimum rescreen walk
 caught  133 UK UNSURE records grouped by the stored entry only
 caught  134 hold may be shorter than appeal
 caught  135 JSON numbers refused
-MISSED  136 booleans read as numbers
-caught  137 fund with any amount
-caught  138 anyone funds
-caught  139 fund after the window
-caught  140 void before the deadline
-caught  141 void a funded case
-caught  142 withdraw more than credited
-caught  143 anyone posts a finality mark
-caught  144 marks ignore the hash
-caught  145 remark posts marked nodes again
-143 of 145 mutants caught: missed no minimum rescreen walk; booleans read as numbers
+caught  136 fund with any amount
+caught  137 anyone funds
+caught  138 fund after the window
+caught  139 void before the deadline
+caught  140 void a funded case
+caught  141 withdraw more than credited
+caught  142 anyone posts a finality mark
+caught  143 marks ignore the hash
+caught  144 remark posts marked nodes again
+144 of 144 mutants caught

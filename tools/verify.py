@@ -108,7 +108,10 @@ def main():
     cases, code_ok, bal_ok = {}, True, True
     for k, sr in rec["stories"].items():
         addr = sr.get("contract")
-        if not addr or sr.get("case") is None:
+        if not addr:
+            cases[k] = {"not_run": "the deploy was refused (Studio rate limit); the story was run in another record", "ok": None}
+            continue
+        if sr.get("case") is None:
             cases[k] = {"error": "not opened", "ok": False}
             ok = False
             continue

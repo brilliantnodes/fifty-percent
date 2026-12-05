@@ -74,12 +74,14 @@ def make_accounts(file_stem, roles, fund=100):
     for role in roles:
         a = create_account()
         c = create_client(chain=studionet, account=a)
-        for _ in range(8):
+        for i in range(12):
             try:
                 c.provider.make_request(method="sim_fundAccount", params=[a.address, fund * G])
                 break
-            except Exception:
-                time.sleep(10)
+            except Exception as e:
+                if i == 11:
+                    raise RuntimeError(f"faucet refused {role}: {str(e)[:120]}")
+                time.sleep(20 * (1 + i // 3))  # Studio's hourly rate limit: back off
         ACCTS[role] = (c, a)
         _keep_key(file_stem, role, a)
         out[role] = a.address
@@ -100,7 +102,7 @@ def wait(c, tx, want=DONE, seconds=900):
                 return t
         except Exception as e:  # Studio's gateway sometimes answers 502/520 for a few seconds
             last = e
-        time.sleep(4)
+        time.sleep(10)  # gentle polling: Studio limits requests per hour
     raise RuntimeError(f"no receipt for {tx}: {last}")
 
 
@@ -152,7 +154,8 @@ def result(r):
 
 def deploy(role, code: str, cargs):
     c, a = ACCTS[role]
-    tx = c.deploy_contract(code=code, args=cargs, fees=_fees(c, a))
+    fees = _backoff(lambda: _fees(c, a), "deploy fee estimate")
+    tx = _backoff(lambda: c.deploy_contract(code=code, args=cargs, fees=fees), "deploy")
     r = wait(c, tx)
     return tx, (r.get("data") or {}).get("contract_address") or r.get("to_address") or r.get("recipient"), result(r)
 
@@ -164,14 +167,14 @@ def _limited(e) -> bool:
 
 def _backoff(call, what):
     """Retry only when Studio refused the request for its rate limit: a refused request was not taken."""
-    for i in range(8):
+    for i in range(14):
         try:
             return call()
         except Exception as e:
-            if not _limited(e) or i == 7:
+            if not _limited(e) or i == 13:
                 raise
-            log(f"  rate limited on {what}; waiting {15 * (i + 1)} s")
-            time.sleep(15 * (i + 1))
+            log(f"  rate limited on {what}; waiting {min(300, 30 * (i + 1))} s")
+            time.sleep(min(300, 30 * (i + 1)))
 
 
 def send(role, addr, fn, fargs, value=0):
