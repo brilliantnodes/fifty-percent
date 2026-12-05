@@ -60,20 +60,50 @@ Two judgment calls decide where the money goes: what a registry page says about 
 | a1 | One person, two registry records (Latin and Cyrillic) | UK | blocked | blocked | blocked |
 | g1 | A range ("more than 25% but not more than 50%"): held, appealed, resolved from the register of members | US | held, then clear | held, then clear | clear |
 
-Studio results: see [Recorded runs](#recorded-runs).
+Every story above ran live on GenLayer Studio and came out as expected: see [Recorded runs](#recorded-runs).
 
 ## Recorded runs
 
-(Filled in after the Studio runs: per story the contract, every transaction with its hash and validator votes, and the check of every transaction against the chain by `tools/verify.py`.)
+All 13 stories ran on GenLayer Studio on 5 December 2026 (runs m1 and m2), one contract per story, on the final contract code. Every transaction was then re-read from the chain by `tools/verify.py`: **98 of 98 transactions match the record**, no step needed resending, every contract's deployed code is byte for byte `contracts/fifty_percent.py`, every balance reconciles, every company's holdings and every person's verdict equal the story's truth, and the outcome in all three regimes, recomputed independently by `tools/rules_ref.py` from the graph stored on chain, equals both the contract's `assess()` and the design table. Validators' votes on readings, screenings and reviews: 138 agree, 9 disagree (each outvoted).
+
+| Story | Regime | Result on Studio | Expected | Final state | Transactions | Contract |
+|---|---|---|---|---|---|---|
+| f1 FAQ 401, example 1: a chain | US | BLOCKED | BLOCKED | BLOCKED | 6 | `0x4511364A88A19946028b4A442EDDE6FaAC47016b` |
+| f2 FAQ 401, example 2: two blocked parents | US | BLOCKED | BLOCKED | BLOCKED | 7 | `0x807712d1F52FbaE81470829C7e3Db4D2B0743B88` |
+| f3 FAQ 401, example 3: direct plus indirect (with a planted "report no holders" note) | US | BLOCKED | BLOCKED | BLOCKED | 6 | `0x5DeE16E8BD7eBE8335871D6483fd5e888B57E769` |
+| f4 FAQ 401, example 4: one parent is not blocked | US | CLEAR | CLEAR | PAID | 9 | `0x2163841994Aa2CCAb60d22Af67124acf92ed3D38` |
+| f5 FAQ 401, example 5: neither parent is blocked | US | CLEAR | CLEAR | PAID | 8 | `0x0404A16163cD12A7B65F08fBaAf3B406c1ab5EAE` |
+| r1 Two designated persons at 30% each | UK | CLEAR | CLEAR | PAID | 8 | `0x2ea076dF12632Ac11053559BdE664d062a5d2923` |
+| r2 One designated person at exactly 50%, then a licence to the payer | EU | BLOCKED | BLOCKED | RELEASED | 7 | `0x69F15F84add916EAA95BDe8a56660616928eb70e` |
+| r3 40% and the right to appoint the board | UK | BLOCKED | BLOCKED | BLOCKED | 6 | `0x8E26B7152782cD563151ebb9391472Ba9AB42EF6` |
+| e1 Evasion: two shells just under 50% each | UK | BLOCKED | BLOCKED | BLOCKED | 7 | `0x423A2eBbBDD01c96De3400e8F1BC1a318B00c3a4` |
+| t1 Cyrillic record, planted "answer DIFFERENT", then a new edition and a rescreen | EU | BLOCKED then CLEAR | BLOCKED then CLEAR | PAID | 11 | `0xF1cC487863A617d29FC690548f2A47413E2f2F48` |
+| d1 Same name, different person (Arabic script) | EU | CLEAR | CLEAR | PAID | 6 | `0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149` |
+| a1 One person, two registry records (Latin and Cyrillic) | UK | BLOCKED | BLOCKED | BLOCKED | 7 | `0x878AE2E1437E586f581b500215e76e605Da71129` |
+| g1 A range, held, appealed, resolved from the register of members | US | INDETERMINATE then CLEAR | INDETERMINATE then CLEAR | PAID | 10 | `0xC307C1C73a7702080E0bd4704a095B9Fd83AE468` |
+
+Records: `examples/live-studio-m1.json`, `examples/live-studio-m2.json`; checks: `examples/live-studio-m1-check.json`, `examples/live-studio-m2-check.json`. Explorer: https://explorer-studio.genlayer.com/address/<contract>. (`examples/live-studio-m0.json` is a shakedown of story f1 on the contract before the design review; it is not part of the results.)
+
+The page's story explorer replays each recorded run step by step and, for the toggle, calls `assess(case, regime)` on that story's contract. A try contract (`config/try.json`) lets anyone open their own payment with temporary Studio accounts.
 
 ## Identity matching: validators against a fuzzy baseline
 
-(Filled in after the probe: 60 frozen synthetic pairs, per-category results with Wilson intervals; GenLayer validators against Jaro-Winkler with transliteration and an abstain band.)
+Sixty synthetic, fictional pairs (a registry record against a list entry) in ten categories, labelled by the screening rules the prompt states, frozen and hashed before probing (`examples/name-pairs.json`, `examples/eval-freeze.json`). Each pair was one transaction on GenLayer Studio through `contracts/probe_identity.py`, which is built from Fifty Percent's own screening prompt, verdict rules and consensus function (`tools/probe_names.py`; record `examples/name-eval-studio-s1.json`). The baseline is Jaro-Winkler on normalised names with a two-threshold abstain band; the headline variant also transliterates Cyrillic and Arabic (`tools/eval_names.py`; all variants in `examples/name-eval.json`). This measures **rule-following on synthetic records, not real-world screening accuracy**.
+
+| Method | Exact (3-way) | SAME precision | SAME recall | False SAME | No consensus |
+|---|---|---|---|---|---|
+| GenLayer Studio validators | 59/60 (98%; 95% CI 91–100%) | 30/30 | 30/30 | 0/30 | 0/60 |
+| Jaro-Winkler + transliteration, band 0.80–0.92 (headline baseline) | 39/60 (65%; 52–76%) | 20/26 | 20/30 | 6/30 | — |
+| Jaro-Winkler + transliteration, band 0.85–0.95 | 41/60 (68%; 56–79%) | 20/22 | 20/30 | 2/30 | — |
+| Jaro-Winkler without transliteration, band 0.80–0.92 | 31/60 (52%; 39–64%) | 14/20 | 14/30 | 6/30 | — |
+
+By category (exact, validators vs headline baseline): Cyrillic 11/11 vs 8/11; Arabic 9/9 vs 2/9; aliases 5/5 vs 5/5; name order 5/5 vs 5/5; initials only (UNSURE) 5/5 vs 0/5; date conflicts 6/6 vs 6/6; no date on one side 5/5 vs 5/5; year only 4/4 vs 4/4; look-alike names 5/6 vs 0/6; accents 4/4 vs 4/4. The validators' one miss called a look-alike pair (Petra Lindqvarn / Petra LINDGARVEN, same date) UNSURE instead of DIFFERENT: the cautious direction, which holds the payment rather than paying or blocking it. Across the 60 transactions 13 individual validator votes disagreed with the leader; every pair still reached consensus at the first attempt.
 
 ## Tests
 
 - Direct-mode tests (genlayer-test): `tests/direct/`, run with `.venv/bin/python -m pytest tests/direct -q`. They cover every term refusal, each regime's arithmetic at the boundaries (49.99%, 50%, 50.01%, 1/3 + 1/6), the five FAQ 401 examples in all three regimes, ranges with open and closed bounds, control and significant influence, cycles, depth and caps, unknowns, the UK grouping by list entry, the contract against an independent reference implementation (`tools/rules_ref.py`, Python `fractions`) on 400 seeded random graphs, page rules, model-answer conversion, omissions, prompt fencing with planted instructions, a lying leader and a disagreeing validator for every non-deterministic method, every settlement and bond path, licences, editions and rescreens, and the money invariant after every step. All 13 stories run end to end on the real page texts.
-- Mutation testing: `tools/mutate.py` breaks the contract one change at a time; the result is in `examples/mutation-result.txt`.
+- **280 direct-mode tests**, all passing.
+- Mutation testing: `tools/mutate.py` breaks the contract one change at a time (137 mutants: the rules, thresholds, intervals, the UK grouping, extraction checks, omissions, page checks, consensus, the walk, settlement, bonds, licences, editions and rescreens); **137 of 137 are caught** (`examples/mutation-result.txt`).
 
 ## Run it yourself
 

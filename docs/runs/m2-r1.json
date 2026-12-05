@@ -1,0 +1,216 @@
+{
+ "story": "r1",
+ "run": "m2",
+ "contract": "0x2ea076dF12632Ac11053559BdE664d062a5d2923",
+ "case": 0,
+ "steps": [
+  {
+   "fn": "open_case",
+   "args": [
+    "(terms)"
+   ],
+   "tx": "0x6daf2f8dd3699336249db7ef7b79bfc8e97fcbb9197f244334f71e0d43912a43",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:08",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:53:56"
+  },
+  {
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "tx": "0x146c013e8ba0f125f9e82f91f88590fe51f470eaa481c383e28659f62404ce7c",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:53"
+   },
+   "votes": {
+    "agree": 4,
+    "total": 4
+   },
+   "at": "2026-12-05 10:54:23"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-160001"
+   ],
+   "tx": "0x0299846c2e56c5e051e1dcac63be72ee74690bc699eda86a601a727aa78bfa9f",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [
+     "P-500102",
+     "P-500103",
+     "P-500202"
+    ],
+    "case": 0,
+    "company": "C-160001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "3/10",
+      "hi_open": false,
+      "id": "P-500102",
+      "lo": "3/10",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "3/10",
+      "hi_open": false,
+      "id": "P-500103",
+      "lo": "3/10",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "2/5",
+      "hi_open": false,
+      "id": "P-500202",
+      "lo": "2/5",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:55:30"
+  },
+  {
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500102"
+   ],
+   "tx": "0xdebecc055e8eae5f51b501f672de3c7a605125fabe0616724f0f40fb0e3597f5",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "entry": "UK-0102",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500102",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 4
+   },
+   "at": "2026-12-05 10:56:37"
+  },
+  {
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500103"
+   ],
+   "tx": "0x8cd977626432e3101656c3178ef54a5cfcb8e97c295453f68d87eb0d2d3f5f05",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "entry": "UK-0103",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500103",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:58:00"
+  },
+  {
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500202"
+   ],
+   "tx": "0x35c11b4739cdde093c0e3e76091024ea6a2cd4c8843862e0f69085d14653022b",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "entry": "",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500202",
+    "verdict": "DIFFERENT"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:59:12"
+  },
+  {
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "tx": "0x6eb209f60317119be8babb09f0fdeb4bd98665f4078eb45cef5257a540b10a81",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "moves": [
+     {
+      "to": "payee",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "CLEAR",
+    "state": "PAID"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:00:14"
+  },
+  {
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "tx": "0x23ffc4cfb5b5e40b377aada798e1da8603197553df7e1fde9c8c0fe9b4fd270a",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "amount": "1000000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "agree": 4,
+    "total": 4
+   },
+   "at": "2026-12-05 11:00:29"
+  }
+ ]
+}

@@ -264,7 +264,8 @@ let replayToken = 0;
 async function replay() {
   const k = cur.key, s = DATA.stories[k], evs = cur.events || planEvents(s), token = ++replayToken; cur.replaying = true;
   const r = s.regime; document.querySelectorAll("#regime-toggle button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.r === r)));
-  const nodes = {}; const visible = new Set([s.payee]); const known = {};
+  $("graph").scrollIntoView({ behavior: "smooth", block: "center" });
+  const visible = new Set([s.payee]); const known = {};
   const lis = [...$("replay-steps").children];
   $("verdict").className = "verdict"; $("verdict").textContent = "walking…"; $("path").replaceChildren();
   paint(cur.view, { [s.payee]: "UNREAD" }, visible);

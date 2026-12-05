@@ -3038,6 +3038,515 @@
     "n59": "SAME",
     "n60": "SAME"
    }
+  },
+  "genlayer_studio": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     59,
+     60,
+     [
+      0.911,
+      0.997
+     ]
+    ],
+    "same_precision": [
+     30,
+     30,
+     [
+      0.886,
+      1.0
+     ]
+    ],
+    "same_recall": [
+     30,
+     30,
+     [
+      0.886,
+      1.0
+     ]
+    ],
+    "false_positive_rate": [
+     0,
+     30,
+     [
+      -0.0,
+      0.114
+     ]
+    ],
+    "unsure_rate": [
+     14,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      9,
+      9,
+      [
+       0.701,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      7,
+      7,
+      [
+       0.646,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      7,
+      7,
+      [
+       0.646,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      11,
+      11,
+      [
+       0.741,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      9,
+      9,
+      [
+       0.701,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      9,
+      9,
+      [
+       0.701,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      5,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      6,
+      [
+       0.436,
+       0.97
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      1,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      5,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      3,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "SAME",
+    "n02": "SAME",
+    "n03": "SAME",
+    "n04": "SAME",
+    "n05": "SAME",
+    "n06": "SAME",
+    "n07": "SAME",
+    "n08": "SAME",
+    "n09": "SAME",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "SAME",
+    "n13": "SAME",
+    "n14": "SAME",
+    "n15": "SAME",
+    "n16": "SAME",
+    "n17": "SAME",
+    "n18": "SAME",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "UNSURE",
+    "n32": "UNSURE",
+    "n33": "UNSURE",
+    "n34": "UNSURE",
+    "n35": "UNSURE",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "UNSURE",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "UNSURE",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "UNSURE",
+    "n52": "DIFFERENT",
+    "n53": "DIFFERENT",
+    "n54": "DIFFERENT",
+    "n55": "DIFFERENT",
+    "n56": "DIFFERENT",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   },
+   "attempts": 60,
+   "first_attempt_no_consensus": 0,
+   "record": "name-eval-studio-s1.json"
   }
  }
 }

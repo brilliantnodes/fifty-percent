@@ -9,5 +9,10 @@
 - 10:30-10:46 Independent design review applied in full (DESIGN.md section 18): UK persons grouped by list entry; dominant vs significant influence; authority and edition fixed by the contract (publish_edition, rescreen); frozen bonds held over a rescreen; omissions fail closed; screening tie-breaks; listing field; NONE agrees with NONE; order-independent levels; all names replaced by invented coinages and web-checked; new story a1; frontend assesses the recorded case. 280 tests; 137/137 mutants. Evaluation set frozen (60 pairs; examples/eval-freeze.json). Pushed; pages frozen.
 - 10:47 Try contract deployed (config/try.json). Studio run m1 started: t1, g1, a1, d1.
 
-Next: run m2 (the other nine stories); identity probe (60 pairs) on Studio; verify both runs; publish runs (tools/publish_runs.py); README results.
+- 10:55 Run m1 done and verified (34/34 transactions match the chain): t1 BLOCKED then CLEAR after the rescreen (Cyrillic record matched despite a planted "answer DIFFERENT"); g1 INDETERMINATE then CLEAR after the review (range, Arabic record); d1 CLEAR (Arabic-script namesake); a1 BLOCKED (two records, one list entry, UK).
+- 11:02 Identity probe on Studio: 59/60 exact, SAME precision 30/30, recall 30/30, 0 false SAME, 0 no-consensus; headline baseline (Jaro-Winkler + transliteration, abstain band) 39/60.
+- 11:06 Run m2 done and verified (64/64): f1-f5, r1, r2 (licence), r3, e1 all as expected.
+- 11:12 Runs published to docs/runs (13 stories); README results written; web app reads the recorded contracts.
+
+Status: all milestones met (contract, 280 tests, 137/137 mutants, 156 fictional pages, 13 stories live on Studio and verified, identity evaluation, frontend on the live try contract, README).
 Blockers: none.

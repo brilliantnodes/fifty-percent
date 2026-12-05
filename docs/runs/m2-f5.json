@@ -1,0 +1,229 @@
+{
+ "story": "f5",
+ "run": "m2",
+ "contract": "0x0404A16163cD12A7B65F08fBaAf3B406c1ab5EAE",
+ "case": 0,
+ "steps": [
+  {
+   "fn": "open_case",
+   "args": [
+    "(terms)"
+   ],
+   "tx": "0x2b535a8d1baa6d57cf027fe917091a09c8fdd1c596a09338e027beac3167d271",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:08",
+    "ok": true
+   },
+   "votes": {
+    "agree": 4,
+    "total": 4
+   },
+   "at": "2026-12-05 10:53:22"
+  },
+  {
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "tx": "0xe656de8f0b1dc856d7d7c081ec3ee80040faf91825032cc443dbd9c604512c43",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:53"
+   },
+   "votes": {
+    "agree": 4,
+    "total": 4
+   },
+   "at": "2026-12-05 10:53:37"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-150001"
+   ],
+   "tx": "0x225fd909807953f8afe5c2e456171798a6842b5d48a36e078bb2b9836392fe8f",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [
+     "C-150002",
+     "C-150003"
+    ],
+    "case": 0,
+    "company": "C-150001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/2",
+      "hi_open": false,
+      "id": "C-150002",
+      "lo": "1/2",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "1/2",
+      "hi_open": false,
+      "id": "C-150003",
+      "lo": "1/2",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:54:51"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-150002"
+   ],
+   "tx": "0x17e0d67429e6be538cc7eaaf8d36bf611ec933d17c24d9a1e92dca861d6b6d3b",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [
+     "P-500101"
+    ],
+    "case": 0,
+    "company": "C-150002",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/4",
+      "hi_open": false,
+      "id": "P-500101",
+      "lo": "1/4",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:56:12"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-150003"
+   ],
+   "tx": "0xbee1fe3209372d4f705a5c8c22d41e2b8313552efef23b43a44db8a96f28c992",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [],
+    "case": 0,
+    "company": "C-150003",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/4",
+      "hi_open": false,
+      "id": "P-500101",
+      "lo": "1/4",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 4
+   },
+   "at": "2026-12-05 11:01:55"
+  },
+  {
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500101"
+   ],
+   "tx": "0x2f9987f2a2c2cf61230e5787f7f8f05d36c18d9d7a74eb0b8f44f7ef25672cf5",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "entry": "US-0101",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500101",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:02:55"
+  },
+  {
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "tx": "0xdce8d38774410636d291df646a08b39b4b757578e8a461d7684425bc9a823db2",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "moves": [
+     {
+      "to": "payee",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "CLEAR",
+    "state": "PAID"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:03:38"
+  },
+  {
+   "fn": "withdraw",
+   "args": [
+    0
+   ],
+   "tx": "0x046ae9aa6b9120237dcb4506686a3518be3aa242af77146c32e28cb08d7cd381",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "amount": "1000000000000000000",
+    "left": "0",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:03:49"
+  }
+ ]
+}

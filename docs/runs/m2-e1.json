@@ -1,0 +1,210 @@
+{
+ "story": "e1",
+ "run": "m2",
+ "contract": "0x423A2eBbBDD01c96De3400e8F1BC1a318B00c3a4",
+ "case": 0,
+ "steps": [
+  {
+   "fn": "open_case",
+   "args": [
+    "(terms)"
+   ],
+   "tx": "0xfb3c0fb70afbf475bb15ae8d70656cabdcb2bf988a3fe00f652b41c4b263581d",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "edition": "2026-12-01",
+    "funding_until": "2026-12-05 11:09",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:54:58"
+  },
+  {
+   "fn": "fund",
+   "args": [
+    0
+   ],
+   "tx": "0x09c5f004b317cbd3fcc1ae5324a201bb1f017f762bd62c1c24578d05b717cbd6",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "ok": true,
+    "state": "WALKING",
+    "walk_until": "2026-12-05 12:55"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:55:21"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-190001"
+   ],
+   "tx": "0xc4dbce7d7dc256b88d7e5159132f15729eed6f5f91071ba85e6e5be2560eab3d",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [
+     "C-190002",
+     "C-190003"
+    ],
+    "case": 0,
+    "company": "C-190001",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "4999/10000",
+      "hi_open": false,
+      "id": "C-190002",
+      "lo": "4999/10000",
+      "lo_open": false
+     },
+     {
+      "flags": [],
+      "hi": "4999/10000",
+      "hi_open": false,
+      "id": "C-190003",
+      "lo": "4999/10000",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 10:56:33"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-190002"
+   ],
+   "tx": "0xa6c3bd5f327e127bc9c01c37de158a1f0c8290962b3e8f9277d983d89c46759c",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [
+     "P-500106"
+    ],
+    "case": 0,
+    "company": "C-190002",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/1",
+      "hi_open": false,
+      "id": "P-500106",
+      "lo": "1/1",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:02:26"
+  },
+  {
+   "fn": "expand",
+   "args": [
+    0,
+    "C-190003"
+   ],
+   "tx": "0xfac261c5ba5f5a64bdc9e6e9e7511379cdf740b8cacaca00654317f9de8821d2",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "added": [],
+    "case": 0,
+    "company": "C-190003",
+    "holders": [
+     {
+      "flags": [],
+      "hi": "1/1",
+      "hi_open": false,
+      "id": "P-500106",
+      "lo": "3/4",
+      "lo_open": false
+     }
+    ],
+    "kind": "HOLDERS",
+    "listed": "",
+    "ok": true
+   },
+   "votes": {
+    "agree": 3,
+    "total": 4
+   },
+   "at": "2026-12-05 11:03:39"
+  },
+  {
+   "fn": "screen",
+   "args": [
+    0,
+    "P-500106"
+   ],
+   "tx": "0xda9e41b82e215596eeac7e921c18d26eac1a38100633369a57c831c0a96da6fd",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "entry": "UK-0106",
+    "kind": "VERDICT",
+    "ok": true,
+    "person": "P-500106",
+    "verdict": "SAME"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:05:32"
+  },
+  {
+   "fn": "settle",
+   "args": [
+    0
+   ],
+   "tx": "0xfab3340b8b10850e8ca6ef04dfe17d4b36798044361e02ee73cc7afacfb158aa",
+   "status": "ACCEPTED",
+   "taken": true,
+   "result": {
+    "case": 0,
+    "moves": [
+     {
+      "to": "vault",
+      "wei": "1000000000000000000",
+      "what": "payment"
+     }
+    ],
+    "ok": true,
+    "result": "BLOCKED",
+    "state": "BLOCKED"
+   },
+   "votes": {
+    "agree": 3,
+    "total": 3
+   },
+   "at": "2026-12-05 11:06:34"
+  }
+ ]
+}
