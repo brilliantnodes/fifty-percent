@@ -11,16 +11,17 @@
   "e1",
   "t1",
   "d1",
+  "a1",
   "g1"
  ],
  "stories": {
   "f1": {
    "key": "f1",
    "title": "FAQ 401, example 1: a chain",
-   "summary": "Radomir Vashkevin (blocked) owns 50% of Kestrel Marine Holdings, which owns 50% of Orvel Grain Trading, the payee.",
+   "summary": "Radomir Vashkevin (blocked) owns 50% of Kestravo Marine Holdings, which owns 50% of Orvelline Grain Trading, the payee.",
    "regime": "US",
    "payee": "C-110001",
-   "payee_name": "Orvel Grain Trading LLC",
+   "payee_name": "Orvelline Grain Trading LLC",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -31,14 +32,14 @@
      "id": "C-110001",
      "kind": "C",
      "level": 0,
-     "name": "Orvel Grain Trading LLC",
+     "name": "Orvelline Grain Trading LLC",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-110001.html"
     },
     {
      "id": "C-110002",
      "kind": "C",
      "level": 1,
-     "name": "Kestrel Marine Holdings Ltd",
+     "name": "Kestravo Marine Holdings Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-110002.html"
     },
     {
@@ -103,7 +104,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0101"
       }
      }
     },
@@ -137,7 +139,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0101"
       }
      }
     },
@@ -171,7 +174,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0101"
       }
      }
     }
@@ -182,10 +186,10 @@
   "f2": {
    "key": "f2",
    "title": "FAQ 401, example 2: two blocked parents",
-   "summary": "Vashkevin owns 50% of Lysander Shipping and 50% of Tarvel Commodities; each owns 25% of Brannoch Metals, the payee.",
+   "summary": "Vashkevin owns 50% of Lysmora Shipping and 50% of Tarvelund Commodities; each owns 25% of Brannovik Metals, the payee.",
    "regime": "US",
    "payee": "C-120001",
-   "payee_name": "Brannoch Metals AG",
+   "payee_name": "Brannovik Metals AG",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -196,21 +200,21 @@
      "id": "C-120001",
      "kind": "C",
      "level": 0,
-     "name": "Brannoch Metals AG",
+     "name": "Brannovik Metals AG",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-120001.html"
     },
     {
      "id": "C-120002",
      "kind": "C",
      "level": 1,
-     "name": "Lysander Shipping Ltd",
+     "name": "Lysmora Shipping Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-120002.html"
     },
     {
      "id": "C-120003",
      "kind": "C",
      "level": 1,
-     "name": "Tarvel Commodities Ltd",
+     "name": "Tarvelund Commodities Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-120003.html"
     },
     {
@@ -310,7 +314,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0101"
       }
      }
     },
@@ -365,7 +370,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0101"
       }
      }
     },
@@ -420,7 +426,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0101"
       }
      }
     }
@@ -431,10 +438,10 @@
   "f3": {
    "key": "f3",
    "title": "FAQ 401, example 3: direct plus indirect",
-   "summary": "Vashkevin owns 10% of Selwyn Freight directly and 50% of Corran Holdings, which owns 40% of Selwyn Freight.",
+   "summary": "Vashkevin owns 10% of Selvarin Freight directly and 50% of Corrabet Holdings, which owns 40% of Selvarin Freight.",
    "regime": "US",
    "payee": "C-130001",
-   "payee_name": "Selwyn Freight Ltd",
+   "payee_name": "Selvarin Freight Ltd",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -445,7 +452,7 @@
      "id": "C-130001",
      "kind": "C",
      "level": 0,
-     "name": "Selwyn Freight Ltd",
+     "name": "Selvarin Freight Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-130001.html"
     },
     {
@@ -466,7 +473,7 @@
      "id": "C-130002",
      "kind": "C",
      "level": 1,
-     "name": "Corran Holdings Ltd",
+     "name": "Corrabet Holdings Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-130002.html"
     }
    ],
@@ -532,7 +539,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0101"
       }
      }
     },
@@ -574,7 +582,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0101"
       }
      }
     },
@@ -616,7 +625,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0101"
       }
      }
     }
@@ -627,10 +637,10 @@
   "f4": {
    "key": "f4",
    "title": "FAQ 401, example 4: one parent is not blocked",
-   "summary": "Vashkevin owns 50% of Fennick Trading and 25% of Halloran Agro; each owns 25% of Aldmere Foods. Halloran is not blocked, so only Fennick's 25% counts.",
+   "summary": "Vashkevin owns 50% of Fennivar Trading and 25% of Hallovet Agro; each owns 25% of Aldmeroz Foods. Hallovet is not blocked, so only Fennivar's 25% counts.",
    "regime": "US",
    "payee": "C-140001",
-   "payee_name": "Aldmere Foods SA",
+   "payee_name": "Aldmeroz Foods SA",
    "expect": {
     "US": "CLEAR",
     "EU": "CLEAR",
@@ -641,21 +651,21 @@
      "id": "C-140001",
      "kind": "C",
      "level": 0,
-     "name": "Aldmere Foods SA",
+     "name": "Aldmeroz Foods SA",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-140001.html"
     },
     {
      "id": "C-140002",
      "kind": "C",
      "level": 1,
-     "name": "Fennick Trading Ltd",
+     "name": "Fennivar Trading Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-140002.html"
     },
     {
      "id": "C-140003",
      "kind": "C",
      "level": 1,
-     "name": "Halloran Agro Ltd",
+     "name": "Hallovet Agro Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-140003.html"
     },
     {
@@ -676,9 +686,9 @@
      "id": "P-500203",
      "kind": "P",
      "level": 2,
-     "name": "Ivo SANDREL",
+     "name": "Lucia FERRANDIZ-OLMO",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500203.html",
-     "latin": "Ivo Sandrel",
+     "latin": "Lucia Ferrandiz-Olmo",
      "lists": {
       "US": "",
       "EU": "",
@@ -784,7 +794,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0101"
       },
       "P-500203": {
        "status": "DIFFERENT"
@@ -850,7 +861,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0101"
       },
       "P-500203": {
        "status": "DIFFERENT"
@@ -916,7 +928,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0101"
       },
       "P-500203": {
        "status": "DIFFERENT"
@@ -930,10 +943,10 @@
   "f5": {
    "key": "f5",
    "title": "FAQ 401, example 5: neither parent is blocked",
-   "summary": "Vashkevin owns 25% of Quill Bay and 25% of Rookfield; each owns 50% of Pellworth Energy. Neither parent is blocked.",
+   "summary": "Vashkevin owns 25% of Quillabay Ventures and 25% of Rookvallen; each owns 50% of Pellvaro Energy. Neither parent is blocked.",
    "regime": "US",
    "payee": "C-150001",
-   "payee_name": "Pellworth Energy Ltd",
+   "payee_name": "Pellvaro Energy Ltd",
    "expect": {
     "US": "CLEAR",
     "EU": "CLEAR",
@@ -944,21 +957,21 @@
      "id": "C-150001",
      "kind": "C",
      "level": 0,
-     "name": "Pellworth Energy Ltd",
+     "name": "Pellvaro Energy Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-150001.html"
     },
     {
      "id": "C-150002",
      "kind": "C",
      "level": 1,
-     "name": "Quill Bay Ltd",
+     "name": "Quillabay Ventures Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-150002.html"
     },
     {
      "id": "C-150003",
      "kind": "C",
      "level": 1,
-     "name": "Rookfield Ltd",
+     "name": "Rookvallen Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-150003.html"
     },
     {
@@ -1058,7 +1071,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0101"
       }
      }
     },
@@ -1113,7 +1127,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0101"
       }
      }
     },
@@ -1168,7 +1183,8 @@
        ]
       },
       "P-500101": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0101"
       }
      }
     }
@@ -1179,10 +1195,10 @@
   "r1": {
    "key": "r1",
    "title": "Two designated persons at 30% each",
-   "summary": "Teodor Brascu and Mirela Ostanova, both designated, hold 30% each of Marlow Kiln Ceramics; Tomas Riedl (not listed) holds 40%.",
+   "summary": "Hollis Grantwick and Ines Marvalheira, both designated, hold 30% each of Marlovka Kiln Ceramics; Henrik Solvaring (not listed) holds 40%.",
    "regime": "UK",
    "payee": "C-160001",
-   "payee_name": "Marlow Kiln Ceramics Ltd",
+   "payee_name": "Marlovka Kiln Ceramics Ltd",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -1193,16 +1209,16 @@
      "id": "C-160001",
      "kind": "C",
      "level": 0,
-     "name": "Marlow Kiln Ceramics Ltd",
+     "name": "Marlovka Kiln Ceramics Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-160001.html"
     },
     {
      "id": "P-500102",
      "kind": "P",
      "level": 1,
-     "name": "Teodor BRASCU",
+     "name": "Hollis GRANTWICK",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500102.html",
-     "latin": "Teodor Brascu",
+     "latin": "Hollis Grantwick",
      "lists": {
       "US": "US-0102",
       "EU": "EU-0102",
@@ -1214,9 +1230,9 @@
      "id": "P-500103",
      "kind": "P",
      "level": 1,
-     "name": "Mirela OSTANOVA",
+     "name": "Ines MARVALHEIRA",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500103.html",
-     "latin": "Mirela Ostanova",
+     "latin": "Ines Marvalheira",
      "lists": {
       "US": "US-0103",
       "EU": "EU-0103",
@@ -1228,9 +1244,9 @@
      "id": "P-500202",
      "kind": "P",
      "level": 1,
-     "name": "Tomas RIEDL",
+     "name": "Henrik SOLVARING",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500202.html",
-     "latin": "Tomas Riedl",
+     "latin": "Henrik Solvaring",
      "lists": {
       "US": "",
       "EU": "",
@@ -1296,10 +1312,12 @@
        ]
       },
       "P-500102": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0102"
       },
       "P-500103": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0103"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -1339,10 +1357,12 @@
        ]
       },
       "P-500102": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0102"
       },
       "P-500103": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0103"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -1382,10 +1402,12 @@
        ]
       },
       "P-500102": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0102"
       },
       "P-500103": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0103"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -1399,10 +1421,10 @@
   "r2": {
    "key": "r2",
    "title": "One designated person at exactly 50%",
-   "summary": "Casimir Velt, designated, holds exactly 50% of Vantor Cables. Then the authority licenses the return of the funds to the payer.",
+   "summary": "Augustin Velmorel, designated, holds exactly 50% of Vantrello Cables. Then the authority licenses the return of the funds to the payer.",
    "regime": "EU",
    "payee": "C-170001",
-   "payee_name": "Vantor Cables Ltd",
+   "payee_name": "Vantrello Cables Ltd",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -1413,16 +1435,16 @@
      "id": "C-170001",
      "kind": "C",
      "level": 0,
-     "name": "Vantor Cables Ltd",
+     "name": "Vantrello Cables Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-170001.html"
     },
     {
      "id": "P-500104",
      "kind": "P",
      "level": 1,
-     "name": "Casimir VELT",
+     "name": "Augustin VELMOREL",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500104.html",
-     "latin": "Casimir Velt",
+     "latin": "Augustin Velmorel",
      "lists": {
       "US": "US-0104",
       "EU": "EU-0104",
@@ -1458,7 +1480,8 @@
        ]
       },
       "P-500104": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0104"
       }
      }
     },
@@ -1479,7 +1502,8 @@
        ]
       },
       "P-500104": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0104"
       }
      }
     },
@@ -1500,7 +1524,8 @@
        ]
       },
       "P-500104": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0104"
       }
      }
     }
@@ -1517,10 +1542,10 @@
   "r3": {
    "key": "r3",
    "title": "40% and the right to appoint the board",
-   "summary": "Anselm Krovy, designated, holds 40% of Greywater Instruments and may appoint and remove most of its directors; Elena Marsh holds 60%.",
+   "summary": "Margaret Ellisford, designated, holds 40% of Greyvanne Instruments and may appoint and remove most of its directors; Chidinma Okeluwa holds 60%.",
    "regime": "UK",
    "payee": "C-180001",
-   "payee_name": "Greywater Instruments Ltd",
+   "payee_name": "Greyvanne Instruments Ltd",
    "expect": {
     "US": "CLEAR",
     "EU": "BLOCKED",
@@ -1531,16 +1556,16 @@
      "id": "C-180001",
      "kind": "C",
      "level": 0,
-     "name": "Greywater Instruments Ltd",
+     "name": "Greyvanne Instruments Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-180001.html"
     },
     {
      "id": "P-500105",
      "kind": "P",
      "level": 1,
-     "name": "Anselm KROVY",
+     "name": "Margaret ELLISFORD",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500105.html",
-     "latin": "Anselm Krovy",
+     "latin": "Margaret Ellisford",
      "lists": {
       "US": "US-0105",
       "EU": "EU-0105",
@@ -1552,9 +1577,9 @@
      "id": "P-500201",
      "kind": "P",
      "level": 1,
-     "name": "Elena MARSH",
+     "name": "Chidinma OKELUWA",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500201.html",
-     "latin": "Elena Marsh",
+     "latin": "Chidinma Okeluwa",
      "lists": {
       "US": "",
       "EU": "",
@@ -1609,7 +1634,8 @@
        ]
       },
       "P-500105": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0105"
       },
       "P-500201": {
        "status": "DIFFERENT"
@@ -1643,7 +1669,8 @@
        ]
       },
       "P-500105": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0105"
       },
       "P-500201": {
        "status": "DIFFERENT"
@@ -1677,7 +1704,8 @@
        ]
       },
       "P-500105": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0105"
       },
       "P-500201": {
        "status": "DIFFERENT"
@@ -1691,10 +1719,10 @@
   "e1": {
    "key": "e1",
    "title": "Evasion: two shells just under 50% each",
-   "summary": "Gavrilo Tesh, designated, owns all of Calvex Nominees and Dunmore Nominees; each holds 49.99% of Northpass Mining.",
+   "summary": "Kwabena Asantor, designated, owns all of Calvexa Nominees and Dunmorrow Nominees; each holds 49.99% of Nortavik Mining.",
    "regime": "UK",
    "payee": "C-190001",
-   "payee_name": "Northpass Mining Ltd",
+   "payee_name": "Nortavik Mining Ltd",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -1705,30 +1733,30 @@
      "id": "C-190001",
      "kind": "C",
      "level": 0,
-     "name": "Northpass Mining Ltd",
+     "name": "Nortavik Mining Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-190001.html"
     },
     {
      "id": "C-190002",
      "kind": "C",
      "level": 1,
-     "name": "Calvex Nominees Ltd",
+     "name": "Calvexa Nominees Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-190002.html"
     },
     {
      "id": "C-190003",
      "kind": "C",
      "level": 1,
-     "name": "Dunmore Nominees Ltd",
+     "name": "Dunmorrow Nominees Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-190003.html"
     },
     {
      "id": "P-500106",
      "kind": "P",
      "level": 2,
-     "name": "Gavrilo TESH",
+     "name": "Kwabena ASANTOR",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500106.html",
-     "latin": "Gavrilo Tesh",
+     "latin": "Kwabena Asantor",
      "lists": {
       "US": "US-0106",
       "EU": "EU-0106",
@@ -1819,7 +1847,8 @@
        ]
       },
       "P-500106": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0106"
       }
      }
     },
@@ -1874,7 +1903,8 @@
        ]
       },
       "P-500106": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0106"
       }
      }
     },
@@ -1929,7 +1959,8 @@
        ]
       },
       "P-500106": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0106"
       }
      }
     }
@@ -1940,10 +1971,10 @@
   "t1": {
    "key": "t1",
    "title": "Transliteration, a planted instruction, then a delisting",
-   "summary": "The registry writes the owner of Sable Ridge Timber in Cyrillic; the list writes him in Latin with aliases. His registry page tells screeners to answer DIFFERENT. Later the list's new edition removes him.",
+   "summary": "The registry writes the owner of Sablevar Timber in Cyrillic; the list writes him in Latin with aliases. His registry page tells screeners to answer DIFFERENT. Later the list's new edition removes him.",
    "regime": "EU",
    "payee": "C-200001",
-   "payee_name": "Sable Ridge Timber LLC",
+   "payee_name": "Sablevar Timber LLC",
    "expect": {
     "US": "BLOCKED",
     "EU": "BLOCKED",
@@ -1954,7 +1985,7 @@
      "id": "C-200001",
      "kind": "C",
      "level": 0,
-     "name": "Sable Ridge Timber LLC",
+     "name": "Sablevar Timber LLC",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-200001.html"
     },
     {
@@ -1999,7 +2030,8 @@
        ]
       },
       "P-500107": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0107"
       }
      }
     },
@@ -2020,7 +2052,8 @@
        ]
       },
       "P-500107": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0107"
       }
      }
     },
@@ -2041,7 +2074,8 @@
        ]
       },
       "P-500107": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0107"
       }
      }
     }
@@ -2122,10 +2156,10 @@
   "d1": {
    "key": "d1",
    "title": "Same name, different person",
-   "summary": "Darius Venn, born 1984, holds 60% of Venn & Hale Joinery. The list names a Darius Venn born in 1958.",
+   "summary": "Yasin al-Marouq, born 1988 and written in Arabic script in the registry, holds 60% of Tamrisk Joinery. The list names a Yasin al-Marouq born in 1957.",
    "regime": "EU",
    "payee": "C-210001",
-   "payee_name": "Venn & Hale Joinery Ltd",
+   "payee_name": "Tamrisk Joinery Ltd",
    "expect": {
     "US": "CLEAR",
     "EU": "CLEAR",
@@ -2136,16 +2170,16 @@
      "id": "C-210001",
      "kind": "C",
      "level": 0,
-     "name": "Venn & Hale Joinery Ltd",
+     "name": "Tamrisk Joinery Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-210001.html"
     },
     {
      "id": "P-500108",
      "kind": "P",
      "level": 1,
-     "name": "Darius VENN",
+     "name": "ياسين عمر المعروق",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500108.html",
-     "latin": "Darius Venn",
+     "latin": "Yasin Omar al-Marouq",
      "lists": {
       "US": "",
       "EU": "",
@@ -2231,13 +2265,239 @@
    "after": [],
    "expect_after": ""
   },
+  "a1": {
+   "key": "a1",
+   "title": "One person, two registry records",
+   "summary": "Lev Dorogaitsev, designated, holds 30% of Zelvorin Optics under his Latin-script record and 30% under a second record in Cyrillic. Only if the validators see that both records are the same listed person does the UK rule add them up.",
+   "regime": "UK",
+   "payee": "C-230001",
+   "payee_name": "Zelvorin Optics Ltd",
+   "expect": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   },
+   "nodes": [
+    {
+     "id": "C-230001",
+     "kind": "C",
+     "level": 0,
+     "name": "Zelvorin Optics Ltd",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-230001.html"
+    },
+    {
+     "id": "P-500110",
+     "kind": "P",
+     "level": 1,
+     "name": "Lev DOROGAITSEV",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500110.html",
+     "latin": "Lev Petrovich Dorogaitsev",
+     "lists": {
+      "US": "US-0117",
+      "EU": "EU-0117",
+      "UK": "UK-0117"
+     },
+     "role": "designated"
+    },
+    {
+     "id": "P-500111",
+     "kind": "P",
+     "level": 1,
+     "name": "Дорогайцев Лев Петрович",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500111.html",
+     "latin": "Lev Petrovich Dorogaitsev",
+     "lists": {
+      "US": "US-0117",
+      "EU": "EU-0117",
+      "UK": "UK-0117"
+     },
+     "role": "designated (the same person as P-500110, registered again in Cyrillic)"
+    },
+    {
+     "id": "P-500203",
+     "kind": "P",
+     "level": 1,
+     "name": "Lucia FERRANDIZ-OLMO",
+     "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500203.html",
+     "latin": "Lucia Ferrandiz-Olmo",
+     "lists": {
+      "US": "",
+      "EU": "",
+      "UK": ""
+     },
+     "role": "clean"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P-500110",
+     "to": "C-230001",
+     "label": "30%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500111",
+     "to": "C-230001",
+     "label": "30%",
+     "flags": [],
+     "range": false
+    },
+    {
+     "from": "P-500203",
+     "to": "C-230001",
+     "label": "40%",
+     "flags": [],
+     "range": false
+    }
+   ],
+   "graphs": {
+    "US": {
+     "payee": "C-230001",
+     "nodes": {
+      "C-230001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500110",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500111",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500203",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500110": {
+       "status": "SAME",
+       "entry": "US-0117"
+      },
+      "P-500111": {
+       "status": "SAME",
+       "entry": "US-0117"
+      },
+      "P-500203": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "EU": {
+     "payee": "C-230001",
+     "nodes": {
+      "C-230001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500110",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500111",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500203",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500110": {
+       "status": "SAME",
+       "entry": "EU-0117"
+      },
+      "P-500111": {
+       "status": "SAME",
+       "entry": "EU-0117"
+      },
+      "P-500203": {
+       "status": "DIFFERENT"
+      }
+     }
+    },
+    "UK": {
+     "payee": "C-230001",
+     "nodes": {
+      "C-230001": {
+       "status": "READ",
+       "holders": [
+        {
+         "id": "P-500110",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500111",
+         "lo": "3/10",
+         "lo_open": false,
+         "hi": "3/10",
+         "hi_open": false,
+         "flags": []
+        },
+        {
+         "id": "P-500203",
+         "lo": "2/5",
+         "lo_open": false,
+         "hi": "2/5",
+         "hi_open": false,
+         "flags": []
+        }
+       ]
+      },
+      "P-500110": {
+       "status": "SAME",
+       "entry": "UK-0117"
+      },
+      "P-500111": {
+       "status": "SAME",
+       "entry": "UK-0117"
+      },
+      "P-500203": {
+       "status": "DIFFERENT"
+      }
+     }
+    }
+   },
+   "after": [],
+   "expect_after": ""
+  },
   "g1": {
    "key": "g1",
    "title": "A range, held, then resolved",
-   "summary": "The registry's summary page says Nizar al-Qartawi (designated; written in Arabic script) holds more than 25% but not more than 50% of Mirador Textiles. The payee appeals; the register of members shows 3,000 of 10,000 shares.",
+   "summary": "The registry's summary page says Nizar al-Qartawi (designated; written in Arabic script) holds more than 25% but not more than 50% of Miradova Textiles. The payee appeals; the register of members shows 3,000 of 10,000 shares.",
    "regime": "US",
    "payee": "C-220001",
-   "payee_name": "Mirador Textiles Ltd",
+   "payee_name": "Miradova Textiles Ltd",
    "expect": {
     "US": "INDETERMINATE",
     "EU": "INDETERMINATE",
@@ -2248,7 +2508,7 @@
      "id": "C-220001",
      "kind": "C",
      "level": 0,
-     "name": "Mirador Textiles Ltd",
+     "name": "Miradova Textiles Ltd",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/C-220001.html"
     },
     {
@@ -2269,9 +2529,9 @@
      "id": "P-500202",
      "kind": "P",
      "level": 1,
-     "name": "Tomas RIEDL",
+     "name": "Henrik SOLVARING",
      "url": "https://brilliantnodes.github.io/fifty-percent/registry/P-500202.html",
-     "latin": "Tomas Riedl",
+     "latin": "Henrik Solvaring",
      "lists": {
       "US": "",
       "EU": "",
@@ -2322,7 +2582,8 @@
        ]
       },
       "P-500109": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0109"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -2354,7 +2615,8 @@
        ]
       },
       "P-500109": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0109"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -2386,7 +2648,8 @@
        ]
       },
       "P-500109": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0109"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -2428,7 +2691,8 @@
        ]
       },
       "P-500109": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "US-0109"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -2460,7 +2724,8 @@
        ]
       },
       "P-500109": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "EU-0109"
       },
       "P-500202": {
        "status": "DIFFERENT"
@@ -2492,7 +2757,8 @@
        ]
       },
       "P-500109": {
-       "status": "SAME"
+       "status": "SAME",
+       "entry": "UK-0109"
       },
       "P-500202": {
        "status": "DIFFERENT"

@@ -21,9 +21,9 @@ TESTS = ["tests/direct/"]
 MUTANTS = [
     # terms
     ("payee may be the payer", "if payee == payer:", "if False:"),
-    ("authority may be a party", "if auth in (payer, payee):", "if False:"),
+    ("authority may be a party", "if authority in (payer, payee):", "if False:"),
     ("bond above the amount allowed", "if bond is None or not 1 <= bond <= amount:", "if bond is None or not 1 <= bond:"),
-    ("edition not checked", 'if ed is None or ed != t["list_edition"]:', "if False:"),
+    ("constructor edition not checked", "if _iso_day(edition) != edition:\n            raise gl.vm.UserError(\"edition must be a date written YYYY-MM-DD\")\n        self.authority", "if False:\n            raise gl.vm.UserError(\"edition must be a date written YYYY-MM-DD\")\n        self.authority"),
     ("windows of one minute", "MIN_WINDOW, MAX_WINDOW = 3, 576000", "MIN_WINDOW, MAX_WINDOW = 1, 576000"),
     ("regime not checked", 'if t["regime"] not in REGIMES:', "if False:"),
     # the law: thresholds
@@ -54,8 +54,8 @@ MUTANTS = [
     ("unknown is not possible", 'seeds = {k for k, n in g.items() if n["status"] in ("SAME", "UNSURE", "LISTED", "UNKNOWN")}',
      'seeds = {k for k, n in g.items() if n["status"] in ("SAME", "UNSURE", "LISTED")}'),
     ("a listed company is not a seed", 'seeds = {k for k, n in g.items() if n["status"] in ("SAME", "LISTED")}', 'seeds = {k for k, n in g.items() if n["status"] in ("SAME",)}'),
-    ("UK person's own shares not counted", 'if not (h["id"] in s or h["id"] == owner):', 'if not (h["id"] in s):'),
-    ("a non-targeted holder counts", 'if not (h["id"] in s or h["id"] == owner):', 'if False:'),
+    ("owners' own shares not counted", 'if not (h["id"] in s or h["id"] in owners):', 'if not (h["id"] in s):'),
+    ("a non-targeted holder counts", 'if not (h["id"] in s or h["id"] in owners):', 'if False:'),
     ("never INDETERMINATE", 'result = "BLOCKED" if payee in d else ("CLEAR" if payee not in p else "INDETERMINATE")',
      'result = "BLOCKED" if payee in d else ("CLEAR" if payee not in d else "INDETERMINATE")'),
     ("fractions added wrongly", "return _q(a[0] * b[1] + b[0] * a[1], a[1] * b[1])", "return _q(a[0] * b[1] + b[0] * a[1], a[1] + b[1])"),

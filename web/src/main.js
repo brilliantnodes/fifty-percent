@@ -128,7 +128,15 @@ async function assess(graph, regime) {
   const key = regime + JSON.stringify(graph);
   if (cache.has(key)) return cache.get(key);
   if (!ADDRESS) throw new Error("no try contract yet");
-  const p = read("assess_graph", [JSON.stringify(graph), regime]).then((r) => ({ ...r, live: true }));
+  const p = read("assess_graph", [JSON.stringify(graph), regime]).then((r) => ({ ...r, live: true, how: "graph" }));
+  cache.set(key, p); p.catch(() => cache.delete(key));
+  return p;
+}
+// The story's own recorded case: the graph the validators built on Studio, assessed by the contract that holds it.
+async function assessCase(contract, caseId, regime) {
+  const key = `${contract}:${caseId}:${regime}`;
+  if (cache.has(key)) return cache.get(key);
+  const p = read("assess", [caseId, regime], contract).then((r) => ({ ...r, live: true, how: "case" }));
   cache.set(key, p); p.catch(() => cache.delete(key));
   return p;
 }
@@ -165,8 +173,8 @@ function selectStory(k, regime) {
   links.append(el("span", null, " · "), link(DATA.lists[s.regime][DATA.edition], `${s.regime} list`));
   if (s.members_url) links.append(el("span", null, " · "), link(s.members_url, "register of members"));
   document.querySelectorAll("#regime-toggle button").forEach((b) => { b.innerHTML = ""; b.append(document.createTextNode(b.dataset.r)); if (b.dataset.r === s.regime) b.append(el("span", "run", "its regime")); });
-  drawReplaySteps(k);
-  setRegime(regime || s.regime);
+  cur.record = null;
+  drawReplaySteps(k).then(() => { if (cur.key === k) setRegime(regime || s.regime); });
 }
 async function setRegime(r) {
   cur.regime = r; const s = DATA.stories[cur.key]; const key = cur.key;
@@ -174,7 +182,9 @@ async function setRegime(r) {
   $("verdict").className = "verdict"; $("verdict").textContent = "…"; $("path").replaceChildren(); $("rule-text").textContent = "";
   $("verdict-note").textContent = r === s.regime ? `This payment runs under ${r} rules: this is the verdict that moves its money.` : `What-if: the same facts under the ${r} rule. Only the ${s.regime} verdict moves this payment's money.`;
   let a, live = true;
-  try { a = await assess(s.graphs[r], r); } catch (e) { live = false; a = s.fallback ? s.fallback[r] : { result: s.expect[r], status: {}, path: [], regime: r, rule: "" }; }
+  const rec = cur.record && cur.record.contract && cur.record.case !== undefined && cur.record.case !== null ? cur.record : null;
+  try { a = rec ? await assessCase(rec.contract, rec.case, r) : await assess(s.graphs[r], r); }
+  catch (e) { try { a = await assess(s.graphs[r], r); } catch { live = false; a = { result: s.expect[r], status: {}, path: [], regime: r, rule: "", unknown: [] }; } }
   if (cur.key !== key || cur.regime !== r || cur.replaying) return;
   $("verdict").className = `verdict ${a.result}`; $("verdict").textContent = a.result;
   const exp = s.expect[r];
@@ -185,8 +195,10 @@ async function setRegime(r) {
   else if (a.result === "INDETERMINATE") pl.append(el("li", null, `Unknown: ${(a.unknown || []).map(shortName).join(", ")}. The answer depends on where a range falls or on an uncertain match; the money is held.`));
   else pl.append(el("li", null, `No chain of listed owners meets the ${r === "UK" ? "more-than-50%, one-person" : r === "EU" ? "50%-or-more-or-control" : "50%-or-more"} test.`));
   $("rule-text").textContent = a.rule || "";
-  $("assess-src").replaceChildren(live ? el("span", null, "Computed just now by the contract's assess_graph view on ") : el("span", null, "The contract could not be reached; showing the expected outcome from the design table. "));
-  if (live) $("assess-src").append(link(`${EXPLORER}/address/${ADDRESS}`, `${ADDRESS.slice(0, 10)}…`), el("span", null, ` · expected ${exp}: ${a.result === exp ? "matches" : "differs"}`));
+  const src = $("assess-src");
+  if (!live) src.replaceChildren(el("b", null, "Expected, not from chain: "), el("span", null, "the contract could not be reached, so this is the design table's outcome."));
+  else if (a.how === "case") { src.replaceChildren(el("span", null, `Computed just now by assess(${rec.case}, "${r}") on the story's recorded Studio contract `), link(`${EXPLORER}/address/${rec.contract}`, `${rec.contract.slice(0, 10)}…`), el("span", null, `, from the graph its validators built. Expected ${exp}: ${a.result === exp ? "matches" : "differs"}.`)); }
+  else { src.replaceChildren(el("span", null, "Computed just now by the contract's assess_graph view on the story's intended graph (the recorded run is not published yet), on "), link(`${EXPLORER}/address/${ADDRESS}`, `${ADDRESS.slice(0, 10)}…`), el("span", null, `. Expected ${exp}: ${a.result === exp ? "matches" : "differs"}.`)); }
 }
 document.querySelectorAll("#regime-toggle button").forEach((b) => b.addEventListener("click", () => { cur.replaying = false; replayToken++; setRegime(b.dataset.r); }));
 
@@ -204,7 +216,7 @@ function planEvents(s) {
   while (q.length) {
     const id = q.shift(); const n = g.nodes[id];
     if (id.startsWith("C-")) { const hs = n.holders.map((h) => h.id); ev.push({ fn: "expand", id, holders: n.holders }); hs.forEach((h) => { if (!seen.has(h)) { seen.add(h); q.push(h); } }); }
-    else ev.push({ fn: "screen", id, verdict: n.status, entry: NAMES[id]?.lists?.[s.regime] || "" });
+    else ev.push({ fn: "screen", id, verdict: n.status, entry: n.entry || "" });
   }
   ev.push({ fn: "settle", result: s.expect[s.regime] });
   return ev;
@@ -215,6 +227,7 @@ function eventsFromRecord(rec) {
     if (x.fn === "expand") return { fn: "expand", id: x.args[1], holders: r.holders || [], listed: r.listed || "", none: r.kind === "NONE" ? r.reason : "", tx: x.tx, status: x.status, votes: x.votes };
     if (x.fn === "screen") return { fn: "screen", id: x.args[1], verdict: r.verdict, entry: r.entry, none: r.kind === "NONE" ? r.reason : "", tx: x.tx, status: x.status, votes: x.votes };
     if (x.fn === "review") return { fn: "review", id: r.node, holders: r.holders, verdict: r.verdict, entry: r.entry, tx: x.tx, status: x.status, votes: x.votes };
+    if (x.fn === "rescreen" || x.fn === "publish_edition") return { fn: x.fn, raw: r, tx: x.tx, status: x.status, votes: x.votes };
     return { fn: x.fn, result: r.result, moves: r.moves, raw: r, tx: x.tx, status: x.status, votes: x.votes, args: x.args };
   });
 }
@@ -228,7 +241,8 @@ function describeEvent(ev, s) {
   if (ev.fn === "fund") return "The payer funds it.";
   if (ev.fn === "appeal") return "The payee appeals, with the bond: a review of the fuller source.";
   if (ev.fn === "license") return `The authority records a licence: ${(ev.moves || []).map((m) => `${gen(m.wei)} to the ${m.to}`).join("; ")}.`;
-  if (ev.fn === "delist") return `The authority records a delisting: the list's edition ${ev.raw?.edition || DATA.edition2}; the chain is walked again.`;
+  if (ev.fn === "publish_edition") return `The authority publishes a later edition of the lists (${ev.raw?.edition || DATA.edition2}).`;
+  if (ev.fn === "rescreen") return `Anyone may now have the payment screened again: the chain is walked from the payee against edition ${ev.raw?.edition || DATA.edition2}; the money waits in escrow.`;
   if (ev.fn === "withdraw") return `Withdrawn: ${gen(ev.raw?.amount || 0)}.`;
   return ev.fn;
 }
@@ -258,10 +272,10 @@ async function replay() {
     lis.forEach((li, j) => li.classList.toggle("on", j === i));
     const ev = evs[i];
     if (ev.fn === "expand" || (ev.fn === "review" && ev.holders)) {
-      if (!ev.none) { known[ev.id] = ev.listed ? { status: "LISTED", holders: [] } : { status: "READ", holders: ev.holders || [] }; (ev.holders || []).forEach((h) => visible.add(h.id)); }
+      if (!ev.none) { known[ev.id] = ev.listed ? { status: "LISTED", holders: [], entry: ev.listed } : { status: "READ", holders: ev.holders || [] }; (ev.holders || []).forEach((h) => visible.add(h.id)); }
     } else if (ev.fn === "screen" || (ev.fn === "review" && ev.verdict)) {
-      if (!ev.none) known[ev.id] = { status: ev.verdict };
-    } else if (ev.fn === "delist") { for (const kk of Object.keys(known)) delete known[kk]; visible.clear(); visible.add(s.payee); }
+      if (!ev.none) known[ev.id] = ev.entry ? { status: ev.verdict, entry: ev.entry } : { status: ev.verdict };
+    } else if (ev.fn === "rescreen") { for (const kk of Object.keys(known)) delete known[kk]; visible.clear(); visible.add(s.payee); }
     const g = { payee: s.payee, nodes: {} };
     for (const id of visible) g.nodes[id] = known[id] || { status: "UNKNOWN" };
     let status = {};
@@ -344,8 +358,8 @@ async function studioFees(who, functionName, args, value) {
   if (e.messageAllocations) f.messageAllocations = e.messageAllocations;
   return f;
 }
-const roles = { payer: null, payee: null, authority: null };
-const LABEL = { payer: "Payer", payee: "Payee", authority: "Authority" };
+const roles = { payer: null, payee: null };
+const LABEL = { payer: "Payer", payee: "Payee" };
 function tempAccount(role) {
   let key = store.get(`fiftypercent.temp.${role}`);
   if (!key) { key = generatePrivateKey(); store.set(`fiftypercent.temp.${role}`, key); }
@@ -413,7 +427,7 @@ function describe(fn, a) {
   if (fn === "review") return a.kind === "NONE" ? `No review result (${a.reason}); try again.` : `Reviewed ${a.node}. The walk is open again until ${a.walk_until} UTC: settle once the results are final.`;
   if (fn === "cancel") return "Cancelled: the held payment went back to the payer.";
   if (fn === "license") return `Licence recorded: ${(a.moves || []).map((m) => `${gen(m.wei)} to the ${m.to}`).join("; ")}.`;
-  if (fn === "delist") return `Delisting recorded: edition ${a.edition}. The chain is walked again until ${a.walk_until} UTC.`;
+  if (fn === "rescreen") return `Screened again against edition ${a.edition}: the chain is walked again until ${a.walk_until} UTC.`;
   if (fn === "withdraw") return `${gen(a.amount)} is on its way; it reaches the wallet when the transaction is finalized.`;
   if (fn === "remark") return `Finality marks posted again: ${(a.posted || []).join(", ")}.`;
   if (fn === "void") return "Void: never funded.";
@@ -458,14 +472,13 @@ async function send(who, functionName, args, value, what) {
 
 // ---------------------------------------------------------------- Try it: opening and following payments
 for (const k of DATA.order) { const s = DATA.stories[k]; const o = el("option", null, `${s.payee_name} (${k}: ${s.title})`); o.value = k; $("try-story").append(o); }
-for (const e of [DATA.edition, DATA.edition2]) { const o = el("option", null, e); o.value = e; $("try-edition").append(o); }
 $("try-story").addEventListener("change", () => { $("try-regime").value = DATA.stories[$("try-story").value].regime; });
 $("try-regime").value = DATA.stories[DATA.order[0]].regime;
 $("btn-open").addEventListener("click", () => {
   acctError("");
-  if (!roles.payer || !roles.payee || !roles.authority) return acctError("Create the three accounts first, and get test GEN for the payer.");
+  if (!roles.payer || !roles.payee) return acctError("Create both accounts first, and get test GEN for the payer.");
   const s = DATA.stories[$("try-story").value];
-  const terms = { payee_id: s.payee, payee: roles.payee.address, authority: roles.authority.address, regime: $("try-regime").value, list_edition: $("try-edition").value,
+  const terms = { payee_id: s.payee, payee: roles.payee.address, regime: $("try-regime").value,
     amount_wei: AMOUNT.toString(), appeal_bond_wei: BOND.toString(), on_indeterminate: "REFUND", reference: `Try page payment to ${s.payee}`, windows: WIN };
   send(roles.payer, "open_case", [JSON.stringify(terms)], 0n, `The payer opens a payment of 1 GEN to ${s.payee_name} under ${terms.regime} rules`);
 });
@@ -495,7 +508,7 @@ function drawCase(d) {
   side.append(tbl);
   if (d.report) side.append(el("p", "small", `Blocked report: ${pathLines({ ...d.report, regime: d.regime }).join(" ")}`));
   grid.append(side); box.append(grid);
-  const acts = el("div", "actions"); const P = roles.payer, Y = roles.payee, A = roles.authority, anyone = P || Y || A;
+  const acts = el("div", "actions"); const P = roles.payer, Y = roles.payee, anyone = P || Y;
   const doit = (label, cls, who, fn, args, value, what) => acts.append(btn(label, cls, () => { if (!who) return acctError("Create the accounts first."); send(who, fn, args, value || 0n, what); }));
   if (d.state === "FUNDING") { if (now < d.funding_until) doit("Fund 1 GEN (payer)", "go", P, "fund", [d.id], AMOUNT, `The payer funds payment ${d.id}`); else doit("Void (never funded)", "secondary", anyone, "void", [d.id], 0n, "Void"); }
   if (d.state === "WALKING") {
@@ -510,9 +523,8 @@ function drawCase(d) {
   }
   if (d.state === "REVIEW") { const a = d.appeals[d.appeals.length - 1]; if (now < a.review_until) doit("Run the review (validators)", "go", anyone, "review", [d.id], 0n, `The validators review ${a.node} from the fuller source`); else doit("Settle (the review lapsed)", "secondary", anyone, "settle", [d.id], 0n, "End the lapsed review"); }
   if (d.state === "BLOCKED" || d.state === "HELD") {
-    doit("Licence: release to the payee (authority)", "secondary", A, "license", [d.id, "DEMO-LIC-TRY", "PAYEE"], 0n, "The authority licenses release to the payee");
-    doit("Licence: return to the payer (authority)", "secondary", A, "license", [d.id, "DEMO-LIC-TRY", "PAYER"], 0n, "The authority licenses return to the payer");
-    if (d.edition < DATA.edition2) doit(`Delist: new edition ${DATA.edition2} (authority)`, "secondary", A, "delist", [d.id, DATA.edition2], 0n, "The authority records a later list edition: the chain is walked again");
+    if (CURRENT_EDITION && CURRENT_EDITION > d.edition) doit(`Screen again against edition ${CURRENT_EDITION}`, "secondary", anyone, "rescreen", [d.id], 0n, "The chain is walked again against the authority's later edition");
+    else acts.append(el("span", "small", `Only the contract's authority (a fixed key) can release it by licence, or publish a later list edition after which anyone may screen it again. `));
   }
   if (["PAID", "RELEASED", "CANCELLED", "VOID"].includes(d.state)) acts.append(el("span", "small", `Ended ${hhmm(d.ended_at)}: ${d.ended_how}. Withdraw what was credited from the account cards.`));
   box.append(acts);
@@ -527,7 +539,8 @@ async function loadCases() {
   for (const i of ids.slice().reverse().slice(0, 4)) { try { frag.append(drawCase(await read("get_case", [i]))); } catch (e) { frag.append(el("p", "small", `Payment ${i}: ${short(e)}`)); } }
   if (g === gen0) box.replaceChildren(frag);
 }
-async function refreshAll() { await loadCases(); refreshBalances(); }
+let CURRENT_EDITION = "";
+async function refreshAll() { try { if (ADDRESS) CURRENT_EDITION = (await read("totals", [])).edition; } catch {} await loadCases(); refreshBalances(); }
 $("btn-refresh").addEventListener("click", refreshAll);
 
 // ---------------------------------------------------------------- recorded runs

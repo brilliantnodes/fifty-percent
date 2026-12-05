@@ -1,0 +1,25 @@
+{
+ "pairs": 60,
+ "labels": {
+  "SAME": 30,
+  "DIFFERENT": 17,
+  "UNSURE": 13
+ },
+ "categories": {
+  "CYR": 11,
+  "ARA": 9,
+  "ALIAS": 5,
+  "ORDER": 5,
+  "INIT": 5,
+  "DOB": 6,
+  "NODOB": 5,
+  "YEAR": 4,
+  "LOOK": 6,
+  "DIAC": 4
+ },
+ "name_pairs_sha256": "991acad3aa62411b8a8b29b6a0488fc8a7f173f7d7199072b7c82574f4b0ef49",
+ "screen_prompt_and_verdict_sha256": "9e74e0821f86a2b67636437f019b9e2075790c8b3a9410b6c6f24446a718f093",
+ "contract_sha256": "a89fd6a72725eafddfd1ae5ab16486c04e95b1b897058fcc34e4f4bb3eccf21c",
+ "renderers_sha256": "542aca19cb05ea06c42109012352f35a1ab92efb73f3bf369768465f42e9cb3c",
+ "note": "frozen before any Studio probe: the pairs, labels, screening prompt and verdict rules are fixed by these hashes"
+}

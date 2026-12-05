@@ -1,7 +1,7 @@
 caught    1 payee may be the payer
 caught    2 authority may be a party
 caught    3 bond above the amount allowed
-caught    4 edition not checked
+caught    4 constructor edition not checked (re-run after the constructor test was pointed at the mutant file)
 caught    5 windows of one minute
 caught    6 regime not checked
 caught    7 US/EU threshold read as more than 50%
@@ -14,111 +14,125 @@ caught   13 control counts in the US
 caught   14 EU ignores control
 caught   15 UK adds different persons
 caught   16 UK ignores control
-caught   17 UK unknown companies not possibly a person's
-caught   18 UK runs the US rule
-caught   19 bounds swapped
-caught   20 open bounds lost in sums
-caught   21 UNSURE is definite
-caught   22 UNSURE is not possible
-caught   23 unknown is not possible
-caught   24 a listed company is not a seed
-MISSED   25 self-holdings counted
-caught   26 UK person's own shares not counted
-caught   27 never INDETERMINATE
-caught   28 fractions added wrongly
-caught   29 equal compares as greater
-caught   30 only one pass of the fixed point
-caught   31 holder ids need not be on the page
-caught   32 percent figures need not be on the page
-caught   33 share counts need not be on the page
-caught   34 band figures need not be on the page
-caught   35 empty band accepted
-MISSED   36 more shares than issued accepted
-caught   37 percent read as a fraction
-caught   38 any number of decimals
-caught   39 lows over 100% accepted
-caught   40 too many holders accepted
-caught   41 a holder's lines replace each other
-caught   42 a holder's flags not joined
-caught   43 treasury shares kept
-caught   44 unknown control codes accepted
-caught   45 numbers split at separators
-caught   46 registry page not anchored
-caught   47 anchor anywhere on the page
-caught   48 list page not anchored
-caught   49 removed entries list a company
-caught   50 highest entry wins
-caught   51 glued ids list a company
-caught   52 a listed company loses its listing
-MISSED   53 pages of any size
-caught   54 no NFKC
-MISSED   55 invisible characters reach the prompt
-MISSED   56 look-alike '=' kept
-caught   57 runs of '=' kept
-caught   58 fence tag not hashed
-caught   59 prompt loses the injection rule
-caught   60 expand validator accepts any reading
-caught   61 screen validator accepts any verdict
-caught   62 expand validator accepts a leader error
-MISSED   63 unsorted holdings accepted
-caught   64 unreduced fractions accepted
-MISSED   65 a forged reading over 100% accepted
-caught   66 forged flags accepted
-caught   67 entry need not be on the list
-caught   68 removed entries count
-caught   69 DIFFERENT keeps an entry
-caught   70 a review reads the list again
-caught   71 person page not anchored
-MISSED   72 a review may name another entry
-MISSED   73 a forged DIFFERENT with an entry accepted
-caught   74 no depth limit
-caught   75 no caps
-caught   76 a lower level does not reopen
-caught   77 expand after the walk window
-caught   78 screen after the walk window
-caught   79 a company read twice
-caught   80 a person screened twice
-caught   81 a beyond company may be read
-caught   82 expand posts no finality mark
-caught   83 screen posts no finality mark
-caught   84 settle before finality
-caught   85 INDETERMINATE before the walk is done
-caught   86 CLEAR pays the payer
-caught   87 BLOCKED refunds the payer
-caught   88 a blocked payee's bond goes back
-caught   89 an unresolved payee bond goes back
-caught   90 a lapsed bond goes to the payer
-caught   91 lapse before the review deadline
-caught   92 anyone may appeal
-caught   93 any appeal bond
-caught   94 appeal after the window
-caught   95 unlimited appeals
-caught   96 appeal a node that does not decide
-caught   97 appeal any screened person
-caught   98 appeal a company without a range
-caught   99 a person's review reads the list
-caught  100 a company's review reads the summary
-caught  101 a review opens no new walk window
-caught  102 a review posts no mark
-caught  103 a review after its deadline
-caught  104 cancel before the hold window ends
-caught  105 cancel despite HOLD terms
-caught  106 cancel pays the payee
-caught  107 anyone may cancel
-caught  108 anyone may license
-caught  109 licence releases to the wrong side
-caught  110 frozen bonds kept on release
-caught  111 anyone may delist
-caught  112 delisting to the same edition
-caught  113 delisting keeps the old graph
-caught  114 delisting leaves the money frozen
-caught  115 fund with any amount
-caught  116 anyone funds
-caught  117 fund after the window
-caught  118 void before the deadline
-caught  119 void a funded case
-caught  120 withdraw more than credited
-caught  121 anyone posts a finality mark
-caught  122 marks ignore the hash
-caught  123 remark posts marked nodes again
-114 of 123 mutants caught: missed self-holdings counted; more shares than issued accepted; pages of any size; invisible characters reach the prompt; look-alike '=' kept; unsorted holdings accepted; a forged reading over 100% accepted; a review may name another entry; a forged DIFFERENT with an entry accepted
+caught   17 UK unknown nodes not possibly a person's
+caught   18 UK unknown nodes never one more person
+caught   19 UK persons are registry records
+caught   20 UK records without an entry merged
+caught   21 UK runs the US rule
+caught   22 significant influence counts as definite control
+caught   23 significant influence counts for nothing
+caught   24 bounds swapped
+caught   25 open bounds lost in sums
+caught   26 UNSURE is definite
+caught   27 UNSURE is not possible
+caught   28 unknown is not possible
+caught   29 a listed company is not a seed
+caught   30 owners' own shares not counted
+caught   31 a non-targeted holder counts
+caught   32 never INDETERMINATE
+caught   33 fractions added wrongly
+caught   34 equal compares as greater
+caught   35 only one pass of the fixed point
+caught   36 an id on the page may be left out
+caught   37 not_holders need not be on the page
+caught   38 holder ids need not be on the page
+caught   39 percent figures need not be on the page
+caught   40 share counts need not be on the page
+caught   41 band figures need not be on the page
+caught   42 empty band accepted
+caught   43 more shares than issued accepted
+caught   44 percent read as a fraction
+caught   45 any number of decimals
+caught   46 lows over 100% accepted
+caught   47 too many holders accepted
+caught   48 a holder's lines replace each other
+caught   49 a holder's flags not joined
+caught   50 treasury shares kept
+caught   51 unknown control codes accepted
+caught   52 numbers split at separators
+caught   53 registry page not anchored
+caught   54 anchor anywhere on the page
+caught   55 list page not anchored
+caught   56 removed entries list a company
+caught   57 highest entry wins
+caught   58 glued ids list a company
+caught   59 any mention of the id lists a company
+caught   60 a listed company loses its listing
+caught   61 pages of any size
+caught   62 no NFKC
+caught   63 invisible characters reach the prompt
+caught   64 look-alike '=' kept
+caught   65 runs of '=' kept
+caught   66 fence tag not hashed
+caught   67 prompt loses the injection rule
+caught   68 expand validator accepts any reading
+caught   69 screen validator accepts any verdict
+caught   70 expand: a NONE never agrees
+caught   71 expand: any NONE leader accepted
+caught   72 expand validator accepts a leader error
+caught   73 unsorted holdings accepted
+caught   74 unreduced fractions accepted
+caught   75 a forged reading over 100% accepted
+caught   76 forged flags accepted
+caught   77 entry need not be on the list
+caught   78 removed entries count
+caught   79 DIFFERENT keeps an entry
+caught   80 a review reads the list again
+caught   81 person page not anchored
+caught   82 a review may name another entry
+caught   83 a forged DIFFERENT with an entry accepted
+caught   84 no depth limit
+caught   85 no caps
+caught   86 a lower level does not reopen
+caught   87 levels not recomputed
+caught   88 expand after the walk window
+caught   89 screen after the walk window
+caught   90 a company read twice
+caught   91 a person screened twice
+caught   92 a beyond company may be read
+caught   93 expand posts no finality mark
+caught   94 screen posts no finality mark
+caught   95 settle before finality
+caught   96 INDETERMINATE before the walk is done
+caught   97 CLEAR pays the payer
+caught   98 BLOCKED refunds the payer
+caught   99 a blocked payee's bond goes back
+caught  100 an unresolved payee bond goes back
+caught  101 a lapsed bond goes to the payer
+caught  102 lapse before the review deadline
+caught  103 anyone may appeal
+caught  104 any appeal bond
+caught  105 appeal after the window
+caught  106 unlimited appeals
+caught  107 appeal a node that does not decide
+caught  108 appeal any screened person
+caught  109 appeal a company without a range
+caught  110 a person's review reads the list
+caught  111 a company's review reads the summary
+caught  112 a review opens no new walk window
+caught  113 a review posts no mark
+caught  114 a review after its deadline
+caught  115 cancel before the hold window ends
+caught  116 cancel despite HOLD terms
+caught  117 cancel pays the payee
+caught  118 anyone may cancel
+caught  119 anyone may license
+caught  120 licence releases to the wrong side
+caught  121 a licence leaves frozen bonds in the vault
+caught  122 anyone may publish an edition
+caught  123 an edition need not be later
+caught  124 rescreen without a later edition
+caught  125 rescreen keeps the old graph
+caught  126 rescreen leaves the money frozen
+caught  127 rescreen releases a frozen bond at once
+caught  128 cases choose no edition: open with an old one
+caught  129 fund with any amount
+caught  130 anyone funds
+caught  131 fund after the window
+caught  132 void before the deadline
+caught  133 void a funded case
+caught  134 withdraw more than credited
+caught  135 anyone posts a finality mark
+caught  136 marks ignore the hash
+caught  137 remark posts marked nodes again
+137 of 137 mutants caught (136 in the full run; mutant 4 was missed because one test deployed the real contract instead of the mutant; after that test was fixed, mutant 4 was re-run and caught)

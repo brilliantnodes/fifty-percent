@@ -176,7 +176,7 @@ class Story:
 
     def _run(self):
         code = CODE_PATH.read_text()
-        tx, addr, r = S.deploy(self.roles["payer"], code, [])
+        tx, addr, r = S.deploy(self.roles["payer"], code, [REC["accounts"][self.roles["authority"]], st.EDITION])  # authority and current edition
         self.addr = addr
         self.rec.update({"contract": addr, "deploy_tx": tx, "deploy": {k: v for k, v in r.items() if k != "votes"}})
         with LOCK:
@@ -185,8 +185,8 @@ class Story:
         log(f"[{self.k}] contract at {addr} ({r.get('status')} / {r.get('execution')})")
         if r.get("execution") != "SUCCESS":
             raise RuntimeError("deploy failed")
-        terms = {"payee_id": self.s["payee"], "payee": REC["accounts"][self.roles["payee"]], "authority": REC["accounts"][self.roles["authority"]],
-                 "regime": self.s["regime"], "list_edition": st.EDITION, "amount_wei": str(AMOUNT), "appeal_bond_wei": str(BOND),
+        terms = {"payee_id": self.s["payee"], "payee": REC["accounts"][self.roles["payee"]],
+                 "regime": self.s["regime"], "amount_wei": str(AMOUNT), "appeal_bond_wei": str(BOND),
                  "on_indeterminate": "REFUND", "reference": f"Fifty Percent story {self.k}", "windows": dict(WIN)}
         out, r = self.step("payer", "open_case", [json.dumps(terms)])
         if not out.get("ok"):
@@ -206,7 +206,8 @@ class Story:
             if a["step"] == "license" and s1.get("result") == "BLOCKED":
                 self.step("authority", "license", [self.i, a["ref"], a["release_to"]])
             elif a["step"] == "delist" and s1.get("result") == "BLOCKED":
-                self.step("authority", "delist", [self.i, a["edition"]])
+                self.step("authority", "publish_edition", [a["edition"]])
+                self.step("keeper", "rescreen", [self.i])
                 self.walk()
                 self.wait_marks()
                 s2 = self.settle() or {}

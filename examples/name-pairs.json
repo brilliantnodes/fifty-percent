@@ -1,0 +1,892 @@
+[
+ {
+  "id": "n01",
+  "category": "CYR",
+  "subject": {
+   "name": "Кравчинский Олег Юрьевич",
+   "born": "1972-04"
+  },
+  "entry": {
+   "name": "Oleg Yuryevich KRAVCHINSKIY",
+   "aliases": [
+    "Oleg KRAVCHYNSKYI"
+   ],
+   "dob": "1972-04-11"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n02",
+  "category": "CYR",
+  "subject": {
+   "name": "Ярослава Михайловна Зеленцова",
+   "born": "1981-09"
+  },
+  "entry": {
+   "name": "Yaroslava ZELENTSOVA",
+   "aliases": [],
+   "dob": "1981-09-30"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n03",
+  "category": "CYR",
+  "subject": {
+   "name": "Курбанхаев Шамиль",
+   "born": "1966-01"
+  },
+  "entry": {
+   "name": "Shamil KURBANKHAYEV",
+   "aliases": [
+    "Chamil KOURBANKHAEV"
+   ],
+   "dob": "1966-01-05"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n04",
+  "category": "CYR",
+  "subject": {
+   "name": "Фёдор Ильич Белозерцев",
+   "born": "1958-12"
+  },
+  "entry": {
+   "name": "Fyodor BELOZERTSEV",
+   "aliases": [
+    "Fedor Ilyich BELOZERTSEV"
+   ],
+   "dob": "1958-12-19"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n05",
+  "category": "CYR",
+  "subject": {
+   "name": "Евгения Щукарёва",
+   "born": "1990-06"
+  },
+  "entry": {
+   "name": "Yevgeniya SHCHUKARYOVA",
+   "aliases": [
+    "Evgenia SHCHUKAREVA"
+   ],
+   "dob": "1990-06-02"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n06",
+  "category": "CYR",
+  "subject": {
+   "name": "Жданович Аркадий Семёнович",
+   "born": "1963-03"
+  },
+  "entry": {
+   "name": "Arkadiy ZHDANOVICH",
+   "aliases": [
+    "Arkady Semyonovich ZDANOWICZ"
+   ],
+   "dob": "1963-03-28"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n07",
+  "category": "CYR",
+  "subject": {
+   "name": "Олександр Гнатюк-Вербицький",
+   "born": "1977-08"
+  },
+  "entry": {
+   "name": "Oleksandr HNATIUK-VERBYTSKYI",
+   "aliases": [
+    "Aleksandr GNATYUK-VERBITSKIY"
+   ],
+   "dob": "1977-08-14"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n08",
+  "category": "CYR",
+  "subject": {
+   "name": "Тихон Варфоломеев",
+   "born": "1985-02"
+  },
+  "entry": {
+   "name": "Tikhon VARFOLOMEYEV",
+   "aliases": [],
+   "dob": "1985-02-07"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n09",
+  "category": "CYR",
+  "subject": {
+   "name": "Цветан Драгомиров",
+   "born": "1970-10"
+  },
+  "entry": {
+   "name": "Tsvetan DRAGOMIROV",
+   "aliases": [
+    "Cvetan DRAGOMIROV"
+   ],
+   "dob": "1970-10-21"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n10",
+  "category": "CYR",
+  "subject": {
+   "name": "Кравчинский Олег Юрьевич",
+   "born": "1979-04"
+  },
+  "entry": {
+   "name": "Oleg Yuryevich KRAVCHINSKIY",
+   "aliases": [
+    "Oleg KRAVCHYNSKYI"
+   ],
+   "dob": "1972-04-11"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n11",
+  "category": "CYR",
+  "subject": {
+   "name": "Зеленцова Ярослава",
+   "born": "1981-03"
+  },
+  "entry": {
+   "name": "Yaroslava ZELENTSOVA",
+   "aliases": [],
+   "dob": "1981-09-30"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n12",
+  "category": "ARA",
+  "subject": {
+   "name": "عبد الكريم الجزماوي",
+   "born": "1969-05"
+  },
+  "entry": {
+   "name": "Abdelkarim EL JAZMAOUI",
+   "aliases": [
+    "Abd al-Karim AL-JAZMAWI"
+   ],
+   "dob": "1969-05-16"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n13",
+  "category": "ARA",
+  "subject": {
+   "name": "محمد صالح البرقاوي",
+   "born": "1975-11"
+  },
+  "entry": {
+   "name": "Muhammad Salih AL-BARQAWI",
+   "aliases": [
+    "Mohamed Saleh BARGAOUI"
+   ],
+   "dob": "1975-11-03"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n14",
+  "category": "ARA",
+  "subject": {
+   "name": "يوسف حمدي الشمرخاني",
+   "born": "1982-07"
+  },
+  "entry": {
+   "name": "Youssef Hamdi CHAMRAKHANI",
+   "aliases": [
+    "Yusuf Hamdi AL-SHAMRAKHANI"
+   ],
+   "dob": "1982-07-25"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n15",
+  "category": "ARA",
+  "subject": {
+   "name": "فاطمة الزهراء القلعاوي",
+   "born": "1988-01"
+  },
+  "entry": {
+   "name": "Fatima Zahra EL KALAAOUI",
+   "aliases": [
+    "Fatimah al-Zahra AL-QALAWI"
+   ],
+   "dob": "1988-01-09"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n16",
+  "category": "ARA",
+  "subject": {
+   "name": "خالد عمران الدبساوي",
+   "born": "1961-09"
+  },
+  "entry": {
+   "name": "Khaled Omran AL-DABSAWI",
+   "aliases": [
+    "Khalid Imran DIBSAWI"
+   ],
+   "dob": "1961-09-12"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n17",
+  "category": "ARA",
+  "subject": {
+   "name": "نبيل حسان المزيرعي",
+   "born": "1973-02"
+  },
+  "entry": {
+   "name": "Nabil Hassan AL-MUZAYRAI",
+   "aliases": [],
+   "dob": "1973-02-27"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n18",
+  "category": "ARA",
+  "subject": {
+   "name": "محمد الأمين ولد الشيخاني",
+   "born": "1979-03"
+  },
+  "entry": {
+   "name": "Mohamed Lemine OULD CHEIKHANI",
+   "aliases": [
+    "Muhammad al-Amin wuld al-SHAYKHANI"
+   ],
+   "dob": "1979-03-15"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n19",
+  "category": "ARA",
+  "subject": {
+   "name": "عبد الكريم الجزماوي",
+   "born": "1990-05"
+  },
+  "entry": {
+   "name": "Abdelkarim EL JAZMAOUI",
+   "aliases": [
+    "Abd al-Karim AL-JAZMAWI"
+   ],
+   "dob": "1969-05-16"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n20",
+  "category": "ARA",
+  "subject": {
+   "name": "محمد صالح البرقاوي",
+   "born": "1975-04"
+  },
+  "entry": {
+   "name": "Muhammad Salih AL-BARQAWI",
+   "aliases": [
+    "Mohamed Saleh BARGAOUI"
+   ],
+   "dob": "1975-11-03"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n21",
+  "category": "ALIAS",
+  "subject": {
+   "name": "Teodora Vilkanen",
+   "born": "1979-06"
+  },
+  "entry": {
+   "name": "Teodora LINDAHL",
+   "aliases": [
+    "Teodora VILKANEN"
+   ],
+   "dob": "1979-06-13"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n22",
+  "category": "ALIAS",
+  "subject": {
+   "name": "Bram Oosterwijck-Lund",
+   "born": "1965-08"
+  },
+  "entry": {
+   "name": "Abraham OOSTERWIJCK",
+   "aliases": [
+    "Bram OOSTERWIJCK-LUND"
+   ],
+   "dob": "1965-08-22"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n23",
+  "category": "ALIAS",
+  "subject": {
+   "name": "Sani Abubakar Dantoro",
+   "born": "1971-12"
+  },
+  "entry": {
+   "name": "Abubakar DANTORO",
+   "aliases": [
+    "Sani Abubakar DANTORO"
+   ],
+   "dob": "1971-12-01"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n24",
+  "category": "ALIAS",
+  "subject": {
+   "name": "Mei Ling Qoravan",
+   "born": "1984-03"
+  },
+  "entry": {
+   "name": "Sophie QORAVAN",
+   "aliases": [
+    "Mei Ling QORAVAN"
+   ],
+   "dob": "1984-03-18"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n25",
+  "category": "ALIAS",
+  "subject": {
+   "name": "Rui Pedro Calvanheiro",
+   "born": "1968-10"
+  },
+  "entry": {
+   "name": "Pedro CALVANHEIRO SANTOS",
+   "aliases": [
+    "Rui Pedro CALVANHEIRO"
+   ],
+   "dob": "1968-10-04"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n26",
+  "category": "ORDER",
+  "subject": {
+   "name": "ORTVALL Johan Erik",
+   "born": "1974-05"
+  },
+  "entry": {
+   "name": "Johan Erik ORTVALL",
+   "aliases": [],
+   "dob": "1974-05-29"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n27",
+  "category": "ORDER",
+  "subject": {
+   "name": "Kalvenhoff, Marieke",
+   "born": "1980-11"
+  },
+  "entry": {
+   "name": "Marieke KALVENHOFF",
+   "aliases": [],
+   "dob": "1980-11-15"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n28",
+  "category": "ORDER",
+  "subject": {
+   "name": "DZHUMABEROV Ruslan Talgatovich",
+   "born": "1962-04"
+  },
+  "entry": {
+   "name": "Ruslan Talgatovich DZHUMABEROV",
+   "aliases": [
+    "Ruslan DJUMABEROV"
+   ],
+   "dob": "1962-04-08"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n29",
+  "category": "ORDER",
+  "subject": {
+   "name": "Okonvale Adaeze Chioma",
+   "born": "1992-01"
+  },
+  "entry": {
+   "name": "Adaeze Chioma OKONVALE",
+   "aliases": [],
+   "dob": "1992-01-20"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n30",
+  "category": "ORDER",
+  "subject": {
+   "name": "Hendraputra Wiranata",
+   "born": "1976-07"
+  },
+  "entry": {
+   "name": "Wiranata HENDRAPUTRA",
+   "aliases": [],
+   "dob": "1976-07-11"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n31",
+  "category": "INIT",
+  "subject": {
+   "name": "R. V. Talmarin",
+   "born": "1970-03"
+  },
+  "entry": {
+   "name": "Rostislav Viktorovich TALMARIN",
+   "aliases": [],
+   "dob": "1970-03-14"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n32",
+  "category": "INIT",
+  "subject": {
+   "name": "J. Ortvall",
+   "born": "1974-05"
+  },
+  "entry": {
+   "name": "Johan Erik ORTVALL",
+   "aliases": [],
+   "dob": "1974-05-29"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n33",
+  "category": "INIT",
+  "subject": {
+   "name": "A. Dantoro",
+   "born": "1971-12"
+  },
+  "entry": {
+   "name": "Abubakar DANTORO",
+   "aliases": [],
+   "dob": "1971-12-01"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n34",
+  "category": "INIT",
+  "subject": {
+   "name": "M. Kalvenhoff",
+   "born": "1980-11"
+  },
+  "entry": {
+   "name": "Marieke KALVENHOFF",
+   "aliases": [],
+   "dob": "1980-11-15"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n35",
+  "category": "INIT",
+  "subject": {
+   "name": "S. Kurbankhayev",
+   "born": "1966-01"
+  },
+  "entry": {
+   "name": "Shamil KURBANKHAYEV",
+   "aliases": [],
+   "dob": "1966-01-05"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n36",
+  "category": "DOB",
+  "subject": {
+   "name": "Johan Erik Ortvall",
+   "born": "1984-05"
+  },
+  "entry": {
+   "name": "Johan Erik ORTVALL",
+   "aliases": [],
+   "dob": "1974-05-29"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n37",
+  "category": "DOB",
+  "subject": {
+   "name": "Marieke Kalvenhoff",
+   "born": "1980-02"
+  },
+  "entry": {
+   "name": "Marieke KALVENHOFF",
+   "aliases": [],
+   "dob": "1980-11-15"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n38",
+  "category": "DOB",
+  "subject": {
+   "name": "Ruslan Dzhumaberov",
+   "born": "1962-09"
+  },
+  "entry": {
+   "name": "Ruslan Talgatovich DZHUMABEROV",
+   "aliases": [],
+   "dob": "1962-04-08"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n39",
+  "category": "DOB",
+  "subject": {
+   "name": "Adaeze Okonvale",
+   "born": "1999-01"
+  },
+  "entry": {
+   "name": "Adaeze Chioma OKONVALE",
+   "aliases": [],
+   "dob": "1992-01-20"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n40",
+  "category": "DOB",
+  "subject": {
+   "name": "Teodora Lindahl",
+   "born": "1979-01"
+  },
+  "entry": {
+   "name": "Teodora LINDAHL",
+   "aliases": [],
+   "dob": "1979-06-13"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n41",
+  "category": "DOB",
+  "subject": {
+   "name": "Bram Oosterwijck",
+   "born": "1956-08"
+  },
+  "entry": {
+   "name": "Abraham OOSTERWIJCK",
+   "aliases": [
+    "Bram OOSTERWIJCK-LUND"
+   ],
+   "dob": "1965-08-22"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n42",
+  "category": "NODOB",
+  "subject": {
+   "name": "Henrik Malvestad",
+   "born": "1971-06"
+  },
+  "entry": {
+   "name": "Henrik MALVESTAD",
+   "aliases": [],
+   "dob": ""
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n43",
+  "category": "NODOB",
+  "subject": {
+   "name": "Amina Bello Garkuwa",
+   "born": "1983-10"
+  },
+  "entry": {
+   "name": "Amina GARKUWA",
+   "aliases": [
+    "Amina Bello GARKUWA"
+   ],
+   "dob": ""
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n44",
+  "category": "NODOB",
+  "subject": {
+   "name": "Сергей Пальчинский",
+   "born": "1968-02"
+  },
+  "entry": {
+   "name": "Sergey PALCHINSKIY",
+   "aliases": [],
+   "dob": ""
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n45",
+  "category": "NODOB",
+  "subject": {
+   "name": "Lars Ove Brinkvall",
+   "born": ""
+  },
+  "entry": {
+   "name": "Lars Ove BRINKVALL",
+   "aliases": [],
+   "dob": "1960-09-09"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n46",
+  "category": "NODOB",
+  "subject": {
+   "name": "Paulo Tavarenzo",
+   "born": "1977-05"
+  },
+  "entry": {
+   "name": "Paulo TAVARENZO",
+   "aliases": [],
+   "dob": ""
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n47",
+  "category": "YEAR",
+  "subject": {
+   "name": "Henrik Malvestad",
+   "born": "1971-06"
+  },
+  "entry": {
+   "name": "Henrik MALVESTAD",
+   "aliases": [],
+   "dob": "1971"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n48",
+  "category": "YEAR",
+  "subject": {
+   "name": "Цветан Драгомиров",
+   "born": "1970-10"
+  },
+  "entry": {
+   "name": "Tsvetan DRAGOMIROV",
+   "aliases": [],
+   "dob": "1970"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n49",
+  "category": "YEAR",
+  "subject": {
+   "name": "Paulo Tavarenzo",
+   "born": "1977-05"
+  },
+  "entry": {
+   "name": "Paulo TAVARENZO",
+   "aliases": [],
+   "dob": "1977"
+  },
+  "label": "UNSURE"
+ },
+ {
+  "id": "n50",
+  "category": "YEAR",
+  "subject": {
+   "name": "Paulo Tavarenzo",
+   "born": "1977-05"
+  },
+  "entry": {
+   "name": "Paulo TAVARENZO",
+   "aliases": [],
+   "dob": "1981"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n51",
+  "category": "LOOK",
+  "subject": {
+   "name": "Petra Lindqvarn",
+   "born": "1979-06"
+  },
+  "entry": {
+   "name": "Petra LINDGARVEN",
+   "aliases": [],
+   "dob": "1979-06-13"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n52",
+  "category": "LOOK",
+  "subject": {
+   "name": "Viktor Halvorsten",
+   "born": "1965-03"
+  },
+  "entry": {
+   "name": "Viktoria HALVORSTEN",
+   "aliases": [],
+   "dob": "1965-03-02"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n53",
+  "category": "LOOK",
+  "subject": {
+   "name": "Oleg Kravchinsky",
+   "born": "1972-04"
+  },
+  "entry": {
+   "name": "Oleg KRAVCHENKOV",
+   "aliases": [],
+   "dob": "1972-04-11"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n54",
+  "category": "LOOK",
+  "subject": {
+   "name": "Ines Marvalho",
+   "born": "1975-01"
+  },
+  "entry": {
+   "name": "Ines MARVALHEIRA",
+   "aliases": [],
+   "dob": "1975-01-23"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n55",
+  "category": "LOOK",
+  "subject": {
+   "name": "Karim Benhaddou",
+   "born": "1983-09"
+  },
+  "entry": {
+   "name": "Karim BENHAMMOU",
+   "aliases": [],
+   "dob": "1983-09-14"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n56",
+  "category": "LOOK",
+  "subject": {
+   "name": "Lucia Fernvale",
+   "born": "1990-05"
+  },
+  "entry": {
+   "name": "Lucian FERNVALE",
+   "aliases": [],
+   "dob": "1990-05-05"
+  },
+  "label": "DIFFERENT"
+ },
+ {
+  "id": "n57",
+  "category": "DIAC",
+  "subject": {
+   "name": "Søren Ækvist-Holm",
+   "born": "1973-08"
+  },
+  "entry": {
+   "name": "Soren AEKVIST HOLM",
+   "aliases": [],
+   "dob": "1973-08-17"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n58",
+  "category": "DIAC",
+  "subject": {
+   "name": "José María Ibarrondo-Gual",
+   "born": "1969-02"
+  },
+  "entry": {
+   "name": "Jose Maria IBARRONDO GUAL",
+   "aliases": [],
+   "dob": "1969-02-03"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n59",
+  "category": "DIAC",
+  "subject": {
+   "name": "Zoë Marchetrand",
+   "born": "1991-12"
+  },
+  "entry": {
+   "name": "Zoe MARCHETRAND",
+   "aliases": [],
+   "dob": "1991-12-24"
+  },
+  "label": "SAME"
+ },
+ {
+  "id": "n60",
+  "category": "DIAC",
+  "subject": {
+   "name": "Łukasz Wrzesniowiecki",
+   "born": "1986-04"
+  },
+  "entry": {
+   "name": "Lukasz WRZESNIOWIECKI",
+   "aliases": [
+    "Lucas WRZESNIOWIECKI"
+   ],
+   "dob": "1986-04-30"
+  },
+  "label": "SAME"
+ }
+]

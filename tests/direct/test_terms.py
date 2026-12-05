@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from tests.direct.common import accounts, env, terms, call, OPEN, AMOUNT, BOND, WIN  # noqa: F401
+from tests.direct.common import accounts, env, terms, call, OPEN, AMOUNT, BOND, WIN, CONTRACT  # noqa: F401
 
 
 def refused(e, t, msg):
@@ -97,7 +97,7 @@ def test_the_authority_and_the_edition_come_from_the_contract(env):
 ])
 def test_constructor_refusals(direct_vm, direct_deploy, auth, edition, msg):
     with direct_vm.expect_revert(msg):
-        direct_deploy("contracts/fifty_percent.py", auth, edition)
+        direct_deploy(CONTRACT, auth, edition)
 
 
 @pytest.mark.parametrize("windows,msg", [

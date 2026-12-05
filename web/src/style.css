@@ -120,7 +120,7 @@ nav a:hover { opacity: 1; text-decoration: underline; }
 .chip.CLEAR { border-color: var(--green); background: var(--green-bg); color: var(--green); }
 .chip.INDETERMINATE { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
 
-.accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.accounts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .acct { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .acct b { width: 100%; }
 .acct code { width: 100%; font-size: 11px; }

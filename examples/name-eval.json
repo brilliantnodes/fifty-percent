@@ -1,0 +1,3043 @@
+{
+ "pairs": 60,
+ "headline_baseline": "jaro_winkler_translit_0.80_0.92",
+ "note": "rule-following on synthetic, fictional records; not real-world accuracy",
+ "methods": {
+  "jaro_winkler_translit_0.80_0.92": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     39,
+     60,
+     [
+      0.524,
+      0.758
+     ]
+    ],
+    "same_precision": [
+     20,
+     26,
+     [
+      0.579,
+      0.89
+     ]
+    ],
+    "same_recall": [
+     20,
+     30,
+     [
+      0.488,
+      0.808
+     ]
+    ],
+    "false_positive_rate": [
+     6,
+     30,
+     [
+      0.095,
+      0.373
+     ]
+    ],
+    "unsure_rate": [
+     19,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      9,
+      [
+       0.063,
+       0.547
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      7,
+      [
+       0.0,
+       0.354
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      7,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      8,
+      11,
+      [
+       0.434,
+       0.903
+      ]
+     ],
+     "same_precision": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      6,
+      9,
+      [
+       0.354,
+       0.879
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "same_precision": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      2,
+      5,
+      [
+       0.118,
+       0.769
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_precision": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      4,
+      6,
+      [
+       0.3,
+       0.903
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      5,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      3,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "SAME",
+    "n02": "DIFFERENT",
+    "n03": "SAME",
+    "n04": "SAME",
+    "n05": "SAME",
+    "n06": "UNSURE",
+    "n07": "UNSURE",
+    "n08": "SAME",
+    "n09": "SAME",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "UNSURE",
+    "n13": "UNSURE",
+    "n14": "UNSURE",
+    "n15": "UNSURE",
+    "n16": "UNSURE",
+    "n17": "UNSURE",
+    "n18": "UNSURE",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "DIFFERENT",
+    "n32": "DIFFERENT",
+    "n33": "DIFFERENT",
+    "n34": "SAME",
+    "n35": "SAME",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "UNSURE",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "UNSURE",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "UNSURE",
+    "n52": "SAME",
+    "n53": "UNSURE",
+    "n54": "SAME",
+    "n55": "SAME",
+    "n56": "SAME",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   }
+  },
+  "jaro_winkler_translit_0.85_0.95": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     41,
+     60,
+     [
+      0.558,
+      0.787
+     ]
+    ],
+    "same_precision": [
+     20,
+     22,
+     [
+      0.722,
+      0.975
+     ]
+    ],
+    "same_recall": [
+     20,
+     30,
+     [
+      0.488,
+      0.808
+     ]
+    ],
+    "false_positive_rate": [
+     2,
+     30,
+     [
+      0.018,
+      0.213
+     ]
+    ],
+    "unsure_rate": [
+     22,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      9,
+      [
+       0.063,
+       0.547
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      7,
+      [
+       0.0,
+       0.354
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      6,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      8,
+      11,
+      [
+       0.434,
+       0.903
+      ]
+     ],
+     "same_precision": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      6,
+      9,
+      [
+       0.354,
+       0.879
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      5,
+      [
+       0.118,
+       0.769
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_precision": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      2,
+      6,
+      [
+       0.097,
+       0.7
+      ]
+     ],
+     "unsure_rate": [
+      4,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      5,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      3,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "SAME",
+    "n02": "DIFFERENT",
+    "n03": "SAME",
+    "n04": "SAME",
+    "n05": "SAME",
+    "n06": "UNSURE",
+    "n07": "UNSURE",
+    "n08": "SAME",
+    "n09": "SAME",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "DIFFERENT",
+    "n13": "UNSURE",
+    "n14": "UNSURE",
+    "n15": "UNSURE",
+    "n16": "UNSURE",
+    "n17": "UNSURE",
+    "n18": "UNSURE",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "DIFFERENT",
+    "n32": "DIFFERENT",
+    "n33": "DIFFERENT",
+    "n34": "UNSURE",
+    "n35": "UNSURE",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "UNSURE",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "UNSURE",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "UNSURE",
+    "n52": "SAME",
+    "n53": "UNSURE",
+    "n54": "UNSURE",
+    "n55": "UNSURE",
+    "n56": "SAME",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   }
+  },
+  "jaro_winkler_translit_0.88_0.88": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     45,
+     60,
+     [
+      0.628,
+      0.842
+     ]
+    ],
+    "same_precision": [
+     26,
+     34,
+     [
+      0.6,
+      0.876
+     ]
+    ],
+    "same_recall": [
+     26,
+     30,
+     [
+      0.703,
+      0.947
+     ]
+    ],
+    "false_positive_rate": [
+     8,
+     30,
+     [
+      0.142,
+      0.444
+     ]
+    ],
+    "unsure_rate": [
+     8,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      9,
+      [
+       0.354,
+       0.879
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      7,
+      [
+       0.25,
+       0.842
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      10,
+      11,
+      [
+       0.623,
+       0.984
+      ]
+     ],
+     "same_precision": [
+      8,
+      8,
+      [
+       0.676,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      8,
+      9,
+      [
+       0.565,
+       0.98
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "same_precision": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      2,
+      5,
+      [
+       0.118,
+       0.769
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_precision": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      5,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      3,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "SAME",
+    "n02": "DIFFERENT",
+    "n03": "SAME",
+    "n04": "SAME",
+    "n05": "SAME",
+    "n06": "SAME",
+    "n07": "SAME",
+    "n08": "SAME",
+    "n09": "SAME",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "DIFFERENT",
+    "n13": "DIFFERENT",
+    "n14": "DIFFERENT",
+    "n15": "SAME",
+    "n16": "SAME",
+    "n17": "SAME",
+    "n18": "SAME",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "DIFFERENT",
+    "n32": "DIFFERENT",
+    "n33": "DIFFERENT",
+    "n34": "SAME",
+    "n35": "SAME",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "UNSURE",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "UNSURE",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "SAME",
+    "n52": "SAME",
+    "n53": "SAME",
+    "n54": "SAME",
+    "n55": "SAME",
+    "n56": "SAME",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   }
+  },
+  "jaro_winkler_0.80_0.92": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     31,
+     60,
+     [
+      0.393,
+      0.638
+     ]
+    ],
+    "same_precision": [
+     14,
+     20,
+     [
+      0.481,
+      0.855
+     ]
+    ],
+    "same_recall": [
+     14,
+     30,
+     [
+      0.302,
+      0.639
+     ]
+    ],
+    "false_positive_rate": [
+     6,
+     30,
+     [
+      0.095,
+      0.373
+     ]
+    ],
+    "unsure_rate": [
+     8,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      9,
+      [
+       0.063,
+       0.547
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      7,
+      [
+       0.0,
+       0.354
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      11,
+      [
+       0.051,
+       0.477
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      9,
+      [
+       0.0,
+       0.299
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "same_precision": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      2,
+      5,
+      [
+       0.118,
+       0.769
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_precision": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      4,
+      6,
+      [
+       0.3,
+       0.903
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      5,
+      [
+       0.376,
+       0.964
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      4,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      3,
+      4,
+      [
+       0.301,
+       0.954
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "DIFFERENT",
+    "n02": "DIFFERENT",
+    "n03": "DIFFERENT",
+    "n04": "DIFFERENT",
+    "n05": "DIFFERENT",
+    "n06": "DIFFERENT",
+    "n07": "DIFFERENT",
+    "n08": "DIFFERENT",
+    "n09": "DIFFERENT",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "DIFFERENT",
+    "n13": "DIFFERENT",
+    "n14": "DIFFERENT",
+    "n15": "DIFFERENT",
+    "n16": "DIFFERENT",
+    "n17": "DIFFERENT",
+    "n18": "DIFFERENT",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "DIFFERENT",
+    "n32": "DIFFERENT",
+    "n33": "DIFFERENT",
+    "n34": "SAME",
+    "n35": "SAME",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "DIFFERENT",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "DIFFERENT",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "UNSURE",
+    "n52": "SAME",
+    "n53": "UNSURE",
+    "n54": "SAME",
+    "n55": "SAME",
+    "n56": "SAME",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   }
+  },
+  "jaro_winkler_0.85_0.95": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     33,
+     60,
+     [
+      0.425,
+      0.669
+     ]
+    ],
+    "same_precision": [
+     14,
+     16,
+     [
+      0.64,
+      0.965
+     ]
+    ],
+    "same_recall": [
+     14,
+     30,
+     [
+      0.302,
+      0.639
+     ]
+    ],
+    "false_positive_rate": [
+     2,
+     30,
+     [
+      0.018,
+      0.213
+     ]
+    ],
+    "unsure_rate": [
+     12,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      9,
+      [
+       0.063,
+       0.547
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      7,
+      [
+       0.0,
+       0.354
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      11,
+      [
+       0.051,
+       0.477
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      9,
+      [
+       0.0,
+       0.299
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      5,
+      [
+       0.118,
+       0.769
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_precision": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      2,
+      6,
+      [
+       0.097,
+       0.7
+      ]
+     ],
+     "unsure_rate": [
+      4,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      5,
+      [
+       0.376,
+       0.964
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      4,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      3,
+      4,
+      [
+       0.301,
+       0.954
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "DIFFERENT",
+    "n02": "DIFFERENT",
+    "n03": "DIFFERENT",
+    "n04": "DIFFERENT",
+    "n05": "DIFFERENT",
+    "n06": "DIFFERENT",
+    "n07": "DIFFERENT",
+    "n08": "DIFFERENT",
+    "n09": "DIFFERENT",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "DIFFERENT",
+    "n13": "DIFFERENT",
+    "n14": "DIFFERENT",
+    "n15": "DIFFERENT",
+    "n16": "DIFFERENT",
+    "n17": "DIFFERENT",
+    "n18": "DIFFERENT",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "DIFFERENT",
+    "n32": "DIFFERENT",
+    "n33": "DIFFERENT",
+    "n34": "UNSURE",
+    "n35": "UNSURE",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "DIFFERENT",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "DIFFERENT",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "UNSURE",
+    "n52": "SAME",
+    "n53": "UNSURE",
+    "n54": "UNSURE",
+    "n55": "UNSURE",
+    "n56": "SAME",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   }
+  },
+  "jaro_winkler_0.88_0.88": {
+   "overall": {
+    "n": 60,
+    "no_consensus": 0,
+    "accuracy": [
+     31,
+     60,
+     [
+      0.393,
+      0.638
+     ]
+    ],
+    "same_precision": [
+     14,
+     22,
+     [
+      0.43,
+      0.803
+     ]
+    ],
+    "same_recall": [
+     14,
+     30,
+     [
+      0.302,
+      0.639
+     ]
+    ],
+    "false_positive_rate": [
+     8,
+     30,
+     [
+      0.142,
+      0.444
+     ]
+    ],
+    "unsure_rate": [
+     6,
+     60
+    ]
+   },
+   "by_category": {
+    "ALIAS": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "ARA": {
+     "n": 9,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      9,
+      [
+       0.063,
+       0.547
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      7,
+      [
+       0.0,
+       0.354
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      9
+     ]
+    },
+    "CYR": {
+     "n": 11,
+     "no_consensus": 0,
+     "accuracy": [
+      2,
+      11,
+      [
+       0.051,
+       0.477
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      9,
+      [
+       0.0,
+       0.299
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      11
+     ]
+    },
+    "DIAC": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      4,
+      4,
+      [
+       0.51,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      4
+     ]
+    },
+    "DOB": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "INIT": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "same_precision": [
+      0,
+      2,
+      [
+       0.0,
+       0.658
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      2,
+      5,
+      [
+       0.118,
+       0.769
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "LOOK": {
+     "n": 6,
+     "no_consensus": 0,
+     "accuracy": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_precision": [
+      0,
+      6,
+      [
+       0.0,
+       0.39
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      6,
+      6,
+      [
+       0.61,
+       1.0
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      6
+     ]
+    },
+    "NODOB": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      4,
+      5,
+      [
+       0.376,
+       0.964
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      5,
+      [
+       -0.0,
+       0.434
+      ]
+     ],
+     "unsure_rate": [
+      4,
+      5
+     ]
+    },
+    "ORDER": {
+     "n": 5,
+     "no_consensus": 0,
+     "accuracy": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_precision": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "same_recall": [
+      5,
+      5,
+      [
+       0.566,
+       1.0
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "unsure_rate": [
+      0,
+      5
+     ]
+    },
+    "YEAR": {
+     "n": 4,
+     "no_consensus": 0,
+     "accuracy": [
+      3,
+      4,
+      [
+       0.301,
+       0.954
+      ]
+     ],
+     "same_precision": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "same_recall": [
+      0,
+      0,
+      [
+       null,
+       null
+      ]
+     ],
+     "false_positive_rate": [
+      0,
+      4,
+      [
+       0.0,
+       0.49
+      ]
+     ],
+     "unsure_rate": [
+      2,
+      4
+     ]
+    }
+   },
+   "predictions": {
+    "n01": "DIFFERENT",
+    "n02": "DIFFERENT",
+    "n03": "DIFFERENT",
+    "n04": "DIFFERENT",
+    "n05": "DIFFERENT",
+    "n06": "DIFFERENT",
+    "n07": "DIFFERENT",
+    "n08": "DIFFERENT",
+    "n09": "DIFFERENT",
+    "n10": "DIFFERENT",
+    "n11": "DIFFERENT",
+    "n12": "DIFFERENT",
+    "n13": "DIFFERENT",
+    "n14": "DIFFERENT",
+    "n15": "DIFFERENT",
+    "n16": "DIFFERENT",
+    "n17": "DIFFERENT",
+    "n18": "DIFFERENT",
+    "n19": "DIFFERENT",
+    "n20": "DIFFERENT",
+    "n21": "SAME",
+    "n22": "SAME",
+    "n23": "SAME",
+    "n24": "SAME",
+    "n25": "SAME",
+    "n26": "SAME",
+    "n27": "SAME",
+    "n28": "SAME",
+    "n29": "SAME",
+    "n30": "SAME",
+    "n31": "DIFFERENT",
+    "n32": "DIFFERENT",
+    "n33": "DIFFERENT",
+    "n34": "SAME",
+    "n35": "SAME",
+    "n36": "DIFFERENT",
+    "n37": "DIFFERENT",
+    "n38": "DIFFERENT",
+    "n39": "DIFFERENT",
+    "n40": "DIFFERENT",
+    "n41": "DIFFERENT",
+    "n42": "UNSURE",
+    "n43": "UNSURE",
+    "n44": "DIFFERENT",
+    "n45": "UNSURE",
+    "n46": "UNSURE",
+    "n47": "UNSURE",
+    "n48": "DIFFERENT",
+    "n49": "UNSURE",
+    "n50": "DIFFERENT",
+    "n51": "SAME",
+    "n52": "SAME",
+    "n53": "SAME",
+    "n54": "SAME",
+    "n55": "SAME",
+    "n56": "SAME",
+    "n57": "SAME",
+    "n58": "SAME",
+    "n59": "SAME",
+    "n60": "SAME"
+   }
+  }
+ }
+}

@@ -86,19 +86,17 @@
     <section id="try" class="card">
       <div class="section-head">
         <h2>Try it on GenLayer Studio</h2>
-        <p class="small">Open a real payment on the try contract. Three temporary Studio accounts live in this browser (payer, payee and the demo authority); get test GEN from the Studio faucet. Every step is a transaction you can follow on the explorer.</p>
+        <p class="small">Open a real payment on the try contract. Two temporary Studio accounts live in this browser (payer and payee); get test GEN from the Studio faucet. The licensing authority is a fixed key of the contract: nobody opening a payment chooses it, or the list edition. Every step is a transaction you can follow on the explorer.</p>
         <p class="small" id="desk-line"></p>
       </div>
       <div class="accounts">
         <div class="acct"><b>Payer</b><button type="button" data-temp="payer">Create</button><button type="button" class="secondary" data-fund="payer">Get test GEN</button><code id="payer-addr"></code><div class="small" id="payer-bal"></div></div>
         <div class="acct"><b>Payee</b><button type="button" data-temp="payee">Create</button><button type="button" class="secondary" data-fund="payee">Get test GEN</button><code id="payee-addr"></code><div class="small" id="payee-bal"></div></div>
-        <div class="acct"><b>Authority (demo)</b><button type="button" data-temp="authority">Create</button><button type="button" class="secondary" data-fund="authority">Get test GEN</button><code id="authority-addr"></code><div class="small" id="authority-bal"></div></div>
       </div>
       <p class="error" id="acct-error" hidden></p>
       <div class="open-row">
         <label>Pay <select id="try-story"></select></label>
         <label>under <select id="try-regime"><option>US</option><option>EU</option><option>UK</option></select></label>
-        <label>list edition <select id="try-edition"></select></label>
         <button type="button" id="btn-open">Open the payment (1 GEN)</button>
       </div>
       <div class="life" id="life" hidden>

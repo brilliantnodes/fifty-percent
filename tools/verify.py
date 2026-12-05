@@ -29,10 +29,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import rules_ref as ref  # noqa: E402
 import stories as st  # noqa: E402
 
-DECODED = ("open_case", "fund", "expand", "screen", "settle", "appeal", "review", "license", "delist", "withdraw", "cancel")
+DECODED = ("open_case", "fund", "expand", "screen", "settle", "appeal", "review", "license", "publish_edition", "rescreen", "withdraw", "cancel")
 JUDGED = ("expand", "screen", "review")
 END = {"f1": "BLOCKED", "f2": "BLOCKED", "f3": "BLOCKED", "f4": "PAID", "f5": "PAID", "r1": "PAID", "r2": "RELEASED", "r3": "BLOCKED",
-       "e1": "BLOCKED", "t1": "PAID", "d1": "PAID", "g1": "PAID"}
+       "e1": "BLOCKED", "t1": "PAID", "d1": "PAID", "a1": "BLOCKED", "g1": "PAID"}
 TAKEN = ("ACCEPTED", "FINALIZED")
 
 
@@ -60,9 +60,10 @@ def graph_of(d):
     nodes = {}
     for nid, n in d["nodes"].items():
         if n["kind"] == "C":
-            nodes[nid] = {"status": ("LISTED" if n["listed"] else "READ") if n["state"] == "READ" else "UNKNOWN", "holders": n["holders"] if n["state"] == "READ" else []}
+            nodes[nid] = {"status": ("LISTED" if n["listed"] else "READ") if n["state"] == "READ" else "UNKNOWN", "holders": n["holders"] if n["state"] == "READ" else [],
+                          "entry": n["listed"] if n["state"] == "READ" else ""}
         else:
-            nodes[nid] = {"status": n["verdict"] if n["state"] == "SCREENED" else "UNKNOWN"}
+            nodes[nid] = {"status": n["verdict"] if n["state"] == "SCREENED" else "UNKNOWN", "entry": n["entry"] if n["state"] == "SCREENED" else ""}
     return {"payee": d["order"][0], "nodes": nodes}
 
 

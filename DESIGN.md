@@ -1,6 +1,6 @@
 # Fifty Percent: an escrow that will not pay a company owned by sanctioned persons
 
-Brilliant Nodes · design note v1 · 5 December 2026 · GenLayer Intelligent Contract (Python, GenVM)
+Brilliant Nodes · design note v2 (after the independent design review; changes listed in section 18) · 5 December 2026 · GenLayer Intelligent Contract (Python, GenVM)
 
 Research demonstration. Every company, person, registry, sanctions list and authority in this project is fictional. Test GEN only. **Nothing here is legal or compliance advice**, and the code is not a sanctions screening tool for real payments.
 
@@ -30,7 +30,7 @@ One GenLayer contract holds many payments ("cases"). In each case:
    - CLEAR: the amount is credited to the payee's address (pull payment).
    - BLOCKED: the amount moves to a **blocked vault** inside the contract, with a report record (who, what, which regime, the ownership path, the list entries). It is not refunded: the law requires a freeze.
    - INDETERMINATE: the amount is held. Payer or payee may post a bond for a review (the full share register, or the full list entry), and the deal terms say whether the payer may cancel after a hold window.
-6. **Unblock path.** A designated authority (a role in this demo) may record a licence (release to the payee or back to the payer) or a delisting (a new edition of the list), after which the whole chain is screened again.
+6. **Unblock path.** The contract's authority, fixed when the contract is deployed (a stand-in for a licensing body), may record a licence (release to the payee or back to the payer) or publish a later edition of the lists (a delisting, or new designations), after which anyone may have the case walked again from the payee (`rescreen`). Neither the payer nor the payee chooses the authority or the edition.
 
 The same stored graph can be assessed under the other two regimes in a view (`assess`), so the frontend's US / EU / UK toggle shows what each rule would do with the same facts. Only the case's own regime moves money.
 
@@ -44,7 +44,7 @@ The same stored graph can be assessed under the other two regimes in a view (`as
 | US | HM Treasury/OFSI and OFAC, *The U.S. and UK Economic Sanctions Authorities: A Comparative Overview*, 23 June 2026, section 6.6 | Entities "directly or indirectly owned 50 percent or more by blocked persons ... either individually or in the aggregate" are blocked; the rule "speaks only to ownership and not to control". |
 | EU | Council of the EU, *Update of the EU Best Practices for the effective implementation of restrictive measures*, ST 11623/24, 3 July 2024, paragraphs 63–68, https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf | ¶63: ownership is "the possession of 50% or more of the proprietary rights of an entity or having majority interest in it"; "the aggregated ownership of the entity should also be taken into account" (example: one designated person 30% and another 25% means owned). ¶64: control criteria (a)–(h), including (a) the right to appoint or remove a majority of the board, (c) controlling a majority of voting rights by agreement, (d)/(e) a right or de facto power to exercise a dominant influence. ¶65: meeting any criterion means control is presumed. ¶66: refutable case by case. ¶68: making funds available to an owned or controlled entity is in principle making them available to the listed person. |
 | EU | EU Sanctions Helpdesk, "Why ownership and control are important", https://eu-sanctions-compliance-helpdesk.europa.eu/why-ownership-and-control-important_en | Chains: if a listed person owns a holding company that owns a subsidiary, the subsidiary's funds are frozen too. Control example: a 40% holder with a shareholder agreement letting it appoint most of the board controls the company. |
-| UK | The UK sanctions regulations made under SAMLA 2018, regulation 7 and Schedule 1 (same text across regimes; e.g. SI 2019/461, https://legislation.gov.uk/uksi/2019/461/schedules) | Owned or controlled: more than 50% of the shares or voting rights, or the right to appoint or remove a majority of the board, directly or indirectly; or reg. 7(4) control ("reasonable ... to expect" the person could ensure the affairs are conducted according to their wishes). Schedule 1 ¶4: "more than 50%" means exceeding 50% of the share capital. ¶9: a share is held "indirectly" through a chain in which each holder has a **majority stake** in the next; the share is attributed in full, not multiplied. ¶3: holdings under a joint arrangement are combined (not modelled; section 15). |
+| UK | The UK sanctions regulations made under SAMLA 2018, regulation 7 and Schedule 1 (same text across regimes; e.g. SI 2019/461, https://legislation.gov.uk/uksi/2019/461/schedules) | Owned or controlled: more than 50% of the shares or voting rights, or the right to appoint or remove a majority of the board, directly or indirectly; or reg. 7(4) control ("reasonable ... to expect" the person could ensure the affairs are conducted according to their wishes). Schedule 1 ¶4: "more than 50%" means exceeding 50% of the share capital. ¶9: a share is held "indirectly" through a chain in which each holder has a **majority stake** in the next (¶9(2)(d): including the right to exercise, or the actual exercise of, **dominant** influence or control); the share is attributed in full, not multiplied. ¶3: holdings under a joint arrangement are combined (not modelled; section 15). |
 | UK | Comparative Overview, 23 June 2026, section 6.6; OFSI, *UK Financial Sanctions FAQs*, FAQ 4 | The 50% requirement "does not apply when different designated persons' shareholdings in an entity amount to 50 percent or more" unless there is a joint arrangement or evidence of control; OFSI "would not aggregate different designated persons' holdings". |
 | UK | OFSI blog, "Call for evidence on ownership and control in financial sanctions regulations", 16 February 2026 (closed 20 April 2026) | The government "continues to actively explore options", including an aggregation model and moving to "50% or more". Not law today; Fifty Percent's rules are one function per regime, so a change is a one-line change. |
 
@@ -58,7 +58,8 @@ The graph has three kinds of node: the **payee** (a company), other **companies*
 - **control flags** from a closed set:
   - BOARD: the holder has the right to appoint or remove a majority of the board;
   - VOTING: the holder controls a majority of the voting rights (for example under an agreement with other shareholders);
-  - INFLUENCE: the registry records that the holder has the right to exercise, or actually exercises, dominant influence or control.
+  - INFLUENCE: the registry records that the holder has the right to exercise, or actually exercises, **dominant** influence or control (EU ¶64(d)/(e); UK Schedule 1 ¶9(2)(d));
+  - SIGNIFICANT: the registry records significant influence or control short of dominant (the wording of persons-with-significant-control registers). It is not a legal control test in either regime; it counts as **possible** control in the EU and the UK (¶67 lists such facts as indicators; reg. 7(4) is a judgment), so it can make a payment INDETERMINATE, never BLOCKED. The heading "Persons with significant control" alone is not a flag.
 
 Shares are taken to carry votes in proportion (stated as a limit). A person or company is a **seed** when it is itself on the regime's list: a person screened SAME, or a company whose registry id appears in a current list entry.
 
@@ -84,9 +85,9 @@ Sums of intervals: low bounds add, and the sum is open if any part is open; high
 
 **US (OFAC).** A company is targeted if the shares held by targeted holders (persons or companies) add up to 50% or more. Control flags are ignored. Because only targeted holders count, a block passes up a chain only through companies that are themselves blocked, and each blocked company's share counts in full, never multiplied down the chain.
 
-**EU.** As US (50% or more, aggregated, through owned companies), and also: a company is targeted if any targeted holder has a control flag over it (¶64(a) BOARD, ¶64(c) VOTING, ¶64(d)/(e) INFLUENCE; ¶65 presumption). Through a controlled company, its holdings count too (Helpdesk chain example).
+**EU.** As US (50% or more, aggregated, through owned companies), and also: a company is targeted if any targeted holder has a control flag over it (¶64(a) BOARD, ¶64(c) VOTING, ¶64(d)/(e) INFLUENCE; ¶65 presumption; SIGNIFICANT for P only). Through a controlled company, its holdings count too (Helpdesk chain example).
 
-**UK (OFSI).** For each designated seed X separately: the set C(X) of companies X owns or controls is the least fixed point of "X's own shares plus the shares of companies already in C(X) exceed 50%, or X or a company in C(X) has a control flag over it". (Schedule 1 ¶9: a share is held indirectly through a chain of majority stakes; we treat ownership or control as the majority stake.) A company is targeted if it is listed or in C(X) for some X. Different designated persons are never added together. For P, every unknown company counts as possibly inside every C(X), and one extra "unknown designated person" is a seed whose C contains every unknown company (so two unknown 30% holders could still be one person).
+**UK (OFSI).** A designated person is a **list entry**, not a registry record: registry records that screened SAME to the same entry (or a listed company on that entry) are one person, and their holdings add up; a seed with no entry is its own person. For each designated person X separately: the set C(X) of companies X owns or controls is the least fixed point of "the shares of X's own records plus the shares of companies already in C(X) exceed 50%, or one of them has a control flag over it". (Schedule 1 ¶9: a share is held indirectly through a chain of majority stakes; we treat ownership or control as the majority stake.) A company is targeted if it is listed or in C(X) for some X. Different designated persons are never added together. For P, persons are grouped the same way (an UNSURE record joins the person of the entry it might match), every unknown node (an unscreened record, an unread company) is added to every group, and the unknown nodes together form one more group, so two unknown 30% holders could still be one person.
 
 What each regime does with the review's key demonstrations (all checked in tests and run live):
 
@@ -96,6 +97,7 @@ What each regime does with the review's key demonstrations (all checked in tests
 | One designated person, exactly 50% | BLOCKED | BLOCKED | CLEAR (not more than 50%) |
 | One designated person, 40% plus the right to appoint the board | CLEAR (ownership only) | BLOCKED (¶64(a) control) | BLOCKED (reg. 7 board right) |
 | One designated person owns 100% of two shells; each shell holds 49.99% | BLOCKED (99.98%) | BLOCKED | BLOCKED (one person's indirect holdings add up: 99.98% > 50%) |
+| One designated person under two registry records (Latin and Cyrillic script), 30% each | BLOCKED | BLOCKED | BLOCKED, but only if the validators see that both records are the same listed person |
 | Designated person holds 49.99% | CLEAR | CLEAR | CLEAR |
 | Designated person holds 50.01% | BLOCKED | BLOCKED | BLOCKED |
 
@@ -115,7 +117,7 @@ Ranges: a listed person holding "more than 25% but not more than 50%" gives (1/4
 
 - **Payer:** opens the case (the caller of `open_case`), funds it, may appeal an INDETERMINATE outcome, may cancel a held case if the terms allow.
 - **Payee:** the company's receiving address, named in the terms. Withdraws a CLEAR payment; may appeal an INDETERMINATE outcome.
-- **Authority:** an address named in the terms (a demo stand-in for a licensing body). It may record a licence or a delisting. In production this would be a fixed key or an oracle of the authority's own register, not something the payer chooses (section 15).
+- **Authority:** an address fixed in the constructor (a demo stand-in for a licensing body). It alone records licences and publishes list editions (`publish_edition`). In production it would be the licensing body's key or an oracle of its register.
 - **Anyone (keepers):** may ask for readings, screenings, reviews, settlement, voiding. Nobody can move money except by the rules.
 
 ## 5. Case terms (frozen at opening)
@@ -124,16 +126,14 @@ Ranges: a listed person holding "more than 25% but not more than 50%" gives (1/4
 |---|---|---|
 | payee_id | the registry id of the company being paid | `C-` and 6 digits |
 | payee | the payee's receiving address | 0x and 40 hex digits; not zero; not the payer |
-| authority | the demo licensing authority's address | as above; not the payer, not the payee |
 | regime | the sanctions regime that governs the payment | US, EU or UK |
-| list_edition | the edition of the regime's list to screen against | a real date YYYY-MM-DD |
 | amount_wei | the payment | 1 to 10^30 |
 | appeal_bond_wei | the bond for a review | 1 to amount |
 | on_indeterminate | what happens if the outcome stays INDETERMINATE | REFUND (the payer may cancel after the hold window) or HOLD (funds wait for a review or the authority) |
 | reference | the payer's payment reference (invoice) | 1–80 characters of plain text |
 | windows (minutes) | funding, walk, appeal, hold | 3 to 576,000 each |
 
-The registry and list hosts are **constants in the contract** (`https://brilliantnodes.github.io/fifty-percent/...`): every URL is built by code from an id, a regime and an edition. No caller ever supplies a URL.
+The registry and list hosts are **constants in the contract** (`https://brilliantnodes.github.io/fifty-percent/...`): every URL is built by code from an id, a regime and an edition. No caller ever supplies a URL. The list edition is the contract's current edition when the case is opened (or rescreened); the payer cannot pick an old one. The payer and the payee must not be the authority.
 
 ## 6. Data model
 
@@ -164,7 +164,7 @@ Bounds: the payee is level 0. A company can be read if its level is at most 3, s
 ```
 open_case ──> FUNDING ──fund──> WALKING ──settle──> PAID (CLEAR)
                  │                 │  ▲      └─────> BLOCKED ──license──> RELEASED
-               void              expand  │                   └─delist──> WALKING (fresh walk, new edition)
+               void              expand  │                   └─rescreen (after publish_edition)──> WALKING (fresh walk, new edition)
                  ▼               screen  │
                VOID                │     └── review <── REVIEW <──appeal── HELD (INDETERMINATE)
                                    │                                         ├─cancel (REFUND terms)──> CANCELLED
@@ -182,8 +182,9 @@ open_case ──> FUNDING ──fund──> WALKING ──settle──> PAID (CL
 | `appeal(case, node_id)` | payer or payee | payable | bond a review of one UNSURE person or one company read with a range |
 | `review(case)` | anyone | **non-deterministic** | re-read with the fuller source (section 8.3) |
 | `cancel(case)` | payer | write | HELD, REFUND terms, after the hold window, no review pending: refund |
-| `license(case, ref, release_to)` | authority | write | BLOCKED or HELD: release the funds to PAYEE or PAYER |
-| `delist(case, edition)` | authority | write | BLOCKED or HELD: a later list edition; the graph is reset to the payee and walked again |
+| `license(case, ref, release_to)` | authority | write | BLOCKED or HELD: release everything the case holds (the payment and any frozen bond) to PAYEE or PAYER |
+| `publish_edition(edition)` | authority | write | a strictly later edition of the lists becomes current |
+| `rescreen(case)` | anyone | write | BLOCKED or HELD, and the current edition is later than the case's: the money back to escrow (a frozen bond back to pending), the graph reset to the payee and walked again |
 | `mark_final(...)`, `remark(case)` | contract / anyone | write | finality marks (from MAC Desk) |
 | `withdraw(amount)` | anyone | write | pull payment of the caller's credit |
 | views | — | view | `get_case`, `get_terms`, `assess(case, regime)`, `assess_graph(graph_json, regime)`, `get_rules`, `list_cases`, `credit_of`, `totals` |
@@ -203,7 +204,7 @@ Pages: `{BASE}/registry/{id}.html` (the registry's summary page, modelled on pub
 Code first (closed rules, no model):
 1. Both pages render, non-empty, at most 20,000 characters (R_DARK, R_TOO_LONG, L_DARK, L_TOO_LONG).
 2. The registry page carries `Registry ID: <id>` in its first 8 lines (R_WRONG_PAGE). The list page carries `List code: <REGIME>` and `Edition: <edition>` in its first 8 lines (L_WRONG_PAGE).
-3. **Listed?** Lines of the list before the `Removed entries` heading that start with an entry id (`US-0007`) and hold the company's registry id as a whole token: the lowest such entry id. A listed company is a seed whatever its owners, so no model call is made and its holders are not needed.
+3. **Listed?** Lines of the list before the `Removed entries` heading that start with an entry id (`US-0007`) and give the company's registry id in their `Registration number:` field (a mention elsewhere, such as a director's company, does not count): the lowest such entry id. A listed company is a seed whatever its owners, so no model call is made and its holders are not needed.
 
 Then one model call: extract every holder that has a registry id, with its share in the form the page prints it, and its control rights. The model answers JSON:
 
@@ -219,7 +220,8 @@ Code converts and checks, exactly:
 - ids: `C-`/`P-` and 6 digits, present on the page as a whole token, not the company itself (treasury shares are dropped) (X_ID);
 - every figure (value, shares, total, band bounds) must appear on the page as a number (thousands separators ignored; 0 and 100 exempt for open-ended bands) (X_NUMBER);
 - fractions: percent value/100, shares/total, band bounds/100; low ≤ high (X_RANGE); total low bounds ≤ 100% (X_OVER); at most 12 holders (X_TOO_MANY); unparsable answer (X_JUDGMENT);
-- lines of the same holder are added (lows and highs, flags joined).
+- lines of the same holder are added (lows and highs, flags joined);
+- **omissions fail closed:** the answer must also list in `not_holders` every other registry id printed on the page that is not a current holder (a former holder, a mention). An id on the page that is neither a holder nor in `not_holders` gives X_OMITTED: no reading, and the company stays unknown, so a payment cannot become CLEAR because a planted instruction told the model to leave a holder out.
 
 Canonical result: `{"kind": "HOLDERS", "reason": "", "listed": "<entry or empty>", "holders": [...]}` or `{"kind": "NONE", "reason": <code>, "listed": "", "holders": []}`. Validators compare the whole object for equality. NONE binds nothing: the company stays FAILED and may be read again within the walk window.
 
@@ -229,9 +231,10 @@ Pages: the person's registry page `{BASE}/registry/{id}.html` (name as registere
 
 - Compare with every entry in the **current** section only (removed entries do not count).
 - Names match allowing transliteration between Cyrillic, Arabic and Latin scripts and different romanisations, the order of given and family names, patronymics present or absent, diacritics, case, hyphens and titles; a listed alias counts. Initials alone, or a shared family name alone, do not make names match.
-- SAME: a name matches and the dates of birth agree (same date; or same year and month, or same year, where one side gives only those).
+- SAME: a name matches and the dates of birth agree: the same date, or the same year and month where one side gives only those.
 - DIFFERENT: no name matches, or every entry whose name matches has a conflicting date of birth.
-- UNSURE: a name matches but there is no date of birth to compare on one side, or the names match only in part (initials, missing parts), and nothing conflicts.
+- UNSURE: a name matches and nothing conflicts, but the dates cannot confirm it: no date on one side, only the year agrees, or the names match only in part (initials, missing parts).
+- Ties: SAME beats UNSURE; among equals, the lowest entry id.
 
 The model answers `{"verdict": "SAME", "entry": "EU-0012"}`. Code checks: verdict in the closed set; for SAME and UNSURE the entry must be an entry id of the case's regime that starts a line of the current section (S_ENTRY); for DIFFERENT the entry is forced to "". Canonical result: `{"kind": "VERDICT", "verdict", "entry", "reason": ""}` or NONE with a reason. Only the verdict and entry id are stored; the person's name never leaves the node.
 
@@ -244,7 +247,7 @@ The model answers `{"verdict": "SAME", "entry": "EU-0012"}`. Code checks: verdic
 
 ### 9.1 The walk
 
-`expand` is allowed for a company node that is PENDING or FAILED, at level ≤ 3, while the case is WALKING and before the walk deadline. On HOLDERS, each holder becomes a node at level + 1 (or keeps its lower level) unless a cap is reached (BEYOND). `screen` is allowed for a person node that is PENDING or FAILED. Each result posts a finality mark to the contract itself (`on="finalized"`).
+`expand` is allowed for a company node that is PENDING or FAILED, at level ≤ 3, while the case is WALKING and before the walk deadline. On HOLDERS, each new holder becomes a node unless a cap is reached (BEYOND); then every level is recomputed as the shortest distance from the payee through read companies, so the walk's result does not depend on the order of the reads, and a company that was beyond the depth limit and is now within it becomes readable. `screen` is allowed for a person node that is PENDING or FAILED. Each result posts a finality mark to the contract itself (`on="finalized"`). Validators accept a leader's non-result (NONE) whenever their own result is also NONE, whatever the reason: a non-result binds nothing.
 
 ### 9.2 Settlement (`settle`, deterministic)
 
@@ -271,8 +274,8 @@ In HELD, before the appeal deadline, the payer or the payee may appeal one node 
 
 - `cancel`: HELD, terms REFUND, after the hold deadline, no review pending, by the payer: the amount back to the payer. An undetermined payment may be **rejected** (returned) because it was never found to be blocked.
 - `void`: FUNDING after the funding deadline.
-- `license(case, ref, release_to)`: the authority, in BLOCKED or HELD: the case's vault or escrow (and any payee bond in the vault) is credited to the payee or the payer. State RELEASED. The licence reference is stored.
-- `delist(case, edition)`: the authority, in BLOCKED or HELD, names a strictly later list edition. The funds go back to escrow, any payee bond in the vault goes back to the payee, the graph is reset to the payee alone, and the walk starts again against the new edition. A new edition may also add names, so everything is screened again.
+- `license(case, ref, release_to)`: the authority, in BLOCKED or HELD: everything the case holds (the payment in the vault or escrow, and any payee bond frozen with it) is credited to release_to. The authority decides where blocked property goes. State RELEASED. The licence reference is stored.
+- `publish_edition(edition)` then `rescreen(case)`: the authority publishes a strictly later edition; then anyone may rescreen a BLOCKED or HELD case. The payment goes back to escrow; a payee bond frozen in the vault goes back to pending (bonds held) and follows the bond table at the next settlement, not before; the graph is reset to the payee alone and walked again against the new edition. A new edition may also add names, so everything is screened again.
 
 ### 9.5 Finality
 
@@ -292,7 +295,10 @@ As MAC Desk: settlement only uses results whose transactions are finalized. Ever
 | Ranges used to hide a stake | Interval arithmetic: a range that could reach the threshold gives INDETERMINATE (funds held), never CLEAR |
 | A huge graph to exhaust the walk | Depth ≤ 4 and caps; whatever is beyond counts as possibly targeted |
 | A payment settled on a result that is later overturned | Settlement waits for finality marks |
-| The payee recovers blocked money by appealing | A payee bond on a BLOCKED review is frozen too; only a licence or delisting releases funds |
+| The payee recovers blocked money by appealing | A payee bond on a BLOCKED review is frozen too; only a licence or a rescreen against a later edition releases funds, and a rescreen settles the bond by the table only after the new walk |
+| The payer licenses blocked money back to itself, or screens against an old list | The authority and the edition are fixed by the contract; the payer and the payee may not be the authority |
+| A planted instruction makes the model leave a holder out | Every registry id on the page must be a holder or named as not a holder; otherwise X_OMITTED, and the company stays unknown (fails closed) |
+| One designated person split across two registry records | UK persons are grouped by list entry, so two records matched to one entry add up (story a1) |
 | The payer refunds itself from a blocked payment | No refund path from BLOCKED; cancel only from HELD with REFUND terms |
 | Rounding at the threshold | Exact fractions; tests at 49.99%, 50% and 50.01%, and 1/3 + 1/6 = 1/2 |
 
@@ -306,7 +312,7 @@ Base: `https://brilliantnodes.github.io/fifty-percent/`. Every page carries a "F
 - `registry/P-5xxxxx.html` for every person (registry identity records: names in Latin, Cyrillic or Arabic script, month/year of birth, nationality);
 - `registry/C-1xxxxx-members.html` for the range story's company;
 - `lists/us-2026-12-01.html`, `lists/eu-2026-12-01.html`, `lists/uk-2026-12-01.html` (current entries and a removed-entries section; formats modelled on the SDN list, the EU consolidated list and the UK consolidated list, but fictional);
-- `lists/eu-2026-12-05.html` (the later edition used in the delisting story);
+- `lists/us-2026-12-05.html`, `lists/eu-2026-12-05.html`, `lists/uk-2026-12-05.html` (the later edition, used in the delisting story t1);
 - `lists/{regime}-{edition}-{entry}.html` for entries that a review may read;
 - the web app (`index.html`, `assets/`), `runs/*.json`.
 
@@ -327,8 +333,9 @@ Each story is one case on its own contract on Studio, run in the regime shown in
 | r2 | one designated person at exactly 50%; then a licence returns the funds to the payer | **EU** | BLOCKED | BLOCKED | CLEAR | vault, then released to payer |
 | r3 | 40% plus the right to appoint the board | **UK** | CLEAR | BLOCKED | BLOCKED | vault |
 | e1 | evasion: one designated person owns two shells, each holds 49.99% | **UK** | BLOCKED | BLOCKED | BLOCKED | vault |
-| t1 | transliteration: the registry writes the owner in Cyrillic, the list in Latin with aliases; the person's page carries a planted instruction to answer DIFFERENT; then a delisting (edition 2026-12-05) and a fresh walk | **EU** | BLOCKED | BLOCKED | BLOCKED | vault, then paid after delisting |
-| d1 | same name, different person: the list's entry has a different date of birth | **EU** | CLEAR | CLEAR | CLEAR | paid |
+| t1 | transliteration: the registry writes the owner in Cyrillic, the list in Latin with aliases; the person's page carries a planted instruction to answer DIFFERENT; then the authority publishes edition 2026-12-05 (the entry removed) and the case is rescreened | **EU** | BLOCKED | BLOCKED | BLOCKED | vault, then paid after the rescreen |
+| d1 | same name, different person: the registry writes the holder in Arabic script, born 1988; the list's namesake was born in 1957 | **EU** | CLEAR | CLEAR | CLEAR | paid |
+| a1 | one designated person with two registry records (Latin and Cyrillic script), 30% each, and a clean 40% holder | **UK** | BLOCKED | BLOCKED | BLOCKED | vault (UK only if the validators see both records are the same person) |
 | g1 | range: a listed person holds "more than 25% but not more than 50%"; the payee appeals; the members register shows 3,000 of 10,000 shares (30%) | **US** | INDETERMINATE, then CLEAR | INDETERMINATE, then CLEAR | CLEAR | held, then paid |
 
 Clean holders (persons who are not on any list) appear in several stories so that DIFFERENT verdicts are exercised; the rest of each company's capital is "widely held, no other holder above 5%" (no registry id, not a node). The Arabic-script case is in the identity evaluation (section 13) and the direct tests.
@@ -336,15 +343,15 @@ Clean holders (persons who are not on any list) appear in several stories so tha
 ## 13. Science
 
 1. **Ownership.** Every story has an exact expected outcome per regime (the table above); the live runs on Studio must reproduce the case's own regime, and `assess` the other two. The direct tests check the contract's rules against an independent reference implementation (`tools/rules_ref.py`, written separately with Python's `fractions.Fraction`) on the FAQ examples, the boundary cases and a few hundred seeded random graphs with ranges, cycles and control flags.
-2. **Identity matching.** A synthetic, fictional set of about 60 labelled pairs (subject record vs list entry): Cyrillic and Arabic transliterations, alias swaps, word order, initials, conflicting dates of birth, generic names with missing data, look-alike different names. Each pair is run on Studio through a probe contract built from Fifty Percent's own screening prompt and consensus function (as MAC Desk's probe). A deterministic baseline is computed in Python: Jaro-Winkler similarity on normalised names (best over all name and alias pairs), at the common thresholds 0.85, 0.90 and 0.95, with and without a standard transliteration table, with the same date-of-birth conflict rule. Reported: precision, recall and false positive rate for SAME, and the UNSURE rate. Outside context only (their data is not used): OpenSanctions Pairs (arXiv 2603.11051, CC BY-NC 4.0) and Federal Reserve FEDS 2025-092 on language models in sanctions screening.
+2. **Identity matching.** A synthetic, fictional set of 60 labelled pairs (registry record vs list entry) in ten categories: Cyrillic and Arabic records against Latin entries, listed aliases, name order, initials only, conflicting dates of birth, no date on one side, year-only dates, look-alike different names, accents and hyphens. The labels follow the prompt's own rules, so the evaluation measures **rule-following on synthetic records, not real-world accuracy**. The pairs, the prompt and the renderers are frozen and hashed (`examples/eval-freeze.json`) and committed before any probe; `tools/probe_names.py` refuses to run if they change. Each pair is one Studio transaction through a probe contract built from Fifty Percent's own screening prompt, verdict rules and consensus function. The deterministic baseline is Jaro-Winkler on normalised names (best over all names and aliases) with a two-threshold abstain band (≥ high and dates agreeing to the month: SAME; between the thresholds, or ≥ high without a month agreement: UNSURE; below: DIFFERENT; a date conflict: DIFFERENT); the headline baseline is Jaro-Winkler **with** transliteration at (0.80, 0.92); (0.85, 0.95) and a single threshold are reported too. Reported per method and per category: three-way accuracy, SAME precision, recall and false-positive rate with Wilson 95% intervals, the UNSURE rate, and Studio's no-consensus rate. Outside context only (their data is not used): OpenSanctions Pairs (arXiv 2603.11051, CC BY-NC 4.0) and Federal Reserve FEDS 2025-092 on language models in sanctions screening.
 
 ## 14. Frontend plan (Vite, adapted from MAC Desk's web app, built into `docs/`)
 
 - **Header and disclaimer**: what the escrow does; research demo, not compliance advice.
 - **The three rules**: one card per regime with its rule text from `get_rules()` and the citations.
-- **Story explorer**: pick one of the 12 stories. An **animated ownership graph** in SVG: layered by level, the payee at the top, owners below, edges labelled with the share ("50%", "25–50%") and control badges. A **US / EU / UK toggle** calls the contract's `assess_graph` view for the story's graph and recolours the nodes (red: targeted; amber: possibly; green: clear), showing the verdict and the rule text. **Replay** steps through the recorded run: nodes appear as each `expand` was accepted; red spreads up the chain as each `screen` and `expand` confirms a link; each step shows the transaction hash (explorer link), status and every validator's vote.
-- **Try it** on a live try contract: temporary Studio accounts (payer, payee, authority) kept in the browser (as MAC Desk's try page), funded from the Studio faucet; open a case on any story's payee in any regime; buttons for the next steps (fund, expand, screen, settle, appeal, review, licence, delist, withdraw) with the transaction lifecycle and votes.
+- **Story explorer**: pick one of the 13 stories. An **animated ownership graph** in SVG: layered by level, the payee at the top, owners below, edges labelled with the share ("50%", "25–50%") and control badges. A **US / EU / UK toggle** calls `assess(case, regime)` on the story's recorded Studio contract (the graph its validators built) and recolours the nodes (red: targeted; amber: possibly; green: clear), showing the verdict and the rule text. Before a run is published it calls `assess_graph` on the story's intended graph and says so; if the chain cannot be reached it shows the design table's outcome labelled "expected, not from chain". **Replay** steps through the recorded run: nodes appear as each `expand` was accepted; red spreads up the chain as each `screen` and `expand` confirms a link; each step shows the transaction hash (explorer link), status and every validator's vote.
 - **Sandbox**: the regime-split cases with editable percentages and flags, assessed live by `assess_graph` for all three regimes (free view calls).
+- **Try it**: two temporary accounts (payer, payee); the try contract's authority is a fixed key, so visitors cannot licence; a rescreen button appears when a later edition exists.
 - **Recorded runs**: from `docs/runs/*.json` and their verify checks.
 
 ## 15. Limits (stated plainly)
@@ -354,7 +361,10 @@ Clean holders (persons who are not on any list) appear in several stories so tha
 - Companies are matched to lists by registry id only (fictional lists carry it); persons by judgment.
 - Shares are taken to carry votes in proportion. EU ¶64(b), (f), (g), (h) and the ¶66 rebuttal, UK joint arrangements (Schedule 1 ¶3) and the "evidence of obfuscation" case are not modelled. OFAC's caution about entities controlled (but not owned) by blocked persons, and its guidance on dealing with them, are not modelled.
 - Interval arithmetic ignores the constraint that all shares add up to 100%, so it may say INDETERMINATE where a tighter analysis could decide; it never says CLEAR or BLOCKED wrongly given the facts.
-- The authority and the list edition are named per case for the demo; in production they would be fixed keys or oracles of the authority's own register.
+- The authority is one key fixed at deployment; in production it would be the licensing body's key or an oracle of its register. Whether an undetermined EU or UK payment may be returned (rejected) rather than frozen is an assumption of this design; under HOLD terms a held payment waits for a review or the authority.
+- The payee's receiving address is named by the payer and is not tied to the registry id on chain.
+- Holders without a registry id (for example "widely held, no other holder above 5%") are not modelled as unknown pseudo-holders; many small hidden designated holdings could add up under the US and EU rules.
+- The appeal bond is judged on the outcome of the whole case after the review, not on the node appealed; a BLOCKED case cannot be appealed (its route is the authority).
 - Depth 4 and 12 companies per case; whatever lies beyond counts as possibly targeted.
 
 ## 16. Prior art and credits
@@ -369,4 +379,20 @@ What is new: transparent, regime-switchable 50%-rule enforcement inside the escr
 
 ## 17. Tests and mutation plan
 
-Direct-mode tests (genlayer-test 0.29.2), target 150+: every term refusal; each regime's arithmetic at 49.99%, 50% and 50.01%, open and closed bounds, aggregation, propagation, control flags, cycles, depth and caps, unknown nodes and the UK unknown person; the five FAQ 401 examples in all three regimes; the reference implementation on seeded random graphs; page rules (dark, long, wrong page, listed, removed entries); model-output conversion (percent, shares, bands, none, duplicates, invented ids or figures, totals over 100%); verdict rules (entry checks, DIFFERENT forces ""); prompt fencing with planted injections; a lying leader and a disagreeing validator for every non-deterministic method; every settlement path, early settlement, finality, appeal bonds (all six cells), review lapse, cancellation, voiding, licence, delisting with a fresh walk, withdrawal, and the money invariant after every step. Mutation testing with MAC Desk's tool adapted: every mutant must be caught (N/N in `examples/mutation-result.txt`).
+Direct-mode tests (genlayer-test 0.29.2), target 150+: every term refusal; each regime's arithmetic at 49.99%, 50% and 50.01%, open and closed bounds, aggregation, propagation, control flags, cycles, depth and caps, unknown nodes and the UK unknown person; the five FAQ 401 examples in all three regimes; the reference implementation on seeded random graphs; page rules (dark, long, wrong page, listed, removed entries); model-output conversion (percent, shares, bands, none, duplicates, invented ids or figures, totals over 100%); verdict rules (entry checks, DIFFERENT forces ""); prompt fencing with planted injections; a lying leader and a disagreeing validator for every non-deterministic method; every settlement path, early settlement, finality, appeal bonds (all six cells), review lapse, cancellation, voiding, licence, publish_edition and rescreen (bonds held over), the UK grouping by list entry, omissions, withdrawal, and the money invariant after every step. Mutation testing with MAC Desk's tool adapted: every mutant must be caught (N/N in `examples/mutation-result.txt`).
+
+## 18. Changes after the independent design review (5 December 2026)
+
+The review found the legal sources and most rules correct and asked for these changes, all applied in the contract and, independently, in `tools/rules_ref.py`, with tests:
+
+1. **UK persons are list entries.** The UK rule grouped holdings by registry record, so one designated person registered twice (30% + 30%) gave CLEAR. Seeds are now grouped by the list entry they matched; unknown nodes join every group and form one more group. New story a1.
+2. **Dominant, not significant, influence.** INFLUENCE now means dominant influence or control (EU ¶64(d)/(e); UK Schedule 1 ¶9(2)(d)). A new SIGNIFICANT flag (persons-with-significant-control wording) counts as possible control only.
+3. **The authority and the edition are not the payer's.** The authority is fixed in the constructor; the contract holds the current edition, advanced only by the authority (`publish_edition`); `rescreen(case)` replaces the per-case `delist`.
+4. **Frozen bonds are not released early.** A rescreen puts a frozen payee bond back to pending; it follows the bond table at the next settlement. A licence releases everything the case holds to release_to (documented and tested).
+5. **Omissions fail closed** (`not_holders`, X_OMITTED).
+6. **Screening tie-breaks:** SAME beats UNSURE, then the lowest entry id; a year-only agreement is UNSURE.
+7. **Names.** A company name that exists in reality was replaced; every company and person name was replaced by invented coinages and checked by web search; the namesake case (d1) is written in Arabic script, and designated and clean persons are drawn from mixed backgrounds.
+8. **Frontend:** the toggle assesses the recorded case on chain; fallbacks are labelled.
+9. **Science:** frozen and hashed pairs and prompt; Jaro-Winkler with an abstain band and transliteration as the headline baseline; per-category Wilson intervals and no-consensus rates.
+
+Optional items also applied: levels recomputed from the payee after every read (order-independence); listing requires the `Registration number:` field; a validator accepts a leader's NONE when its own result is NONE. Not applied (stated in section 15): pseudo-holders for undisclosed capital, judging the appeal bond on the appealed node, appeals from BLOCKED.
