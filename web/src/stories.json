@@ -181,7 +181,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   }
   },
   "f2": {
    "key": "f2",
@@ -433,7 +438,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   }
   },
   "f3": {
    "key": "f3",
@@ -632,7 +642,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   }
   },
   "f4": {
    "key": "f4",
@@ -938,7 +953,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   }
   },
   "f5": {
    "key": "f5",
@@ -1190,7 +1210,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   }
   },
   "r1": {
    "key": "r1",
@@ -1416,7 +1441,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   }
   },
   "r2": {
    "key": "r2",
@@ -1537,7 +1567,12 @@
      "release_to": "PAYER"
     }
    ],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "CLEAR"
+   }
   },
   "r3": {
    "key": "r3",
@@ -1714,7 +1749,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "CLEAR",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   }
   },
   "e1": {
    "key": "e1",
@@ -1966,7 +2006,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   }
   },
   "t1": {
    "key": "t1",
@@ -2151,6 +2196,11 @@
       }
      }
     }
+   },
+   "expect_final": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
    }
   },
   "d1": {
@@ -2263,7 +2313,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   }
   },
   "a1": {
    "key": "a1",
@@ -2489,7 +2544,12 @@
     }
    },
    "after": [],
-   "expect_after": ""
+   "expect_after": "",
+   "expect_final": {
+    "US": "BLOCKED",
+    "EU": "BLOCKED",
+    "UK": "BLOCKED"
+   }
   },
   "g1": {
    "key": "g1",
@@ -2766,7 +2826,12 @@
      }
     }
    },
-   "members_url": "https://brilliantnodes.github.io/fifty-percent/registry/C-220001-members.html"
+   "members_url": "https://brilliantnodes.github.io/fifty-percent/registry/C-220001-members.html",
+   "expect_final": {
+    "US": "CLEAR",
+    "EU": "CLEAR",
+    "UK": "CLEAR"
+   }
   }
  },
  "edition": "2026-12-01",

@@ -59,6 +59,9 @@ def story(key):
         out["members_url"] = f"{BASE}/registry/{s['payee']}-members.html"
     if key == "t1":
         out["graphs_after"] = {r: st.ref_graph(s, r, st.EDITION2) for r in ("US", "EU", "UK")}
+    from rules_ref import outcome  # noqa: E402
+    # the outcome the recorded case should show at the end (after a review or a rescreen), per regime
+    out["expect_final"] = {r: outcome(r, out["graphs_after"][r]) for r in ("US", "EU", "UK")} if "graphs_after" in out else dict(s["expect"])
     return out
 
 

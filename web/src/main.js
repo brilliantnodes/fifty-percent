@@ -188,7 +188,7 @@ async function setRegime(r) {
   catch (e) { try { a = await assess(s.graphs[r], r); } catch { live = false; a = { result: s.expect[r], status: {}, path: [], regime: r, rule: "", unknown: [] }; } }
   if (cur.key !== key || cur.regime !== r || cur.replaying) return;
   $("verdict").className = `verdict ${a.result}`; $("verdict").textContent = a.result;
-  const exp = s.expect[r];
+  const exp = rec && a.how === "case" && s.expect_final ? s.expect_final[r] : s.expect[r];
   paint(cur.view, a.status || {}, null);
   const pl = $("path"); pl.replaceChildren();
   const lines = pathLines(a, s);
