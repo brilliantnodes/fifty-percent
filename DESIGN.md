@@ -1,6 +1,6 @@
 # Fifty Percent: an escrow that will not pay a company owned by sanctioned persons
 
-Brilliant Nodes · design note v2 (after the independent design review; changes listed in section 18) · 5 December 2026 · GenLayer Intelligent Contract (Python, GenVM)
+Brilliant Nodes · design note v3 (after the independent design review, section 18, and the final audit, section 19) · 5 December 2026 · GenLayer Intelligent Contract (Python, GenVM)
 
 Research demonstration. Every company, person, registry, sanctions list and authority in this project is fictional. Test GEN only. **Nothing here is legal or compliance advice**, and the code is not a sanctions screening tool for real payments.
 
@@ -87,7 +87,7 @@ Sums of intervals: low bounds add, and the sum is open if any part is open; high
 
 **EU.** As US (50% or more, aggregated, through owned companies), and also: a company is targeted if any targeted holder has a control flag over it (¶64(a) BOARD, ¶64(c) VOTING, ¶64(d)/(e) INFLUENCE; ¶65 presumption; SIGNIFICANT for P only). Through a controlled company, its holdings count too (Helpdesk chain example).
 
-**UK (OFSI).** A designated person is a **list entry**, not a registry record: registry records that screened SAME to the same entry (or a listed company on that entry) are one person, and their holdings add up; a seed with no entry is its own person. For each designated person X separately: the set C(X) of companies X owns or controls is the least fixed point of "the shares of X's own records plus the shares of companies already in C(X) exceed 50%, or one of them has a control flag over it". (Schedule 1 ¶9: a share is held indirectly through a chain of majority stakes; we treat ownership or control as the majority stake.) A company is targeted if it is listed or in C(X) for some X. Different designated persons are never added together. For P, persons are grouped the same way (an UNSURE record joins the person of the entry it might match), every unknown node (an unscreened record, an unread company) is added to every group, and the unknown nodes together form one more group, so two unknown 30% holders could still be one person.
+**UK (OFSI).** A designated person is a **list entry**, not a registry record: registry records that screened SAME to the same entry (or a listed company on that entry) are one person, and their holdings add up; a seed with no entry is its own person. For each designated person X separately: the set C(X) of companies X owns or controls is the least fixed point of "the shares of X's own records plus the shares of companies already in C(X) exceed 50%, or one of them has a control flag over it". (Schedule 1 ¶9: a share is held indirectly through a chain of majority stakes; we treat ownership or control as the majority stake.) A company is targeted if it is listed or in C(X) for some X. Different designated persons are never added together. For P, every unknown node (an unscreened record, an unread company) and every UNSURE record (which may match an entry other than the one stored) is added to every group, and these nodes together form one more group, so two unknown or unsure 30% holders could still be one person.
 
 What each regime does with the review's key demonstrations (all checked in tests and run live):
 
@@ -131,7 +131,7 @@ Ranges: a listed person holding "more than 25% but not more than 50%" gives (1/4
 | appeal_bond_wei | the bond for a review | 1 to amount |
 | on_indeterminate | what happens if the outcome stays INDETERMINATE | REFUND (the payer may cancel after the hold window) or HOLD (funds wait for a review or the authority) |
 | reference | the payer's payment reference (invoice) | 1–80 characters of plain text |
-| windows (minutes) | funding, walk, appeal, hold | 3 to 576,000 each |
+| windows (minutes) | funding, walk, appeal, hold | 3 to 576,000 each; hold at least appeal |
 
 The registry and list hosts are **constants in the contract** (`https://brilliantnodes.github.io/fifty-percent/...`): every URL is built by code from an id, a regime and an edition. No caller ever supplies a URL. The list edition is the contract's current edition when the case is opened (or rescreened); the payer cannot pick an old one. The payer and the payee must not be the authority.
 
@@ -184,7 +184,7 @@ open_case ──> FUNDING ──fund──> WALKING ──settle──> PAID (CL
 | `cancel(case)` | payer | write | HELD, REFUND terms, after the hold window, no review pending: refund |
 | `license(case, ref, release_to)` | authority | write | BLOCKED or HELD: release everything the case holds (the payment and any frozen bond) to PAYEE or PAYER |
 | `publish_edition(edition)` | authority | write | a strictly later edition of the lists becomes current |
-| `rescreen(case)` | anyone | write | BLOCKED or HELD, and the current edition is later than the case's: the money back to escrow (a frozen bond back to pending), the graph reset to the payee and walked again |
+| `rescreen(case)` | anyone | write | BLOCKED or HELD, and the current edition is later than the case's: the graph reset to the payee and walked again; a BLOCKED payment stays frozen unless the new walk gives CLEAR |
 | `mark_final(...)`, `remark(case)` | contract / anyone | write | finality marks (from MAC Desk) |
 | `withdraw(amount)` | anyone | write | pull payment of the caller's credit |
 | views | — | view | `get_case`, `get_terms`, `assess(case, regime)`, `assess_graph(graph_json, regime)`, `get_rules`, `list_cases`, `credit_of`, `totals` |
@@ -275,7 +275,7 @@ In HELD, before the appeal deadline, the payer or the payee may appeal one node 
 - `cancel`: HELD, terms REFUND, after the hold deadline, no review pending, by the payer: the amount back to the payer. An undetermined payment may be **rejected** (returned) because it was never found to be blocked.
 - `void`: FUNDING after the funding deadline.
 - `license(case, ref, release_to)`: the authority, in BLOCKED or HELD: everything the case holds (the payment in the vault or escrow, and any payee bond frozen with it) is credited to release_to. The authority decides where blocked property goes. State RELEASED. The licence reference is stored.
-- `publish_edition(edition)` then `rescreen(case)`: the authority publishes a strictly later edition; then anyone may rescreen a BLOCKED or HELD case. The payment goes back to escrow; a payee bond frozen in the vault goes back to pending (bonds held) and follows the bond table at the next settlement, not before; the graph is reset to the payee alone and walked again against the new edition. A new edition may also add names, so everything is screened again.
+- `publish_edition(edition)` then `rescreen(case)`: the authority publishes a strictly later edition; then anyone may rescreen a BLOCKED or HELD case; the graph is reset to the payee alone and walked again against the new edition (at least 60 minutes, whatever the terms). A new edition may also add names, so everything is screened again. **Once BLOCKED, only CLEAR or a licence releases money:** a BLOCKED payment and any frozen bond stay in the vault during the new walk, and the report is kept; a CLEAR re-settlement pays the payee and returns each frozen bond to whoever paid it; a BLOCKED or INDETERMINATE re-settlement leaves everything frozen and the case BLOCKED. A HELD case's money stays in escrow and is re-settled normally.
 
 ### 9.5 Finality
 
@@ -295,7 +295,8 @@ As MAC Desk: settlement only uses results whose transactions are finalized. Ever
 | Ranges used to hide a stake | Interval arithmetic: a range that could reach the threshold gives INDETERMINATE (funds held), never CLEAR |
 | A huge graph to exhaust the walk | Depth ≤ 4 and caps; whatever is beyond counts as possibly targeted |
 | A payment settled on a result that is later overturned | Settlement waits for finality marks |
-| The payee recovers blocked money by appealing | A payee bond on a BLOCKED review is frozen too; only a licence or a rescreen against a later edition releases funds, and a rescreen settles the bond by the table only after the new walk |
+| The payee recovers blocked money by appealing | A payee bond on a BLOCKED review is frozen too, and stays frozen with the payment |
+| Blocked money leaks out through a rescreen (final audit) | Once BLOCKED, only a CLEAR re-settlement or a licence releases money: during a rescreen the payment and frozen bonds stay in the vault, the report is kept, and a BLOCKED or INDETERMINATE re-settlement leaves the case BLOCKED (never HELD, so never cancellable); a rescreen always leaves at least 60 minutes to walk |
 | The payer licenses blocked money back to itself, or screens against an old list | The authority and the edition are fixed by the contract; the payer and the payee may not be the authority |
 | A planted instruction makes the model leave a holder out | Every registry id on the page must be a holder or named as not a holder; otherwise X_OMITTED, and the company stays unknown (fails closed) |
 | One designated person split across two registry records | UK persons are grouped by list entry, so two records matched to one entry add up (story a1) |
@@ -362,7 +363,9 @@ Clean holders (persons who are not on any list) appear in several stories so tha
 - Shares are taken to carry votes in proportion. EU ¶64(b), (f), (g), (h) and the ¶66 rebuttal, UK joint arrangements (Schedule 1 ¶3) and the "evidence of obfuscation" case are not modelled. OFAC's caution about entities controlled (but not owned) by blocked persons, and its guidance on dealing with them, are not modelled.
 - Interval arithmetic ignores the constraint that all shares add up to 100%, so it may say INDETERMINATE where a tighter analysis could decide; it never says CLEAR or BLOCKED wrongly given the facts.
 - The authority is one key fixed at deployment; in production it would be the licensing body's key or an oracle of its register. Whether an undetermined EU or UK payment may be returned (rejected) rather than frozen is an assumption of this design; under HOLD terms a held payment waits for a review or the authority.
-- The payee's receiving address is named by the payer and is not tied to the registry id on chain.
+- The payee's receiving address is named by the payer and is not tied to the registry id on chain; the payer picks the windows and the payee never accepts the terms (the contract only requires hold ≥ appeal).
+- Opening a case costs only the transaction fee; a production deployment would charge a fee or cap open cases per address against spam.
+- The page's `?contract=<address>` parameter points it at another FiftyPercent contract; it is for testing and reads only.
 - Holders without a registry id (for example "widely held, no other holder above 5%") are not modelled as unknown pseudo-holders; many small hidden designated holdings could add up under the US and EU rules.
 - The appeal bond is judged on the outcome of the whole case after the review, not on the node appealed; a BLOCKED case cannot be appealed (its route is the authority).
 - Depth 4 and 12 companies per case; whatever lies beyond counts as possibly targeted.
@@ -388,7 +391,7 @@ The review found the legal sources and most rules correct and asked for these ch
 1. **UK persons are list entries.** The UK rule grouped holdings by registry record, so one designated person registered twice (30% + 30%) gave CLEAR. Seeds are now grouped by the list entry they matched; unknown nodes join every group and form one more group. New story a1.
 2. **Dominant, not significant, influence.** INFLUENCE now means dominant influence or control (EU ¶64(d)/(e); UK Schedule 1 ¶9(2)(d)). A new SIGNIFICANT flag (persons-with-significant-control wording) counts as possible control only.
 3. **The authority and the edition are not the payer's.** The authority is fixed in the constructor; the contract holds the current edition, advanced only by the authority (`publish_edition`); `rescreen(case)` replaces the per-case `delist`.
-4. **Frozen bonds are not released early.** A rescreen puts a frozen payee bond back to pending; it follows the bond table at the next settlement. A licence releases everything the case holds to release_to (documented and tested).
+4. **Frozen bonds are not released early.** (Superseded by the final audit, section 19: a frozen bond now stays in the vault through a rescreen.) A licence releases everything the case holds to release_to (documented and tested).
 5. **Omissions fail closed** (`not_holders`, X_OMITTED).
 6. **Screening tie-breaks:** SAME beats UNSURE, then the lowest entry id; a year-only agreement is UNSURE.
 7. **Names.** A company name that exists in reality was replaced; every company and person name was replaced by invented coinages and checked by web search; the namesake case (d1) is written in Arabic script, and designated and clean persons are drawn from mixed backgrounds.
@@ -396,3 +399,11 @@ The review found the legal sources and most rules correct and asked for these ch
 9. **Science:** frozen and hashed pairs and prompt; Jaro-Winkler with an abstain band and transliteration as the headline baseline; per-category Wilson intervals and no-consensus rates.
 
 Optional items also applied: levels recomputed from the payee after every read (order-independence); listing requires the `Registration number:` field; a validator accepts a leader's NONE when its own result is NONE. Not applied (stated in section 15): pseudo-holders for undisclosed capital, judging the appeal bond on the appealed node, appeals from BLOCKED.
+
+## 19. Changes after the independent final audit (5 December 2026)
+
+1. **Critical: a blocked payment could be refunded without a licence.** A rescreen used to move a BLOCKED payment back to escrow; if nobody walked, the re-settlement was INDETERMINATE, the case went HELD, and after the hold window the payer could cancel and take the money (and the payee's frozen bond). Now, once BLOCKED, only a CLEAR re-settlement or a licence releases money: the payment and frozen bonds stay in the vault through a rescreen, the report is kept, a BLOCKED or INDETERMINATE re-settlement leaves the case BLOCKED, and a rescreen always leaves at least 60 minutes to walk. The audit's proof of concept is a test; four mutants guard it.
+2. **UK possible set under-counted UNSURE records.** An UNSURE record stores one candidate entry but may match another; for the possible set it is now treated like an unknown node (added to every person's group). Mirrored in `tools/rules_ref.py`; test and mutant.
+3. Smaller items: the strongest baseline variant is in the README table; terms require hold ≥ appeal; the model may write whole numbers as JSON numbers; the page refreshes every 90 s and only while visible (Studio's rate limit); limits state the open-case spam and `?contract=` notes; "What is new" credits HarrisonJL's gates that already pay only on a clear check.
+
+Because the contract changed, the try contract was redeployed and all 13 stories were run again on Studio (runs m3 and m4); runs m1 and m2 stay in the repository, labelled as superseded.

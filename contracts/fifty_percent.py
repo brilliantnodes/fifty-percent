@@ -80,6 +80,7 @@ MAX_COMPANIES = 12
 MAX_PERSONS = 16
 MAX_HOLDERS = 12
 MAX_APPEALS = 3
+RESCREEN_MIN_WALK = 60  # minutes: a rescreen always leaves at least this long to walk
 MAX_WEI = 10**30
 MAX_SHARES = 10**15
 MAX_DECIMALS = 4
@@ -254,6 +255,8 @@ def _qparse(s) -> tuple:
 
 def _dec(text):
     """A plain decimal ('50', '49.99', '4,999', '10,000') to an exact fraction, or None."""
+    if isinstance(text, int) and not isinstance(text, bool) and text >= 0:
+        text = str(text)  # the model may write a whole number as a JSON number
     if not isinstance(text, str):
         return None
     s = text.strip().replace(",", "")
@@ -859,7 +862,7 @@ def _groups(g: dict, seeds: set) -> dict:
     with no entry is its own person."""
     out = {}
     for k in sorted(seeds):
-        if g[k]["status"] == "UNKNOWN":
+        if g[k]["status"] in ("UNKNOWN", "UNSURE"):
             continue
         key = g[k]["entry"] or k
         out.setdefault(key, set()).add(k)
@@ -880,10 +883,11 @@ def _targeted(regime: str, g: dict, definite: bool) -> tuple:
         s, w = _closure(regime, g, seeds, definite, set(), regime == "EU")
         why.update(w)
         return s, why
-    # UK: one designated person at a time; never add different persons' holdings. For P, every unknown node may belong to any
-    # designated person (it is added to every group), and the unknown nodes together may be one more person.
+    # UK: one designated person at a time; never add different persons' holdings. For P, every unknown node and every UNSURE record
+    # (which may match an entry other than the one stored) may belong to any designated person: it is added to every group, and the
+    # unknown and unsure nodes together may be one more person.
     out = set(seeds)
-    unknown = {k for k in seeds if g[k]["status"] == "UNKNOWN"}
+    unknown = {k for k in seeds if g[k]["status"] in ("UNKNOWN", "UNSURE")}
     groups = _groups(g, seeds)
     if unknown:
         groups["?"] = set()
@@ -1013,6 +1017,8 @@ def _terms_problem(raw, payer: str, authority: str) -> tuple:
         if v is None:
             return f"windows.{k} must be {MIN_WINDOW} to {MAX_WINDOW} minutes", None
         out["windows"][k] = v
+    if out["windows"]["hold"] < out["windows"]["appeal"]:
+        return "windows.hold must be at least windows.appeal (the payer may not cancel while an appeal is still possible)", None
     return "", out
 
 
@@ -1181,7 +1187,7 @@ class FiftyPercent(gl.Contract):
              "edition": self.edition, "opened_at": now, "funding_until": now + t["windows"]["funding"] * 60, "funded_at": 0,
              "walk_until": 0, "nodes": {t["payee_id"]: _new_node("C", 0, "PENDING", "")}, "order": [t["payee_id"]], "outcome": None,
              "settled_at": 0, "appeal_until": 0, "hold_until": 0, "appeals": [], "report": None, "licence": None,
-             "vault": "0", "frozen_bonds": [], "rescreens": [], "history": [], "ended_at": 0, "ended_by": "", "ended_how": ""}
+             "vault": "0", "frozen": False, "frozen_bonds": [], "rescreens": [], "history": [], "ended_at": 0, "ended_by": "", "ended_how": ""}
         self.case_terms[str(i)] = _canonical(t)
         self._save(i, d)
         self.case_count = u256(i + 1)
@@ -1335,6 +1341,8 @@ class FiftyPercent(gl.Contract):
         todo = self._walkable(d)
         if result == "INDETERMINATE" and todo and now < d["walk_until"]:
             raise gl.vm.UserError(f"still to read or screen: {', '.join(todo[:4])} (until {_fmt(d['walk_until'])} UTC)")
+        if d.get("frozen"):
+            return self._settle_frozen(case, d, t, a, now)
         moves = self._settle_appeals(d, result)
         self.escrow_wei = u256(int(self.escrow_wei) - (amount if result != "INDETERMINATE" else 0))
         if result == "CLEAR":
@@ -1345,9 +1353,7 @@ class FiftyPercent(gl.Contract):
             self.vault_wei = u256(int(self.vault_wei) + amount)
             d["vault"] = _s(int(d["vault"]) + amount)
             d["state"] = "BLOCKED"
-            d["report"] = {"payee_id": d["order"][0], "payee": d["payee"], "amount_wei": _s(amount), "regime": d["regime"], "edition": d["edition"],
-                           "reference": t["reference"], "path": a["path"], "entries": sorted({x["entry"] for x in a["path"] if x["entry"]}),
-                           "rule": RULE_TEXT[d["regime"]], "at": now, "at_utc": _fmt(now)}
+            d["report"] = self._report(d, t, a, now)
             moves.append({"what": "payment", "to": "vault", "wei": _s(amount)})
         else:
             d["state"] = "HELD"
@@ -1362,6 +1368,39 @@ class FiftyPercent(gl.Contract):
         if result == "INDETERMINATE":
             out["unknown"], out["appeal_until"], out["hold_until"] = a["unknown"], _fmt(d["appeal_until"]), _fmt(d["hold_until"])
         return out
+
+    def _report(self, d: dict, t: dict, a: dict, now: int) -> dict:
+        return {"payee_id": d["order"][0], "payee": d["payee"], "amount_wei": t["amount_wei"], "regime": d["regime"], "edition": d["edition"],
+                "reference": t["reference"], "path": a["path"], "entries": sorted({x["entry"] for x in a["path"] if x["entry"]}),
+                "rule": RULE_TEXT[d["regime"]], "at": now, "at_utc": _fmt(now)}
+
+    def _settle_frozen(self, case: int, d: dict, t: dict, a: dict, now: int) -> dict:
+        """The re-settlement of a payment that was BLOCKED before a rescreen: CLEAR releases it (the payment to the payee, each frozen
+        bond to whoever paid it); BLOCKED or INDETERMINATE leaves everything in the vault, and the case BLOCKED with a report."""
+        result, amount, moves = a["result"], int(t["amount_wei"]), []
+        if result == "CLEAR":
+            bonds = list(d["frozen_bonds"])
+            self._release(d)
+            self._credit(d["payee"], amount)
+            moves.append({"what": "payment", "to": "payee", "wei": _s(amount)})
+            for b in bonds:
+                self._credit(b["by"], int(b["wei"]))
+                moves.append({"what": "appeal bond", "to": "payee" if b["by"] == d["payee"] else "payer", "wei": b["wei"]})
+                for ap in d["appeals"]:
+                    if ap["j"] == b["j"]:
+                        ap["bond_to"], ap["outcome"] = ap["by_role"], "CLEAR"
+            d["frozen"] = False
+            d["state"], d["ended_at"], d["ended_by"], d["ended_how"] = "PAID", now, self._me(), "clear after a rescreen"
+        else:
+            d["state"] = "BLOCKED"
+            if result == "BLOCKED":
+                d["report"] = self._report(d, t, a, now)
+            moves.append({"what": "payment", "to": "vault (stays frozen)", "wei": d["vault"]})
+        d["outcome"] = {"result": result, "path": a["path"], "unknown": a["unknown"], "at": now}
+        d["settled_at"] = now
+        d["history"].append({"result": result, "at": now, "edition": d["edition"], "frozen": True})
+        self._save(case, d)
+        return {"ok": True, "case": case, "result": result, "state": d["state"], "moves": moves}
 
     # ---- held cases: appeal, review, cancel
 
@@ -1485,6 +1524,7 @@ class FiftyPercent(gl.Contract):
             raise gl.vm.UserError("licence reference: " + prob)
         if d["state"] == "BLOCKED":
             amount = self._release(d)
+            d["frozen"] = False
         else:
             amount = int(t["amount_wei"])
             self.escrow_wei = u256(int(self.escrow_wei) - amount)
@@ -1513,7 +1553,8 @@ class FiftyPercent(gl.Contract):
     @gl.public.write
     def rescreen(self, case: int) -> dict:
         """A BLOCKED or HELD case is walked again, from the payee, against the authority's later edition of the lists. Anyone.
-        The payment goes back into escrow until the new settlement; a frozen appeal bond waits with it and follows the table then."""
+        A BLOCKED payment stays in the vault (and any frozen bond with it) during the new walk: only a CLEAR re-settlement or a licence
+        releases it; a BLOCKED or INDETERMINATE re-settlement leaves it frozen, with its report."""
         now = self._tick()
         d, t = self._case(case)
         if d["state"] not in ("BLOCKED", "HELD"):
@@ -1521,18 +1562,11 @@ class FiftyPercent(gl.Contract):
         if self.edition <= d["edition"]:
             raise gl.vm.UserError(f"no later edition: the case was screened against {d['edition']}, the current edition")
         if d["state"] == "BLOCKED":
-            frozen = {b["j"]: int(b["wei"]) for b in d["frozen_bonds"]}
-            self._release(d)
-            amount = int(t["amount_wei"])
-            self.escrow_wei = u256(int(self.escrow_wei) + amount)
-            for a in d["appeals"]:
-                if a["j"] in frozen:
-                    a["state"], a["outcome"], a["bond_to"] = "REVIEWED", "", ""  # pending again: settled by the table at the next settlement
-                    self.bonds_held_wei = u256(int(self.bonds_held_wei) + frozen[a["j"]])
+            d["frozen"] = True  # the money and any frozen bond stay in the vault; only a CLEAR re-settlement or a licence releases them
         d["rescreens"].append({"from": d["edition"], "to": self.edition, "at": now, "was": d["state"]})
         payee = d["order"][0]
         d["edition"], d["nodes"], d["order"] = self.edition, {payee: _new_node("C", 0, "PENDING", "")}, [payee]
-        d["state"], d["walk_until"], d["outcome"], d["report"] = "WALKING", now + t["windows"]["walk"] * 60, None, None
+        d["state"], d["walk_until"], d["outcome"] = "WALKING", now + max(t["windows"]["walk"], RESCREEN_MIN_WALK) * 60, None  # a blocked case keeps its report
         self._save(case, d)
         return {"ok": True, "case": case, "state": "WALKING", "edition": d["edition"], "walk_until": _fmt(d["walk_until"])}
 
@@ -1670,7 +1704,8 @@ class FiftyPercent(gl.Contract):
             "consensus": "exact equality of the canonical result (holdings or verdict); one non-deterministic call per transaction",
             "money": "CLEAR: amount to the payee; BLOCKED: amount to the vault with a report; INDETERMINATE: held, bonded review, cancel after the hold "
                      "window if the terms say REFUND; licence (the authority): everything the case holds to the payee or the payer; a later edition "
-                     "published by the authority: rescreen walks the case again, the money back in escrow until the new settlement",
+                     "published by the authority: rescreen walks the case again; a payment that was BLOCKED stays in the vault unless the new walk "
+                     "gives CLEAR (an INDETERMINATE re-settlement leaves it BLOCKED); once BLOCKED, only CLEAR or a licence releases money",
             "authority": "fixed at deployment; it alone records licences and publishes list editions; cases screen against the edition current when "
                          "they are opened (or rescreened)",
             "appeal_bond": "CLEAR: back to the appellant; BLOCKED: payee's bond to the vault, payer's back; INDETERMINATE: payee's bond to the payer, payer's back; lapsed: back",

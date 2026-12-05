@@ -102,9 +102,9 @@ def targeted(regime, graph, definite):
         seeds = {k for k, v in nodes.items() if v["status"] in ("SAME", "UNSURE", "LISTED", "UNKNOWN")}
     if regime in ("US", "EU"):
         return _spread(regime, nodes, edges, seeds, definite, control=(regime == "EU"))
-    # UK: a designated person is a list entry; registry records matching one entry are one person. Unknown nodes may be anyone's,
-    # and together may be one more person.
-    unknown = {k for k in seeds if nodes[k]["status"] == "UNKNOWN"}
+    # UK: a designated person is a list entry; registry records matching one entry are one person. Unknown nodes and UNSURE records
+    # may be anyone's, and together may be one more person.
+    unknown = {k for k in seeds if nodes[k]["status"] in ("UNKNOWN", "UNSURE")}  # an UNSURE record may match any entry
     persons = {}
     for k in seeds - unknown:
         persons.setdefault(nodes[k].get("entry") or k, set()).add(k)

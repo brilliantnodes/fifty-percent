@@ -502,9 +502,10 @@ def test_a_later_edition_and_a_rescreen_pay_a_delisted_payee(env):
     out = call(e, "rescreen", 0)  # anyone
     assert out["state"] == "WALKING" and out["edition"] == ED2
     d = case(e)
-    assert d["order"] == [PAYEE] and list(d["nodes"]) == [PAYEE] and d["report"] is None and d["rescreens"][0]["from"] == ED
+    assert d["order"] == [PAYEE] and list(d["nodes"]) == [PAYEE] and d["rescreens"][0]["from"] == ED
     t = e.c.totals()
-    assert int(t["vault"]) == 0 and int(t["escrow"]) == AMOUNT
+    assert int(t["vault"]) == AMOUNT and int(t["escrow"]) == 0  # the money stays frozen during the new walk
+    assert d["report"] is not None and d["frozen"] is True
     e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "DIFFERENT")
     walk(e)
     out = settle(e)
@@ -556,12 +557,12 @@ def test_a_rescreen_holds_a_frozen_bond_until_the_next_settlement(env):
     call(e, "publish_edition", ED2, who="authority")
     call(e, "rescreen", 0)
     t = e.c.totals()
-    assert credit(e, "payee") == 0 and int(t["vault"]) == 0 and int(t["bonds_held"]) == BOND and int(t["escrow"]) == AMOUNT  # not released early
+    assert credit(e, "payee") == 0 and int(t["vault"]) == AMOUNT + BOND and int(t["bonds_held"]) == 0 and int(t["escrow"]) == 0  # not released early
     e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "DIFFERENT")
     walk(e)
     out = settle(e)
     assert out["result"] == "CLEAR" and {"what": "appeal bond", "to": "payee", "wei": str(BOND)} in out["moves"], out
-    assert credit(e, "payee") == AMOUNT + BOND and int(e.c.totals()["bonds_held"]) == 0
+    assert credit(e, "payee") == AMOUNT + BOND and int(e.c.totals()["vault"]) == 0
 
 
 def test_a_rescreen_that_blocks_again_freezes_the_bond_again(env):
@@ -616,3 +617,63 @@ def test_views(env):
         e.c.get_case(5)
     t = e.c.totals()
     assert t["cases"] == 2 and t["adds_up"] is True
+
+
+# ------------------------------------------------------------------ once BLOCKED, only CLEAR or a licence releases money (final audit)
+
+
+def test_a_rescreen_nobody_walks_cannot_refund_a_blocked_payment(env):
+    """The audit's proof of concept: BLOCKED, any later edition, rescreen, nobody walks, settle after the walk window, cancel."""
+    e = env
+    blocked(e)
+    report = case(e)["report"]
+    call(e, "publish_edition", ED2, who="authority")
+    out = call(e, "rescreen", 0, who="payer")
+    assert case(e)["walk_until"] - e.now >= 60 * 60  # a contract minimum, whatever the terms
+    out = settle(e, when=case(e)["walk_until"], who="payer")
+    assert out["result"] == "INDETERMINATE" and out["state"] == "BLOCKED", out
+    d = case(e)
+    assert d["report"] == report and int(e.c.totals()["vault"]) == AMOUNT and credit(e, "payer") == 0
+    with e.vm.expect_revert("only a HELD case can be cancelled"):
+        call(e, "cancel", 0, who="payer", when=e.now + WIN["hold"] * 60 + 1)
+    r = call(e, "appeal", 0, PAYEE, who="payee", value=BOND)
+    assert r["ok"] is False and "only a HELD case" in r["error"]
+    out = call(e, "license", 0, "DEMO-LIC-9", "PAYEE", who="authority")  # the licence still works
+    assert credit(e, "payee") == AMOUNT + BOND  # the payment, and the refused appeal's bond credited back
+
+
+def test_under_hold_terms_the_report_survives_a_rescreen(env):
+    e = env
+    blocked(e, on_indeterminate="HOLD")
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    assert case(e)["report"]["path"][0]["node"] == PAYEE
+    settle(e, when=case(e)["walk_until"])
+    assert case(e)["state"] == "BLOCKED" and case(e)["report"] is not None
+
+
+def test_an_indeterminate_rescreen_refreezes_a_frozen_bond(env):
+    e = env
+    w = held_by_unsure(e)
+    w.person(P1, "UNSURE", entry="US-1000", review="SAME")
+    appeal(e, P1)
+    w.install(e.vm)
+    call(e, "review", 0)
+    deliver(e)
+    settle(e)
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    e.world = World("US", ED2).company(PAYEE, (P1, "percent", "60", ())).person(P1, "UNSURE")
+    walk(e)
+    out = settle(e)
+    assert out["result"] == "INDETERMINATE" and out["state"] == "BLOCKED"
+    assert int(e.c.totals()["vault"]) == AMOUNT + BOND and credit(e, "payee") == 0 and credit(e, "payer") == 0
+
+
+def test_a_held_case_rescreened_stays_in_escrow(env):
+    e = env
+    held_by_unsure(e)
+    call(e, "publish_edition", ED2, who="authority")
+    call(e, "rescreen", 0)
+    t = e.c.totals()
+    assert int(t["escrow"]) == AMOUNT and int(t["vault"]) == 0 and case(e)["frozen"] is False

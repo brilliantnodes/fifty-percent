@@ -1,6 +1,6 @@
 # Fifty Percent
 
-**An escrow that will not pay a company owned by sanctioned persons, under the sanctions rule you choose, and that freezes such a payment instead of refunding it.** A GenLayer Intelligent Contract by Brilliant Nodes.
+**An escrow that will not pay a company owned by sanctioned persons, under the sanctions rule you choose, and that freezes such a payment instead of refunding it. Once frozen, only a clear re-screening or a licence releases it.** A GenLayer Intelligent Contract by Brilliant Nodes.
 
 Live page: https://brilliantnodes.github.io/fifty-percent/ · Design note: [DESIGN.md](DESIGN.md) · Reviews: [REVIEWS.md](REVIEWS.md)
 
@@ -31,7 +31,7 @@ One contract holds many payments. For each:
 2. **Validators read the registry.** For each company in the ownership chain, every validator renders the company's registry page and the regime's sanctions list (URLs built by code from ids). Code checks the pages and whether the company is itself listed. The validator's model copies the holders and their shares as printed: an exact percentage, share counts, or a range such as "more than 25% but not more than 50%", and any control rights. Code turns every figure into an exact fraction, checks that every id and figure appears on the page, and requires every other id on the page to be accounted for. The validators must agree on the canonical result exactly.
 3. **Validators screen the people.** Every validator compares the person's registry record with the list and answers SAME, DIFFERENT or UNSURE, across Cyrillic, Arabic and Latin scripts, aliases, word order and dates of birth. Only the verdict and the list entry id are stored.
 4. **Code applies the law.** Plain Python computes two least fixed points over the graph with exact interval arithmetic: what is definitely owned or controlled by listed persons, and what possibly is. Definitely: **BLOCKED**. Not even possibly: **CLEAR**. Otherwise: **INDETERMINATE**.
-5. **Money follows, in a separate deterministic step.** CLEAR pays the payee. BLOCKED moves the money to a frozen vault inside the contract, with a report of the ownership path, as the law requires: it is not refunded. INDETERMINATE holds it: the payer or payee may post a bond for a review against the fuller source (the full share register, or the full list entry), and the terms decide whether the payer may take it back after a hold window. The authority may release a payment by licence, or publish a later list edition, after which anyone may have the payment screened again.
+5. **Money follows, in a separate deterministic step.** CLEAR pays the payee. BLOCKED moves the money to a frozen vault inside the contract, with a report of the ownership path, as the law requires: it is not refunded. INDETERMINATE holds it: the payer or payee may post a bond for a review against the fuller source (the full share register, or the full list entry), and the terms decide whether the payer may take it back after a hold window. The authority may release a payment by licence, or publish a later list edition, after which anyone may have the payment screened again. Once a payment is BLOCKED, only a CLEAR re-screening or a licence releases it: during and after a re-screening it stays in the vault unless the new walk finds it clear.
 
 The same stored graph can be assessed under the other two regimes (`assess(case, regime)`), so the page's US / EU / UK toggle shows what each rule does with the same facts. Only the payment's own regime moves its money.
 
@@ -40,6 +40,8 @@ The same stored graph can be assessed under the other two regimes (`assess(case,
 Two judgment calls decide where the money goes: what a registry page says about who owns what, and whether a Cyrillic or Arabic name on a registry record is the same person as a Latin entry on a sanctions list. They need many independent readers who must agree before money moves. The legal test itself must be exact and visible. Here the validators judge, the code decides, and the contract holds the money. Story a1 shows why the judgment matters legally: one designated person registered twice (in Latin and in Cyrillic script) with 30% each is blocked under the UK rule only if the validators see that both records are the same listed person.
 
 ## What is new
+
+Escrows that pay only after a clear sanctions check already exist on GenLayer (HarrisonJL's CounterpartyGate and OnboardingGate, on the US list's names). What is new here is the ownership chain and the regimes:
 
 - Ownership-chain sanctions enforcement (the 50% rule and its EU and UK counterparts) inside the escrow that holds the money, switchable by regime.
 - Exact arithmetic with ranges and unknowns: a range that could reach the threshold holds the money; it never pays it.
@@ -88,16 +90,17 @@ The page's story explorer replays each recorded run step by step and, for the to
 
 ## Identity matching: validators against a fuzzy baseline
 
-Sixty synthetic, fictional pairs (a registry record against a list entry) in ten categories, labelled by the screening rules the prompt states, frozen and hashed before probing (`examples/name-pairs.json`, `examples/eval-freeze.json`). Each pair was one transaction on GenLayer Studio through `contracts/probe_identity.py`, which is built from Fifty Percent's own screening prompt, verdict rules and consensus function (`tools/probe_names.py`; record `examples/name-eval-studio-s1.json`). The baseline is Jaro-Winkler on normalised names with a two-threshold abstain band; the headline variant also transliterates Cyrillic and Arabic (`tools/eval_names.py`; all variants in `examples/name-eval.json`). This measures **rule-following on synthetic records, not real-world screening accuracy**.
+Sixty synthetic, fictional pairs (a registry record against a list entry) in ten categories, labelled by the screening rules the prompt states, frozen and hashed before probing (`examples/name-pairs.json`, `examples/eval-freeze.json`). Each pair was one transaction on GenLayer Studio through `contracts/probe_identity.py`, which is built from Fifty Percent's own screening prompt, verdict rules and consensus function (`tools/probe_names.py`; record `examples/name-eval-studio-s1.json`). The baseline is Jaro-Winkler on normalised names; the headline variant (fixed before the probe) uses a two-threshold abstain band and transliterates Cyrillic and Arabic; the strongest variant, a single threshold at 0.88, is shown too (`tools/eval_names.py`; all variants in `examples/name-eval.json`). This measures **rule-following on synthetic records, not real-world screening accuracy**.
 
 | Method | Exact (3-way) | SAME precision | SAME recall | False SAME | No consensus |
 |---|---|---|---|---|---|
 | GenLayer Studio validators | 59/60 (98%; 95% CI 91–100%) | 30/30 | 30/30 | 0/30 | 0/60 |
 | Jaro-Winkler + transliteration, band 0.80–0.92 (headline baseline) | 39/60 (65%; 52–76%) | 20/26 | 20/30 | 6/30 | — |
 | Jaro-Winkler + transliteration, band 0.85–0.95 | 41/60 (68%; 56–79%) | 20/22 | 20/30 | 2/30 | — |
+| Jaro-Winkler + transliteration, single threshold 0.88 (no abstain band; the strongest baseline) | 45/60 (75%; 63–84%) | 26/34 | 26/30 | 8/30 | — |
 | Jaro-Winkler without transliteration, band 0.80–0.92 | 31/60 (52%; 39–64%) | 14/20 | 14/30 | 6/30 | — |
 
-By category (exact, validators vs headline baseline): Cyrillic 11/11 vs 8/11; Arabic 9/9 vs 2/9; aliases 5/5 vs 5/5; name order 5/5 vs 5/5; initials only (UNSURE) 5/5 vs 0/5; date conflicts 6/6 vs 6/6; no date on one side 5/5 vs 5/5; year only 4/4 vs 4/4; look-alike names 5/6 vs 0/6; accents 4/4 vs 4/4. The validators' one miss called a look-alike pair (Petra Lindqvarn / Petra LINDGARVEN, same date) UNSURE instead of DIFFERENT: the cautious direction, which holds the payment rather than paying or blocking it. Across the 60 transactions 13 individual validator votes disagreed with the leader; every pair still reached consensus at the first attempt.
+Against the strongest baseline (45/60, recall 26/30, 8 false SAME out of 30) the validators' 59/60 with no false SAME still holds; the gain comes from the Arabic and Cyrillic records, initials and look-alike names, where string similarity cannot apply the rules. By category (exact, validators vs headline baseline): Cyrillic 11/11 vs 8/11; Arabic 9/9 vs 2/9; aliases 5/5 vs 5/5; name order 5/5 vs 5/5; initials only (UNSURE) 5/5 vs 0/5; date conflicts 6/6 vs 6/6; no date on one side 5/5 vs 5/5; year only 4/4 vs 4/4; look-alike names 5/6 vs 0/6; accents 4/4 vs 4/4. The validators' one miss called a look-alike pair (Petra Lindqvarn / Petra LINDGARVEN, same date) UNSURE instead of DIFFERENT: the cautious direction, which holds the payment rather than paying or blocking it. Across the 60 transactions 13 individual validator votes disagreed with the leader; every pair still reached consensus at the first attempt.
 
 ## Tests
 
@@ -118,7 +121,7 @@ LIVE_KEY_DIR=<dir> <venv with genlayer-py 0.19.2>/bin/python tools/live.py m1   
 
 ## Limits
 
-Research demo, not compliance advice; fictional pages; test GEN. Real registries often disclose only holdings above 25%, and holders without a registry id are not modelled. Companies are matched to lists by registration number; persons by judgment. Shares are taken to carry votes in proportion. EU ¶64(b), (f)–(h), the ¶66 rebuttal, UK joint arrangements and "evidence of obfuscation" are not modelled; nor is OFAC's caution about entities controlled but not owned by blocked persons. Interval arithmetic may say INDETERMINATE where a tighter analysis could decide, never CLEAR or BLOCKED wrongly given the facts. The authority is one fixed key. Depth 4 and 12 companies per payment; anything beyond counts as possibly targeted. See DESIGN.md section 15.
+Research demo, not compliance advice; fictional pages; test GEN. Real registries often disclose only holdings above 25%, and holders without a registry id are not modelled. Companies are matched to lists by registration number; persons by judgment. Shares are taken to carry votes in proportion. EU ¶64(b), (f)–(h), the ¶66 rebuttal, UK joint arrangements and "evidence of obfuscation" are not modelled; nor is OFAC's caution about entities controlled but not owned by blocked persons. Interval arithmetic may say INDETERMINATE where a tighter analysis could decide, never CLEAR or BLOCKED wrongly given the facts. The authority is one fixed key. The payer picks the windows (the contract only requires hold ≥ appeal) and the payee never accepts the terms. Opening a case costs only the fee; production would add a fee or a cap against spam. The page's `?contract=` parameter points it at another contract (reads only; for testing). Depth 4 and 12 companies per payment; anything beyond counts as possibly targeted. See DESIGN.md section 15.
 
 ## Prior art and credits
 

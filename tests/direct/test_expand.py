@@ -496,3 +496,20 @@ def test_a_level_drop_reaches_the_holders_of_the_holder(env):
     expand(e, side, world=w)  # ids[3] is now at level 2, so ids[4] is at level 3 and readable
     d = case(e)
     assert d["nodes"][ids[3]]["level"] == 2 and d["nodes"][ids[4]]["level"] == 3 and d["nodes"][ids[4]]["state"] == "PENDING"
+
+
+def test_whole_numbers_may_come_as_json_numbers(env):
+    e = env
+    live(e)
+    w = World().company(PAYEE, (P1, "shares", ("2,500", "10,000"), ()), (P2, "percent", "50", ()),
+                        answer={"holders": [{"id": P1, "basis": "shares", "shares": 2500, "total": 10000, "control": []},
+                                            {"id": P2, "basis": "percent", "value": 50, "control": []}]})
+    out = one(e, w)
+    assert out["kind"] == "HOLDERS" and [h["lo"] for h in out["holders"]] == ["1/4", "1/2"], out
+
+
+
+def test_a_boolean_is_not_a_number(mod):
+    page = company_page(PAYEE, "Payee", ["P-500001: holds 1% of the shares"])
+    assert mod._holders({"holders": [{"id": "P-500001", "basis": "percent", "value": True, "control": []}]}, page, PAYEE)[0] == "X_JUDGMENT"
+    assert mod._holders({"holders": [{"id": "P-500001", "basis": "percent", "value": 1, "control": []}]}, page, PAYEE)[0] == ""

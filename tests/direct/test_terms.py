@@ -108,6 +108,7 @@ def test_constructor_refusals(direct_vm, direct_deploy, auth, edition, msg):
     ({**WIN, "funding": True}, "windows.funding must be"),
     ({**WIN, "appeal": "20"}, "windows.appeal must be"),
     ([10, 60, 20, 30], "windows must give"),
+    ({**WIN, "appeal": 40, "hold": 30}, "windows.hold must be at least windows.appeal"),
 ])
 def test_window_refusals(env, windows, msg):
     refused(env, T(env, windows=windows), msg)

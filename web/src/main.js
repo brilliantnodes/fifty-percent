@@ -585,4 +585,5 @@ for (const role of Object.keys(roles)) if (store.get(`fiftypercent.temp.${role}`
   loadRuns();
   refreshAll();
 })();
-setInterval(() => { if (!busy) refreshAll(); }, 30000);
+// Studio limits requests per hour: refresh every 90 s, and only while the tab is visible.
+setInterval(() => { if (!busy && document.visibilityState === "visible") refreshAll(); }, 90000);

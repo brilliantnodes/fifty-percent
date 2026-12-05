@@ -221,8 +221,14 @@ def test_uk_two_unknown_companies_could_be_one_person(env):
     check(env, graph(T, {T: [exact(A, "30"), exact(B, "30")]}, {}, unknown=[A, B]), "INDETERMINATE", "INDETERMINATE", "INDETERMINATE")
 
 
-def test_uk_two_unsure_persons_are_still_two_persons(env):
-    check(env, graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: "UNSURE", Y: "UNSURE"}), "INDETERMINATE", "INDETERMINATE", "CLEAR")
+def test_uk_two_unsure_records_could_be_one_person(env):
+    check(env, graph(T, {T: [exact(X, "30"), exact(Y, "30")]}, {X: "UNSURE", Y: "UNSURE"}), "INDETERMINATE", "INDETERMINATE", "INDETERMINATE")
+
+
+def test_uk_an_unsure_record_may_match_another_entry_than_the_one_stored(env):
+    """The final audit's case: P1 SAME to UK-0002 holds 30%; P2 UNSURE (stored UK-0001, could be UK-0002) holds 25%: possibly 55%."""
+    g = graph(T, {T: [exact(X, "30"), exact(Y, "25")]}, {X: ("SAME", "UK-0002"), Y: ("UNSURE", "UK-0001")})
+    check(env, g, "INDETERMINATE", "INDETERMINATE", "INDETERMINATE")
 
 
 def test_unknown_company_with_control_rights(env):
