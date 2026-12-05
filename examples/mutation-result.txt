@@ -1,3 +1,5 @@
+Mutation run on the deployed contract: contracts/fifty_percent.py sha256 b0b89e51a983234f9c22aeded0f0c725af52c323faedfa75d11cfe1c96ee2fbb (commit 77b22b4, run 2026-12-05)
+
 caught    1 payee may be the payer
 caught    2 authority may be a party
 caught    3 bond above the amount allowed
