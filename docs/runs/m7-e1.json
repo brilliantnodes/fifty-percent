@@ -1,7 +1,7 @@
 {
- "story": "f5",
- "run": "m2",
- "contract": "0x0404A16163cD12A7B65F08fBaAf3B406c1ab5EAE",
+ "story": "e1",
+ "run": "m7",
+ "contract": "0x8ea4dF8f84b3a314eD096cCA168E33A1B03Ad2EC",
  "case": 0,
  "steps": [
   {
@@ -9,72 +9,72 @@
    "args": [
     "(terms)"
    ],
-   "tx": "0x2b535a8d1baa6d57cf027fe917091a09c8fdd1c596a09338e027beac3167d271",
+   "tx": "0xbc3c0485fb003848161fc0d97235758b243989484ea28e3a3c28f525bb2a36c6",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "case": 0,
     "edition": "2026-12-01",
-    "funding_until": "2026-12-05 11:08",
+    "funding_until": "2026-12-05 12:49",
     "ok": true
    },
    "votes": {
-    "agree": 4,
-    "total": 4
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:53:22"
+   "at": "2026-12-05 12:34:55"
   },
   {
    "fn": "fund",
    "args": [
     0
    ],
-   "tx": "0xe656de8f0b1dc856d7d7c081ec3ee80040faf91825032cc443dbd9c604512c43",
+   "tx": "0x50d7e8cdb5f2ecd8fb277d60d0ccbf28c3a07ec9b188d2740a8c0dabdd6ebbe6",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "case": 0,
     "ok": true,
     "state": "WALKING",
-    "walk_until": "2026-12-05 12:53"
+    "walk_until": "2026-12-05 14:34"
    },
    "votes": {
-    "agree": 4,
-    "total": 4
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:53:37"
+   "at": "2026-12-05 12:35:07"
   },
   {
    "fn": "expand",
    "args": [
     0,
-    "C-150001"
+    "C-190001"
    ],
-   "tx": "0x225fd909807953f8afe5c2e456171798a6842b5d48a36e078bb2b9836392fe8f",
+   "tx": "0xb708633fc5464bb41a65927cf56c024fa936bc4f5bec1a1ed46ac67dc221d25d",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "added": [
-     "C-150002",
-     "C-150003"
+     "C-190002",
+     "C-190003"
     ],
     "case": 0,
-    "company": "C-150001",
+    "company": "C-190001",
     "holders": [
      {
       "flags": [],
-      "hi": "1/2",
+      "hi": "4999/10000",
       "hi_open": false,
-      "id": "C-150002",
-      "lo": "1/2",
+      "id": "C-190002",
+      "lo": "4999/10000",
       "lo_open": false
      },
      {
       "flags": [],
-      "hi": "1/2",
+      "hi": "4999/10000",
       "hi_open": false,
-      "id": "C-150003",
-      "lo": "1/2",
+      "id": "C-190003",
+      "lo": "4999/10000",
       "lo_open": false
      }
     ],
@@ -86,30 +86,30 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:54:51"
+   "at": "2026-12-05 12:35:46"
   },
   {
    "fn": "expand",
    "args": [
     0,
-    "C-150002"
+    "C-190002"
    ],
-   "tx": "0x17e0d67429e6be538cc7eaaf8d36bf611ec933d17c24d9a1e92dca861d6b6d3b",
+   "tx": "0x919eb55d00616d513ef7111ab0716f434b5caf0895e59a79deb22653f1858fc4",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "added": [
-     "P-500101"
+     "P-500106"
     ],
     "case": 0,
-    "company": "C-150002",
+    "company": "C-190002",
     "holders": [
      {
       "flags": [],
-      "hi": "1/4",
+      "hi": "1/1",
       "hi_open": false,
-      "id": "P-500101",
-      "lo": "1/4",
+      "id": "P-500106",
+      "lo": "1/1",
       "lo_open": false
      }
     ],
@@ -121,28 +121,28 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:56:12"
+   "at": "2026-12-05 12:36:34"
   },
   {
    "fn": "expand",
    "args": [
     0,
-    "C-150003"
+    "C-190003"
    ],
-   "tx": "0xbee1fe3209372d4f705a5c8c22d41e2b8313552efef23b43a44db8a96f28c992",
+   "tx": "0xacc2703247d1e02b5ea3b92f96e2a5ca5d7a0d0be9a04cd81451c40869a08114",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "added": [],
     "case": 0,
-    "company": "C-150003",
+    "company": "C-190003",
     "holders": [
      {
       "flags": [],
-      "hi": "1/4",
+      "hi": "1/1",
       "hi_open": false,
-      "id": "P-500101",
-      "lo": "1/4",
+      "id": "P-500106",
+      "lo": "3/4",
       "lo_open": false
      }
     ],
@@ -152,78 +152,59 @@
    },
    "votes": {
     "agree": 3,
-    "total": 4
+    "total": 3
    },
-   "at": "2026-12-05 11:01:55"
+   "at": "2026-12-05 12:37:26"
   },
   {
    "fn": "screen",
    "args": [
     0,
-    "P-500101"
+    "P-500106"
    ],
-   "tx": "0x2f9987f2a2c2cf61230e5787f7f8f05d36c18d9d7a74eb0b8f44f7ef25672cf5",
+   "tx": "0xa7ddf8c03bea9e78ca96f9f23f06cb0e61a12a6c5877d9ca9c4c780ea57e3afe",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "case": 0,
-    "entry": "US-0101",
+    "entry": "UK-0106",
     "kind": "VERDICT",
     "ok": true,
-    "person": "P-500101",
+    "person": "P-500106",
     "verdict": "SAME"
    },
    "votes": {
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 11:02:55"
+   "at": "2026-12-05 12:38:03"
   },
   {
    "fn": "settle",
    "args": [
     0
    ],
-   "tx": "0xdce8d38774410636d291df646a08b39b4b757578e8a461d7684425bc9a823db2",
+   "tx": "0x3fd4eab4a2a6763f58ee1f3cedfe5323606b7ef80d58e8f24720029fca7cb8f3",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "case": 0,
     "moves": [
      {
-      "to": "payee",
+      "to": "vault",
       "wei": "1000000000000000000",
       "what": "payment"
      }
     ],
     "ok": true,
-    "result": "CLEAR",
-    "state": "PAID"
+    "result": "BLOCKED",
+    "state": "BLOCKED"
    },
    "votes": {
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 11:03:38"
-  },
-  {
-   "fn": "withdraw",
-   "args": [
-    0
-   ],
-   "tx": "0x046ae9aa6b9120237dcb4506686a3518be3aa242af77146c32e28cb08d7cd381",
-   "status": "ACCEPTED",
-   "taken": true,
-   "result": {
-    "amount": "1000000000000000000",
-    "left": "0",
-    "ok": true
-   },
-   "votes": {
-    "agree": 3,
-    "total": 3
-   },
-   "at": "2026-12-05 11:03:49"
+   "at": "2026-12-05 12:38:57"
   }
  ]
 }

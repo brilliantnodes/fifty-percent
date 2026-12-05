@@ -1,7 +1,7 @@
 {
  "story": "t1",
- "run": "m1",
- "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+ "run": "m6",
+ "contract": "0xF479B9b20232Ad4AFB2610A046b12812cf23ab67",
  "case": 0,
  "steps": [
   {
@@ -9,40 +9,40 @@
    "args": [
     "(terms)"
    ],
-   "tx": "0xb6b43cf2a9f3fb5fede0e090359b4d66daa55a94c05b020be06c9ada4b93267b",
+   "tx": "0x9b63e6e373e84075199f1d037eb88ef7b6bb0b2596a2966623dcc6d869a29c18",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "case": 0,
     "edition": "2026-12-01",
-    "funding_until": "2026-12-05 11:03",
+    "funding_until": "2026-12-05 12:36",
     "ok": true
    },
    "votes": {
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:48:06"
+   "at": "2026-12-05 12:21:27"
   },
   {
    "fn": "fund",
    "args": [
     0
    ],
-   "tx": "0x870c47f7c3346c3e65fa258971d1f9e9471f9e2b1ba0946dc6e447b863da29e5",
+   "tx": "0xec2588e7a1afe82b82b684f998aed819d6f36e42a813d718ac56c4450005febb",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
     "case": 0,
     "ok": true,
     "state": "WALKING",
-    "walk_until": "2026-12-05 12:48"
+    "walk_until": "2026-12-05 14:21"
    },
    "votes": {
-    "agree": 4,
-    "total": 4
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:48:12"
+   "at": "2026-12-05 12:21:40"
   },
   {
    "fn": "expand",
@@ -50,7 +50,7 @@
     0,
     "C-200001"
    ],
-   "tx": "0xc7464692a35113b28d1e1f17b8ccc76b2706a086261cb3ec2de7fa7d16c7cced",
+   "tx": "0x4745e3158da06df58c0913e3750953c439fc50f8718bf2d237a2fdf082265e55",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -77,7 +77,7 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:49:14"
+   "at": "2026-12-05 12:22:35"
   },
   {
    "fn": "screen",
@@ -85,7 +85,7 @@
     0,
     "P-500107"
    ],
-   "tx": "0xb1e14e3ae65df799dd6adbee5aec66bdd91e749e704858a643a8d31685ec3a5a",
+   "tx": "0x6d641fa64dc71324bce85c66f639469a296e1c4e8ff2487707b5dbb6bdbadd60",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -100,14 +100,14 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:50:36"
+   "at": "2026-12-05 12:23:20"
   },
   {
    "fn": "settle",
    "args": [
     0
    ],
-   "tx": "0x63e8670a81c2b13d46914db3cdf65987d4b32fbf1fc010cbdba7e8b31cfcb902",
+   "tx": "0x4430ce4771a5480db1b4c6c4ee709f9039a429a3c34749ef835c1819683cd06f",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -124,17 +124,17 @@
     "state": "BLOCKED"
    },
    "votes": {
-    "agree": 4,
-    "total": 4
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:51:30"
+   "at": "2026-12-05 12:24:05"
   },
   {
    "fn": "publish_edition",
    "args": [
     "2026-12-05"
    ],
-   "tx": "0x20a0e39018bef81b8f4698fe47f3230fe5e6c57198c1d020a32dfd81dce01af7",
+   "tx": "0x573280a532f47bab4376b80e4d44d3a886a761e66f15cf11fb039ac079f4195f",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -142,17 +142,17 @@
     "ok": true
    },
    "votes": {
-    "agree": 5,
-    "total": 5
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:51:36"
+   "at": "2026-12-05 12:24:17"
   },
   {
    "fn": "rescreen",
    "args": [
     0
    ],
-   "tx": "0x742de95ba315b680f7e754edcb536690e8127eb9c19d8281f255b681fd434bd0",
+   "tx": "0x3a2c078c95069de783bc0046538b38fd6c11c2eb3eb010120eec6117c5a9d185",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -160,13 +160,13 @@
     "edition": "2026-12-05",
     "ok": true,
     "state": "WALKING",
-    "walk_until": "2026-12-05 12:51"
+    "walk_until": "2026-12-05 14:24"
    },
    "votes": {
-    "agree": 4,
-    "total": 4
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:51:46"
+   "at": "2026-12-05 12:24:30"
   },
   {
    "fn": "expand",
@@ -174,7 +174,7 @@
     0,
     "C-200001"
    ],
-   "tx": "0x56fc10d6c27edfe55650b1ef8450c534c1508ca89a2d1eb05edc4e6066f2c086",
+   "tx": "0x19495fdddb466a29b227c6db3c7031957fc3541d58df0d4b387da9b0c34c169a",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -201,7 +201,7 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:52:57"
+   "at": "2026-12-05 12:25:16"
   },
   {
    "fn": "screen",
@@ -209,7 +209,7 @@
     0,
     "P-500107"
    ],
-   "tx": "0xdc2ea665754da3d68e3c0558d3ca37a644739a6acc7613c503200342bfd5a79a",
+   "tx": "0x87754b7f964df8678e2e75633eba63a11256729c76bcd578c57b8ea7f95736ec",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -224,14 +224,14 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:53:43"
+   "at": "2026-12-05 12:26:03"
   },
   {
    "fn": "settle",
    "args": [
     0
    ],
-   "tx": "0xcb537f4ce7cca1fed1cd5f6c1a92f98db081681464e7079fec9bd385791028bb",
+   "tx": "0x51016fd8b15888f9037858901d6dfdfa837262bb958dd1f15fda1490ce88df41",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -248,17 +248,17 @@
     "state": "PAID"
    },
    "votes": {
-    "agree": 4,
-    "total": 4
+    "agree": 3,
+    "total": 3
    },
-   "at": "2026-12-05 10:55:09"
+   "at": "2026-12-05 12:26:48"
   },
   {
    "fn": "withdraw",
    "args": [
     0
    ],
-   "tx": "0x463a7c37e3f4902b1eeb107182010dfd505e2f405550c55284496e8f8e0cf7ba",
+   "tx": "0xb7a1862202d5a7903d5359fa9af6f8d1b94b1a1eaad06fa98c2e65a489d34fc3",
    "status": "ACCEPTED",
    "taken": true,
    "result": {
@@ -270,7 +270,7 @@
     "agree": 3,
     "total": 3
    },
-   "at": "2026-12-05 10:55:28"
+   "at": "2026-12-05 12:27:00"
   }
  ]
 }

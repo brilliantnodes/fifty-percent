@@ -1,16 +1,16 @@
 {
  "runs": [
   {
-   "title": "Run m1 on GenLayer Studio (2026-12-05 10:47 UTC)",
-   "record": "live-studio-m1.json",
-   "check": "live-studio-m1-check.json",
+   "title": "Run m6 on GenLayer Studio (2026-12-05 12:20 UTC)",
+   "record": "live-studio-m6.json",
+   "check": "live-studio-m6-check.json",
    "cases": {
     "t1": {
      "state": "PAID",
      "result": "CLEAR",
      "expected": "CLEAR",
      "ok": true,
-     "contract": "0xF1cC487863A617d29FC690548f2A47413E2f2F48",
+     "contract": "0xF479B9b20232Ad4AFB2610A046b12812cf23ab67",
      "case": 0
     },
     "g1": {
@@ -18,7 +18,7 @@
      "result": "CLEAR",
      "expected": "CLEAR",
      "ok": true,
-     "contract": "0xC307C1C73a7702080E0bd4704a095B9Fd83AE468",
+     "contract": "0xf9E8600ee51582D6B6150B919710CC19C833E98F",
      "case": 0
     },
     "a1": {
@@ -26,7 +26,7 @@
      "result": "BLOCKED",
      "expected": "BLOCKED",
      "ok": true,
-     "contract": "0x878AE2E1437E586f581b500215e76e605Da71129",
+     "contract": "0xDeF489b8C41b97D9e3518d3789453eC391e04B31",
      "case": 0
     },
     "d1": {
@@ -34,30 +34,7 @@
      "result": "CLEAR",
      "expected": "CLEAR",
      "ok": true,
-     "contract": "0x213cCC9a4b7bf5F7EEAcfe1cE8cE0c7b4e791149",
-     "case": 0
-    }
-   }
-  },
-  {
-   "title": "Run m2 on GenLayer Studio (2026-12-05 10:50 UTC)",
-   "record": "live-studio-m2.json",
-   "check": "live-studio-m2-check.json",
-   "cases": {
-    "f1": {
-     "state": "BLOCKED",
-     "result": "BLOCKED",
-     "expected": "BLOCKED",
-     "ok": true,
-     "contract": "0x4511364A88A19946028b4A442EDDE6FaAC47016b",
-     "case": 0
-    },
-    "f2": {
-     "state": "BLOCKED",
-     "result": "BLOCKED",
-     "expected": "BLOCKED",
-     "ok": true,
-     "contract": "0x807712d1F52FbaE81470829C7e3Db4D2B0743B88",
+     "contract": "0x92093Dd289E262641e098F8c9cF87Cd617e8822d",
      "case": 0
     },
     "f3": {
@@ -65,7 +42,30 @@
      "result": "BLOCKED",
      "expected": "BLOCKED",
      "ok": true,
-     "contract": "0x5DeE16E8BD7eBE8335871D6483fd5e888B57E769",
+     "contract": "0xAAb1E1d8a0DCD2F59be7172384c6dF0E5B3c97b6",
+     "case": 0
+    },
+    "f1": {
+     "state": "BLOCKED",
+     "result": "BLOCKED",
+     "expected": "BLOCKED",
+     "ok": true,
+     "contract": "0x31365A1796dfD4aDe84623C8d13da2853fC994c4",
+     "case": 0
+    }
+   }
+  },
+  {
+   "title": "Run m7 on GenLayer Studio (2026-12-05 12:30 UTC)",
+   "record": "live-studio-m7.json",
+   "check": "live-studio-m7-check.json",
+   "cases": {
+    "f2": {
+     "state": "BLOCKED",
+     "result": "BLOCKED",
+     "expected": "BLOCKED",
+     "ok": true,
+     "contract": "0xB0B2de4a10E7AC12442CB0331A3f2EBE7BC46Eac",
      "case": 0
     },
     "f4": {
@@ -73,7 +73,7 @@
      "result": "CLEAR",
      "expected": "CLEAR",
      "ok": true,
-     "contract": "0x2163841994Aa2CCAb60d22Af67124acf92ed3D38",
+     "contract": "0x74ee358b58425eF94DB98cCC9043C38C12f62b82",
      "case": 0
     },
     "f5": {
@@ -81,7 +81,7 @@
      "result": "CLEAR",
      "expected": "CLEAR",
      "ok": true,
-     "contract": "0x0404A16163cD12A7B65F08fBaAf3B406c1ab5EAE",
+     "contract": "0x24dcA6fbdcA221bF12ED496bCD9be1F1D7158f18",
      "case": 0
     },
     "r1": {
@@ -89,7 +89,7 @@
      "result": "CLEAR",
      "expected": "CLEAR",
      "ok": true,
-     "contract": "0x2ea076dF12632Ac11053559BdE664d062a5d2923",
+     "contract": "0x8546725490e9B86C28803336b0aA9966D2a5FBED",
      "case": 0
     },
     "r2": {
@@ -97,7 +97,7 @@
      "result": "BLOCKED",
      "expected": "BLOCKED",
      "ok": true,
-     "contract": "0x69F15F84add916EAA95BDe8a56660616928eb70e",
+     "contract": "0x28f4f7EBF2C6eA8477c197D8AF8e479fe9406051",
      "case": 0
     },
     "r3": {
@@ -105,7 +105,7 @@
      "result": "BLOCKED",
      "expected": "BLOCKED",
      "ok": true,
-     "contract": "0x8E26B7152782cD563151ebb9391472Ba9AB42EF6",
+     "contract": "0xae295a7b9F4d7d85eC58DbBD1AaA26d6B4918cEe",
      "case": 0
     },
     "e1": {
@@ -113,25 +113,25 @@
      "result": "BLOCKED",
      "expected": "BLOCKED",
      "ok": true,
-     "contract": "0x423A2eBbBDD01c96De3400e8F1BC1a318B00c3a4",
+     "contract": "0x8ea4dF8f84b3a314eD096cCA168E33A1B03Ad2EC",
      "case": 0
     }
    }
   }
  ],
  "stories": {
-  "t1": "m1-t1.json",
-  "g1": "m1-g1.json",
-  "a1": "m1-a1.json",
-  "d1": "m1-d1.json",
-  "f1": "m2-f1.json",
-  "f2": "m2-f2.json",
-  "f3": "m2-f3.json",
-  "f4": "m2-f4.json",
-  "f5": "m2-f5.json",
-  "r1": "m2-r1.json",
-  "r2": "m2-r2.json",
-  "r3": "m2-r3.json",
-  "e1": "m2-e1.json"
+  "t1": "m6-t1.json",
+  "g1": "m6-g1.json",
+  "a1": "m6-a1.json",
+  "d1": "m6-d1.json",
+  "f3": "m6-f3.json",
+  "f1": "m6-f1.json",
+  "f2": "m7-f2.json",
+  "f4": "m7-f4.json",
+  "f5": "m7-f5.json",
+  "r1": "m7-r1.json",
+  "r2": "m7-r2.json",
+  "r3": "m7-r3.json",
+  "e1": "m7-e1.json"
  }
 }

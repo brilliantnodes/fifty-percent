@@ -75,7 +75,18 @@ def main():
     path = Path(sys.argv[1])
     rec = json.loads(path.read_text())
     c = create_client(chain=studionet, account=create_account())
-    rpc = lambda m, p: c.provider.make_request(method=m, params=p)["result"]  # noqa: E731
+    import time
+
+    def patient(f):
+        for i in range(12):  # Studio's hourly rate limit: wait and retry (reads have no side effects)
+            try:
+                return f()
+            except Exception as e:
+                if "rate limit" not in str(e).lower() or i == 11:
+                    raise
+                time.sleep(60)
+
+    rpc = lambda m, p: patient(lambda: c.provider.make_request(method=m, params=p)["result"])  # noqa: E731
     rows, ok = [], True
     votes = {"for": 0, "against": 0, "other": 0}
     for s in rec["steps"]:
@@ -115,7 +126,7 @@ def main():
             cases[k] = {"error": "not opened", "ok": False}
             ok = False
             continue
-        view = lambda fn, a, addr=addr: plain(c.read_contract(address=addr, function_name=fn, args=a))  # noqa: E731
+        view = lambda fn, a, addr=addr: plain(patient(lambda: c.read_contract(address=addr, function_name=fn, args=a)))  # noqa: E731
         code = base64.b64decode(rpc("gen_getContractCode", [addr]))
         totals = view("totals", [])
         bal = int(rpc("eth_getBalance", [addr, "latest"]), 16)

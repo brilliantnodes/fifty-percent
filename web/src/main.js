@@ -55,7 +55,8 @@ const NAMES = {};
 for (const s of Object.values(DATA.stories)) for (const n of s.nodes) NAMES[n.id] = n;
 const NONLATIN = /[\u0400-\u04FF\u0600-\u06FF]/;
 const nameOf = (id) => (NAMES[id] ? (NAMES[id].latin && NONLATIN.test(NAMES[id].name) ? `${NAMES[id].name} (${NAMES[id].latin})` : NAMES[id].name) : id);
-const shortName = (id) => { const n = NAMES[id]; const s = n ? (n.latin || n.name) : id; return s.length > 26 ? s.slice(0, 25) + "…" : s; };
+// each node shows its own registry name (Latin, Cyrillic or Arabic), so one person under two records is visible
+const shortName = (id) => { const n = NAMES[id]; const s = n ? n.name : id; return s.length > 26 ? s.slice(0, 25) + "…" : s; };
 function pctOf(frac) {
   const [n, d] = String(frac).split("/").map(Number); if (!d) return frac;
   const v = (n * 100) / d; const r = Math.round(v * 100) / 100; const exact = Math.abs(r - v) < 1e-9;
@@ -145,7 +146,11 @@ function pathLines(a, story) {
   const out = [];
   for (const x of a.path || []) {
     const nm = nameOf(x.node);
-    if (x.why === "LISTED") out.push(`${nm} is on the ${a.regime} list${x.entry ? ` (entry ${x.entry})` : NAMES[x.node]?.lists?.[a.regime] ? ` (entry ${NAMES[x.node].lists[a.regime]})` : ""}.`);
+    if (x.why === "LISTED") {
+      const listed = story && story.regime ? story.regime : a.regime;
+      if (story && listed !== a.regime) out.push(`${nm} matched the ${listed} list${x.entry ? ` (entry ${x.entry})` : ""}; this what-if applies the ${a.regime} rule to the same designations.`);
+      else out.push(`${nm} is on the ${a.regime} list${x.entry ? ` (entry ${x.entry})` : NAMES[x.node]?.lists?.[a.regime] ? ` (entry ${NAMES[x.node].lists[a.regime]})` : ""}.`);
+    }
     else if (x.why === "OWNED") out.push(`${nm}: ${x.by.map(([h, f]) => `${shortName(h)} ${pctOf(f)}`).join(" + ")} = ${pctOf(x.total)}${x.person ? `, all held for one designated person (list entry ${x.person})` : ""}, which meets the ${a.regime === "UK" ? "more-than-50%" : "50%-or-more"} test.`);
     else if (x.why === "CONTROLLED") out.push(`${nm} is controlled by ${shortName(x.by[0][0])}: ${FLAG_WORDS[x.by[0][1]] || x.by[0][1]}${x.person ? ` (for ${shortName(x.person)})` : ""}.`);
   }

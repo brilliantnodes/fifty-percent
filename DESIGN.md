@@ -406,4 +406,6 @@ Optional items also applied: levels recomputed from the payee after every read (
 2. **UK possible set under-counted UNSURE records.** An UNSURE record stores one candidate entry but may match another; for the possible set it is now treated like an unknown node (added to every person's group). Mirrored in `tools/rules_ref.py`; test and mutant.
 3. Smaller items: the strongest baseline variant is in the README table; terms require hold ≥ appeal; the model may write whole numbers as JSON numbers; the page refreshes every 90 s and only while visible (Studio's rate limit); limits state the open-case spam and `?contract=` notes; "What is new" credits HarrisonJL's gates that already pay only on a clear check.
 
-Because the contract changed, the try contract was redeployed and all 13 stories were run again on Studio (runs m3 and m4); runs m1 and m2 stay in the repository, labelled as superseded.
+4. Found in a re-run (m4, story f3): the validators tagged a shares-only entry under a "Persons with significant control" heading as SIGNIFICANT. No outcome changed, but the extraction prompt now says the heading and a shares-only "nature of control" line are not codes, and a flag is given only where the holder's own entry states it.
+
+Because the contract changed, the try contract was redeployed and all 13 stories were run again on Studio on the final code (runs m6 and m7, 98/98 transactions verified); runs m1–m5 stay in the repository, labelled as superseded.

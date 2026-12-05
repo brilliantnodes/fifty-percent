@@ -16,3 +16,8 @@
 
 Status: all milestones met (contract, 280 tests, 137/137 mutants, 156 fictional pages, 13 stories live on Studio and verified, identity evaluation, frontend on the live try contract, README).
 Blockers: none.
+- 11:29 Final audit received (SUBMIT AFTER FIXES). Applied: once BLOCKED only CLEAR or a licence releases money (rescreen keeps the money frozen and the report; 60-minute minimum walk; the audit's PoC is a test); UK possible set treats UNSURE records as unknown; hold >= appeal; JSON numbers; 90 s visible-only refresh; docs. 289 tests; 144/144 mutants.
+- 11:48-12:15 Studio's hourly rate limit hit; tools made gentler (back-off on deploys and faucet, slower polling, patient verify). Runs m3-m5 on the audited contract; m4 showed validators tagging a shares-only "Persons with significant control" entry as SIGNIFICANT (no outcome changed): prompt clarified.
+- 12:20-12:44 Try contract redeployed (0x8845384456F635FC1b700A91c1DD421D0640Be5D). Final runs m6 + m7: 13 stories, 98/98 transactions verified, all judgments and law checks correct. Runs m1-m5 kept as superseded. Web fixes: what-if names the list actually screened; each node shows its own registry name.
+
+Status: done. Blockers: none.
